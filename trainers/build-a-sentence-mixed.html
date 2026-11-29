@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" translate="no">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Build a Sentence — Mixed Tests | Dasha English</title>
+<style>
+  :root{color:#192b2b;background:#f4f7f3;font:17px/1.5 system-ui,sans-serif;--accent:#1b5a45;--line:#d0dfd7;--muted:#455a55}
+  *{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:0 auto;padding:36px 18px 64px}
+  header{margin-bottom:25px}header p{color:var(--accent);font-weight:700;margin:0}
+  h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:8px 0 0}
+  h2{line-height:1.25;margin:0 0 10px}p{margin:0 0 15px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(15px,4vw,30px)}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+  .stack{display:grid;gap:12px;margin:16px 0}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .spread{justify-content:space-between}.subdued{color:var(--muted)}.small{font-size:.88rem}
+  button,select{font:inherit;color:inherit;background:white;border:1px solid #aabfb3;border-radius:9px;padding:8px 13px;min-height:44px}
+  button{cursor:pointer}button:hover:not(:disabled){background:#e9f2ed}button:disabled{opacity:.46;cursor:default}
+  button.primary{background:var(--accent);color:white;border-color:var(--accent);font-weight:650}
+  button.primary:hover:not(:disabled){background:#134332}
+  button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #448e74;outline-offset:3px}
+  select{max-width:100%;width:100%}label{display:block;font-weight:650}label + select{margin-top:4px}
+  #session{padding:0;overflow:hidden}
+  .task-bar{background:#eef5f1;padding:12px clamp(16px,4vw,30px);border-bottom:1px solid var(--line)}
+  #position{font-size:.9rem}
+  #clock{font-variant-numeric:tabular-nums;font-weight:750;background:white;border-radius:100px;padding:3px 10px;color:var(--accent);white-space:nowrap}
+  #clock.over{background:#fff2e8;color:#953d19}
+  .task-content{padding:clamp(16px,4vw,30px)}
+  .task-title{text-align:center;margin:6px 0 clamp(24px,5vw,42px);font-size:clamp(1.15rem,4vw,1.45rem)}
+  #numbers:not([hidden]){margin-bottom:20px;max-height:94px;overflow:auto;padding:3px}
+  #numbers button{min-width:42px;padding:4px 8px}#numbers button.done{background:#edf5ed}
+  #numbers button[aria-current]{outline:2px solid var(--accent);outline-offset:-2px;font-weight:750}
+  .dialogue{max-width:690px;margin:auto}
+  .speaker-row{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:18px}
+  .speaker-portrait{width:48px;height:48px;border-radius:50%;border:1px solid #b9d3c6;background:#dbeae1 url('data:image/jpeg;base64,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') left center/200% 100% no-repeat}
+  .speaker-row.reply .speaker-portrait{background-position:right center;border-color:#bdcfe1}
+  .prompt{background:#f4f8f6;border-radius:12px;padding:10px 14px;margin:0}
+  .builder{gap:4px 7px;min-height:44px}
+  .slot{width:auto;min-width:clamp(50px,11vw,78px);max-width:100%;overflow-wrap:anywhere;padding:5px 8px;border:0;border-bottom:2px solid #5d8473;border-radius:7px 7px 2px 2px;background:#f7faf8;color:#194f3e}
+  .slot.filled{background:#e4f1e8}.slot[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+  .word-bank{max-width:690px;margin:24px auto 0;padding:12px 14px;background:#f4f7f6;border:1px solid var(--line);border-radius:12px}
+  .word-bank h3{font-size:.85rem;margin:0 0 8px}
+  .tile{background:#fff;font-size:.94rem;white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:44px;padding:5px 10px}
+  .tile[hidden]{display:none}.controls{margin-top:22px}
+  .task-help{margin:8px auto 0;max-width:690px}
+  .feedback{border-left:4px solid var(--accent);margin-top:18px;padding:4px 12px}
+  .feedback p:last-child{margin-bottom:0}
+  .results-list{list-style:none;padding:0;margin:0}
+  .results-list li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+  .results-list p{margin:3px 0 0}
+  .result-item-title{font-weight:700}
+  #review{font-size:.94rem}#review h3{font-size:1.05rem;margin:15px 0 6px}
+  #review details{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+  #review summary{cursor:pointer;font-weight:650}
+  #result-note,#share-instruction{margin-bottom:8px}
+  .history{margin-top:16px}
+  .history button{width:100%;text-align:left}
+  .history li:first-child{border-top:0}
+  @media(max-width:450px){main{padding-top:24px}.modes{grid-template-columns:1fr}.controls button{flex:1 1 auto}.speaker-row{grid-template-columns:38px minmax(0,1fr);gap:8px}.speaker-portrait{width:38px;height:38px}.word-bank{padding:10px}.task-title{margin-bottom:24px}}
+</style>
+<main>
+  <header><p>Dasha English · Build a Sentence</p><h1>Mixed Tests</h1></header>
+  <section id="home">
+    <p class="subdued" id="bank-size"></p>
+    <div class="modes">
+      <section class="card" id="practice-card" aria-label="Choose a grammar category">
+        <p>Work on one pattern and check each answer as you go.</p>
+        <div class="stack">
+          <div><label for="group">Grammar category</label><select id="group"></select></div>
+          <div><label for="pace">Pace</label><select id="pace"><option value="untimed">Untimed</option><option value="target">35-second target per question</option></select></div>
+        </div>
+        <button class="primary" id="start-practice">Start practice</button>
+      </section>
+      <section class="card" id="mixed-card" aria-label="Choose a mixed test">
+        <p>Each test has 10 questions. You have 35 seconds per question. Select Next to move on early. When time runs out, the next question starts automatically.</p>
+        <div class="stack"><div><label for="mixed-set">Choose a test</label><select id="mixed-set"></select></div></div>
+        <button class="primary" id="start-mixed">Start mixed test</button>
+      </section>
+    </div>
+    <section class="card history" id="history-card" aria-labelledby="history-title">
+      <h2 id="history-title">Mixed Test History</h2>
+      <p class="subdued small" id="history-note"></p>
+      <ol class="results-list" id="history-items" reversed></ol>
+    </section>
+  </section>
+  <section class="card" id="session" hidden>
+    <div class="row spread task-bar"><strong id="position" tabindex="-1"></strong><span id="clock"></span></div>
+    <div class="task-content">
+    <nav class="row" id="numbers" aria-label="Jump to question"></nav>
+    <h2 class="task-title">Make an appropriate sentence.</h2>
+    <div class="dialogue" aria-label="Dialogue">
+      <div class="speaker-row" role="group" aria-label="Speaker A"><span class="speaker-portrait" aria-hidden="true"></span><p class="prompt" id="prompt"></p></div>
+      <div class="speaker-row reply" role="group" aria-label="Speaker B"><span class="speaker-portrait" aria-hidden="true"></span><div class="row builder" id="builder" role="group" aria-label="Sentence builder"></div></div>
+    </div>
+    <section class="word-bank" aria-labelledby="word-bank-label"><h3 id="word-bank-label">Word bank</h3><div class="row" id="tiles"></div></section>
+    <p class="small subdued task-help">Tap a tile to fill a blank. Tap a filled blank to return its tile.</p>
+    <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+    <div class="row controls">
+      <button id="back">Previous</button><button id="clear">Clear</button>
+      <button class="primary" id="check">Check answer</button>
+      <button id="next">Next</button><button id="submit">Finish &amp; review</button>
+      <button id="exit">Home</button>
+    </div>
+    </div>
+  </section>
+  <section class="card" id="review" hidden>
+    <h2 id="result" tabindex="-1"></h2><p id="result-note"></p>
+    <p class="small subdued" id="share-instruction">Take a screenshot of this result and send it to Dasha.</p>
+    <section aria-labelledby="mistakes-title">
+      <h3 id="mistakes-title">Mistakes</h3>
+      <p id="no-mistakes" hidden>No incorrect attempts.</p>
+      <ul class="results-list" id="mistakes"></ul>
+    </section>
+    <details id="skipped-review"><summary id="skipped-title"></summary><ul class="results-list" id="skipped"></ul></details>
+    <details id="correct-review"><summary id="correct-title"></summary><ul class="results-list" id="correct-answers"></ul></details>
+    <div class="row controls"><button class="primary" id="again">Try another set</button><button id="review-home">Home</button></div>
+  </section>
+</main>
+<script type="application/json" id="data">{"mode":"mixed","questions":[{"id":"117-05","category":"Present perfect","prompt":"Are you planning to attend the annual freshman dance?","answer":"Yes, they have hired a famous DJ.","chunks":["yes,","they","have","hired","a","famous","DJ"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"areyouplanningtoattendtheannualfreshmandance|yestheyhavehiredafamousdj"},{"id":"20-08","category":"Relative clauses","prompt":"Why did you vote for that candidate?","answer":"The one who promised to improve education seemed the most reliable.","chunks":["the one","who","promised to improve","education","seemed"],"slots":5,"layout":[0,1,2,3,4,"the most reliable"],"punctuation":".","timed":true,"key":"whydidyouvoteforthatcandidate|theonewhopromisedtoimproveeducationseemedthemostreliable"},{"id":"22-08","category":"Present perfect","prompt":"Are you going to the university's charity event this weekend?","answer":"No, I have already made other commitments.","chunks":["I","have","made","other","commitments"],"slots":5,"layout":["No,",0,1,"already",2,3,4],"punctuation":".","timed":true,"key":"areyougoingtotheuniversityscharityeventthisweekend|noihavealreadymadeothercommitments"},{"id":"22-01","category":"Verb patterns","prompt":"Why haven't you bought the new school uniform?","answer":"I'm waiting for a better deal.","chunks":["waiting","for","a","better","deal"],"slots":5,"layout":["I'm",0,1,2,3,4],"punctuation":".","timed":true,"key":"whyhaventyouboughtthenewschooluniform|imwaitingforabetterdeal"},{"id":"10-04","category":"Embedded questions","prompt":"Where is the best place to eat around campus?","answer":"Can you tell me what type of restaurant you're looking for?","chunks":["can you tell","me","what type","of restaurant","you're","looking","for"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":"?","timed":true,"key":"whereisthebestplacetoeataroundcampus|canyoutellmewhattypeofrestaurantyourelookingfor"},{"id":"118-08","category":"Embedded questions","prompt":"Why did you decide to change your major?","answer":"My advisor and I discussed what my career goals are.","chunks":["my advisor","and I","discussed","what","my","career goals","are"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whydidyoudecidetochangeyourmajor|myadvisorandidiscussedwhatmycareergoalsare"},{"id":"23-06","category":"Infinitive","prompt":"Are you planning to buy a new couch for your dorm room?","answer":"No, I'm waiting until their next sale to decide.","chunks":["no, I'm","waiting","until","their","next","sale","to"],"slots":7,"layout":[0,1,2,3,4,5,6,"decide"],"punctuation":".","timed":true,"key":"areyouplanningtobuyanewcouchforyourdormroom|noimwaitinguntiltheirnextsaletodecide"},{"id":"24-02","category":"Relative clauses","prompt":"Why are you not coming to the class picnic?","answer":"I have a prior commitment I can't get out of.","chunks":["I have","a prior","commitment I","can't","get","out","of"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whyareyounotcomingtotheclasspicnic|ihaveapriorcommitmenticantgetoutof"},{"id":"22-06","category":"Direct questions","prompt":"Can you guess where I heard about the seminar?","answer":"Could it have been from a former classmate?","chunks":["could it","have","been","from","a","former"],"slots":6,"layout":[0,1,2,3,4,5,"classmate"],"punctuation":"?","timed":true,"key":"canyouguesswhereiheardabouttheseminar|couldithavebeenfromaformerclassmate"},{"id":"24-01","category":"Word order","prompt":"Are you planning to join the university's aerobic fitness class?","answer":"No, I prefer my current workout routine.","chunks":["I","prefer","my","current","workout","routine"],"slots":6,"layout":["No,",0,1,2,3,4,5],"punctuation":".","timed":true,"key":"areyouplanningtojointheuniversitysaerobicfitnessclass|noiprefermycurrentworkoutroutine"},{"id":"10-03","category":"Present perfect","prompt":"Why haven't you returned my call?","answer":"I've been tied up in back-to-back classes.","chunks":["I've","been","tied","up","in","back-to-back","classes"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whyhaventyoureturnedmycall|ivebeentiedupinbacktobackclasses"},{"id":"20-03","category":"Relative clauses","prompt":"Why haven't you finished your assignment yet?","answer":"The book I need for reference is still checked out.","chunks":["the book","I","need for","reference","is still","checked","out"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whyhaventyoufinishedyourassignmentyet|thebookineedforreferenceisstillcheckedout"},{"id":"118-03","category":"Coordination","prompt":"Why didn't you take the bus to campus?","answer":"It was running late and I didn't want to wait.","chunks":["it was running","late and","I","didn’t","want","to","wait"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whydidntyoutakethebustocampus|itwasrunninglateandididntwanttowait"},{"id":"22-04","category":"Word order","prompt":"Why aren't you attending the chemistry lab today?","answer":"I have a conflicting appointment.","chunks":["have","a","conflicting","appointment"],"slots":4,"layout":["I",0,1,2,3],"punctuation":".","timed":true,"key":"whyarentyouattendingthechemistrylabtoday|ihaveaconflictingappointment"},{"id":"24-08","category":"Embedded questions","prompt":"I love the beautiful flowers they planted in the campus square.","answer":"Can you tell me if they are from a local florist?","chunks":["can you tell","me","if they","are from","a","local"],"slots":6,"layout":[0,1,2,3,4,5,"florist"],"punctuation":"?","timed":true,"key":"ilovethebeautifulflowerstheyplantedinthecampussquare|canyoutellmeiftheyarefromalocalflorist"},{"id":"23-07","category":"Embedded questions","prompt":"Who is presenting in class tomorrow?","answer":"I don't know who the speaker is.","chunks":["I","don't","know","who","the speaker"],"slots":5,"layout":[0,1,2,3,4,"is"],"punctuation":".","timed":true,"key":"whoispresentinginclasstomorrow|idontknowwhothespeakeris"},{"id":"117-04","category":"Word order","prompt":"Why didn't you bring the book to class?","answer":"I accidentally left it on the desk in my dorm room.","chunks":["I accidentally","left","it on the","desk in","my dorm","room"],"slots":6,"layout":[0,1,2,3,4,5],"punctuation":".","timed":true,"key":"whydidntyoubringthebooktoclass|iaccidentallyleftitonthedeskinmydormroom"},{"id":"20-05","category":"Relative clauses","prompt":"Which laptop are you planning to buy?","answer":"The one that has the fastest processor will fit my needs perfectly.","chunks":["the one","that","has","the fastest","processor will fit","my needs"],"slots":6,"layout":[0,1,2,3,4,5,"perfectly"],"punctuation":".","timed":true,"key":"whichlaptopareyouplanningtobuy|theonethathasthefastestprocessorwillfitmyneedsperfectly"},{"id":"118-06","category":"Direct questions","prompt":"I'm planning to visit the new museum exhibit after class today.","answer":"What time does it open?","chunks":["what","time","it","open"],"slots":4,"layout":[0,1,"does",2,3],"punctuation":"?","timed":true,"key":"implanningtovisitthenewmuseumexhibitafterclasstoday|whattimedoesitopen"},{"id":"22-10","category":"Present perfect questions","prompt":"I need to study for my exams this weekend.","answer":"Have you made a study plan yet?","chunks":["have","you","made","a","study","plan"],"slots":6,"layout":[0,1,2,3,4,5,"yet"],"punctuation":"?","timed":true,"key":"ineedtostudyformyexamsthisweekend|haveyoumadeastudyplanyet"},{"id":"23-10","category":"Coordination","prompt":"Why didn't you answer your phone?","answer":"I was in a class and couldn't take the call.","chunks":["I was","in","a class","and","couldn't","take","the call"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whydidntyouansweryourphone|iwasinaclassandcouldnttakethecall"},{"id":"24-03","category":"Word order","prompt":"Are you going to the university's choral concert this weekend?","answer":"No, I have other plans.","chunks":["I","have","other","plans"],"slots":4,"layout":["No,",0,1,2,3],"punctuation":".","timed":true,"key":"areyougoingtotheuniversityschoralconcertthisweekend|noihaveotherplans"},{"id":"118-07","category":"Direct questions","prompt":"I'm preparing to study abroad next semester.","answer":"Which country offers the best programs?","chunks":["which","country","the","best","programs"],"slots":5,"layout":[0,1,"offers",2,3,4],"punctuation":"?","timed":true,"key":"impreparingtostudyabroadnextsemester|whichcountryoffersthebestprograms"},{"id":"117-10","category":"Relative clauses","prompt":"Which university are you applying to?","answer":"I'm applying to the university that offers a strong engineering program.","chunks":["I’m applying to","the university","that offers","a strong","engineering","program"],"slots":6,"layout":[0,1,2,3,4,5],"punctuation":".","timed":true,"key":"whichuniversityareyouapplyingto|imapplyingtotheuniversitythatoffersastrongengineeringprogram"},{"id":"22-05","category":"Negation","prompt":"Why didn't you finish your assignment?","answer":"I didn't understand the instructions.","chunks":["didn't","understand","the","instructions"],"slots":4,"layout":["I",0,1,2,3],"punctuation":".","timed":true,"key":"whydidntyoufinishyourassignment|ididntunderstandtheinstructions"},{"id":"20-07","category":"Embedded questions","prompt":"The workshop on time management was very helpful.","answer":"Do you know if there will be another session next month?","chunks":["do","you","know","if there","will be","another session"],"slots":6,"layout":[0,1,2,3,4,5,"next month"],"punctuation":"?","timed":true,"key":"theworkshopontimemanagementwasveryhelpful|doyouknowiftherewillbeanothersessionnextmonth"},{"id":"20-10","category":"Embedded questions","prompt":"I finally turned in my assignment last night.","answer":"Do you know if the professor has started grading them yet?","chunks":["do you","know","if","the professor","has started grading","them"],"slots":6,"layout":[0,1,2,3,4,5,"yet"],"punctuation":"?","timed":true,"key":"ifinallyturnedinmyassignmentlastnight|doyouknowiftheprofessorhasstartedgradingthemyet"},{"id":"22-02","category":"Embedded questions","prompt":"Who inspired you to pursue this major?","answer":"I can't recall who first encouraged me.","chunks":["can't","recall","who","first encouraged","me"],"slots":5,"layout":["I",0,1,2,3,4],"punctuation":".","timed":true,"key":"whoinspiredyoutopursuethismajor|icantrecallwhofirstencouragedme"},{"id":"118-02","category":"Relative clauses","prompt":"Why aren't you participating in the debate?","answer":"The topic they chose does not interest me.","chunks":["the topic","they","chose","does","not","interest","me"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whyarentyouparticipatinginthedebate|thetopictheychosedoesnotinterestme"},{"id":"23-05","category":"Phrasal verbs","prompt":"Why haven't you replied to my text?","answer":"I was caught up in my biology class.","chunks":["I was","caught","up","in","my","biology","class"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whyhaventyourepliedtomytext|iwascaughtupinmybiologyclass"},{"id":"22-03","category":"Present perfect","prompt":"Why haven't you visited the new cafe on campus?","answer":"I've been too busy with work lately.","chunks":["been","too busy","with","work lately"],"slots":4,"layout":["I've",0,1,2,3],"punctuation":".","timed":true,"key":"whyhaventyouvisitedthenewcafeoncampus|ivebeentoobusywithworklately"},{"id":"20-04","category":"Embedded questions","prompt":"The seminar on digital marketing was really insightful.","answer":"Do you know if there will be a follow-up session?","chunks":["you","know","if there","will be","a follow-up","session"],"slots":6,"layout":["Do",0,1,2,3,4,5],"punctuation":"?","timed":true,"key":"theseminarondigitalmarketingwasreallyinsightful|doyouknowiftherewillbeafollowupsession"},{"id":"23-04","category":"Word order","prompt":"Are you joining us for the debate team practice session?","answer":"No, I have a prior engagement.","chunks":["no,","I","have","a","prior","engagement"],"slots":6,"layout":[0,1,2,3,4,5],"punctuation":".","timed":true,"key":"areyoujoiningusforthedebateteampracticesession|noihaveapriorengagement"},{"id":"20-01","category":"Relative clauses","prompt":"Which city did you visit during your school break?","answer":"The city that has the most cultural attractions was my first choice.","chunks":["the city","that has","the most","cultural attractions","was my","first","choice"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whichcitydidyouvisitduringyourschoolbreak|thecitythathasthemostculturalattractionswasmyfirstchoice"},{"id":"10-10","category":"Embedded questions","prompt":"Who prepared the presentation?","answer":"I'm not sure who worked on it.","chunks":["I'm","not","who","worked","on it"],"slots":5,"layout":[0,1,"sure",2,3,4],"punctuation":".","timed":true,"key":"whopreparedthepresentation|imnotsurewhoworkedonit"},{"id":"24-05","category":"Relative clauses","prompt":"Which course are you taking this semester?","answer":"I'm taking a class that covers advanced statistical methods.","chunks":["I'm taking","a class","that","covers","statistical","methods"],"slots":6,"layout":[0,1,2,3,"advanced",4,5],"punctuation":".","timed":true,"key":"whichcourseareyoutakingthissemester|imtakingaclassthatcoversadvancedstatisticalmethods"},{"id":"10-09","category":"Direct questions","prompt":"Where is the campus bookstore?","answer":"Are you looking for something within walking distance?","chunks":["are you","looking","for","something","within","walking","distance"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":"?","timed":true,"key":"whereisthecampusbookstore|areyoulookingforsomethingwithinwalkingdistance"},{"id":"23-09","category":"Embedded questions","prompt":"Who is your favorite classmate?","answer":"I can't decide who I like the most.","chunks":["I can't","decide","who","I","like","the","most"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whoisyourfavoriteclassmate|icantdecidewhoilikethemost"},{"id":"24-06","category":"Phrasal verbs","prompt":"Why haven't you visited the university's new art exhibit?","answer":"I've been tied up with other responsibilities.","chunks":["been","tied","up","with","other","responsibilities"],"slots":6,"layout":["I've",0,1,2,3,4,5],"punctuation":".","timed":true,"key":"whyhaventyouvisitedtheuniversitysnewartexhibit|ivebeentiedupwithotherresponsibilities"},{"id":"24-07","category":"Negation","prompt":"Why didn't you go to the campus job fair?","answer":"I wasn't feeling well that evening.","chunks":["I","wasn't","feeling","well","evening"],"slots":5,"layout":[0,1,2,3,"that",4],"punctuation":".","timed":true,"key":"whydidntyougotothecampusjobfair|iwasntfeelingwellthatevening"},{"id":"117-07","category":"Coordination","prompt":"Why didn't you call me back after class?","answer":"My phone battery died and I couldn't find my charger.","chunks":["my phone battery","died and","I","couldn’t","find","my","charger"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whydidntyoucallmebackafterclass|myphonebatterydiedandicouldntfindmycharger"},{"id":"11-10","category":"Word order","prompt":"What time does the library close today?","answer":"The library closes at 6 o'clock on Sundays.","chunks":["the","library","closes","at","6 o’clock on","Sundays"],"slots":6,"layout":[0,1,2,3,4,5],"punctuation":".","timed":true,"key":"whattimedoesthelibraryclosetoday|thelibraryclosesat6oclockonsundays"},{"id":"23-01","category":"Word order","prompt":"Why didn't you attend your morning class?","answer":"I had a doctor's appointment at the same time.","chunks":["I had","a","appointment","at","the","same","time"],"slots":7,"layout":[0,1,"doctor's",2,3,4,5,6],"punctuation":".","timed":true,"key":"whydidntyouattendyourmorningclass|ihadadoctorsappointmentatthesametime"},{"id":"24-04","category":"Relative clauses","prompt":"Which university did you attend?","answer":"The one known for its engineering program.","chunks":["the","one","known","for","its","engineering","program"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whichuniversitydidyouattend|theoneknownforitsengineeringprogram"},{"id":"20-06","category":"Embedded questions","prompt":"I heard there will be a meeting next week for the student interns.","answer":"Do you know if the meeting is mandatory for everyone?","chunks":["do you","know","if","the meeting","is mandatory","for"],"slots":6,"layout":[0,1,2,3,4,5,"everyone"],"punctuation":"?","timed":true,"key":"iheardtherewillbeameetingnextweekforthestudentinterns|doyouknowifthemeetingismandatoryforeveryone"},{"id":"22-09","category":"Negation","prompt":"Are you going to the class dinner tonight?","answer":"I'm sorry, but I do not have time to attend.","chunks":["I","do","not","have","time","to attend","none"],"slots":6,"layout":["I'm sorry, but",0,1,2,3,4,5],"punctuation":".","timed":true,"key":"areyougoingtotheclassdinnertonight|imsorrybutidonothavetimetoattend"},{"id":"10-08","category":"Present perfect","prompt":"Why haven't you replied to the email from the registrar's office?","answer":"I haven't had the time to go through my inbox yet.","chunks":["I haven't had","the time to","go","through","my","inbox","yet"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whyhaventyourepliedtotheemailfromtheregistrarsoffice|ihaventhadthetimetogothroughmyinboxyet"},{"id":"24-09","category":"Word order","prompt":"Are you planning to study for the exam this weekend?","answer":"No, I have other plans with my family.","chunks":["have","other plans","with","my","family"],"slots":5,"layout":["No, I",0,1,2,3,4],"punctuation":".","timed":true,"key":"areyouplanningtostudyfortheexamthisweekend|noihaveotherplanswithmyfamily"},{"id":"23-03","category":"Verb patterns","prompt":"Is there any chance that you can finish the class project early?","answer":"No, it's going to take the full amount of time allotted.","chunks":["no,","it's going","to","take","the","full amount","of time"],"slots":7,"layout":[0,1,2,3,4,5,6,"allotted"],"punctuation":".","timed":true,"key":"isthereanychancethatyoucanfinishtheclassprojectearly|noitsgoingtotakethefullamountoftimeallotted"},{"id":"23-08","category":"Embedded questions","prompt":"Where did you purchase the supplies for class?","answer":"Would you like to know if they offer student discounts?","chunks":["would you","like to","know","if they","offer","student","discounts"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":"?","timed":true,"key":"wheredidyoupurchasethesuppliesforclass|wouldyouliketoknowiftheyofferstudentdiscounts"},{"id":"SS-C-08","category":"Embedded questions","prompt":"We have a new project starting next week in collaboration with another class.","answer":"Do you know if we need to prepare a presentation for the kickoff meeting?","chunks":["do you know","if we","need to","prepare a","presentation","for","the kickoff meeting"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":"?","timed":true,"key":"wehaveanewprojectstartingnextweekincollaborationwithanotherclass|doyouknowifweneedtoprepareapresentationforthekickoffmeeting"},{"id":"SS-C-02","category":"Embedded questions","prompt":"I received a job offer from a tech company yesterday.","answer":"Can you tell me if they are hiring student interns?","chunks":["you","tell","me if","they are","hiring","student interns"],"slots":6,"layout":["Can",0,1,2,3,4,5],"punctuation":"?","timed":true,"key":"ireceivedajobofferfromatechcompanyyesterday|canyoutellmeiftheyarehiringstudentinterns"},{"id":"13-06","category":"Direct questions","prompt":"There's a career fair in the auditorium tomorrow.","answer":"Is it going to start in the morning or afternoon?","chunks":["is it","going to","start","in the","morning or"],"slots":5,"layout":[0,1,2,3,4,"afternoon"],"punctuation":"?","timed":true,"key":"theresacareerfairintheauditoriumtomorrow|isitgoingtostartinthemorningorafternoon"},{"id":"SS-F-02","category":"Embedded questions","prompt":"What did you discuss with the professor?","answer":"She wanted to know when I plan to complete my assignment.","chunks":["wanted","to know","when","I plan","to complete","my","assignment","as"],"slots":7,"layout":["She",0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whatdidyoudiscusswiththeprofessor|shewantedtoknowwheniplantocompletemyassignment"},{"id":"SS-G-02","category":"Relative clauses","prompt":"Where did you find the instructions for the class assignment?","answer":"The syllabus that our professor gave us includes the instructions.","chunks":["the syllabus","that","our","professor","us","includes","the instructions"],"slots":7,"layout":[0,1,2,3,"gave",4,5,6],"punctuation":".","timed":true,"key":"wheredidyoufindtheinstructionsfortheclassassignment|thesyllabusthatourprofessorgaveusincludestheinstructions"},{"id":"SS-D-03","category":"Embedded questions","prompt":"Are you planning to attend the student orientation next month?","answer":"Do you know if early registration is required?","chunks":["do you","know if","early registration","is required"],"slots":4,"layout":[0,1,2,3],"punctuation":"?","timed":true,"key":"areyouplanningtoattendthestudentorientationnextmonth|doyouknowifearlyregistrationisrequired"},{"id":"SS-A-10","category":"Relative clauses","prompt":"Where did you get that backpack?","answer":"I got it from the store that offers a student discount.","chunks":["I got","it","from the","that","offers","a student"],"slots":6,"layout":[0,1,2,"store",3,4,5,"discount"],"punctuation":".","timed":true,"key":"wheredidyougetthatbackpack|igotitfromthestorethatoffersastudentdiscount"},{"id":"SS-D-09","category":"Direct questions","prompt":"I heard there's a music festival near campus this weekend.","answer":"Where is it being held?","chunks":["where","is","being","held"],"slots":4,"layout":[0,1,"it",2,3],"punctuation":"?","timed":true,"key":"iheardtheresamusicfestivalnearcampusthisweekend|whereisitbeingheld"},{"id":"SS-C-07","category":"Relative clauses","prompt":"Why did you choose that science course?","answer":"It is taught by a professor who is an expert in the field.","chunks":["taught by","a professor","who","is an","expert in","the field"],"slots":6,"layout":["It is",0,1,2,3,4,5],"punctuation":".","timed":true,"key":"whydidyouchoosethatsciencecourse|itistaughtbyaprofessorwhoisanexpertinthefield"},{"id":"SS-H-08","category":"Negation","prompt":"Will you be attending the conference next week?","answer":"I am not available during those dates.","chunks":["I","am","not","available","during","those","will"],"slots":6,"layout":[0,1,2,3,4,5,"dates"],"punctuation":".","timed":true,"key":"willyoubeattendingtheconferencenextweek|iamnotavailableduringthosedates"},{"id":"12-03","category":"Negation","prompt":"Were you able to solve the final math problem for the algebra assignment?","answer":"I couldn't determine the correct solution.","chunks":["I","determine","the","correct","solution"],"slots":5,"layout":[0,"couldn't",1,2,3,4],"punctuation":".","timed":true,"key":"wereyouabletosolvethefinalmathproblemforthealgebraassignment|icouldntdeterminethecorrectsolution"},{"id":"SS-D-02","category":"Embedded questions","prompt":"Why was the guest lecturer series postponed?","answer":"The organizer wanted to know if the new equipment would arrive on time.","chunks":["the organizer","know","if the","new equipment","would arrive","on time"],"slots":6,"layout":[0,"wanted to",1,2,3,4,5],"punctuation":".","timed":true,"key":"whywastheguestlecturerseriespostponed|theorganizerwantedtoknowifthenewequipmentwouldarriveontime"},{"id":"SS-C-01","category":"Embedded questions","prompt":"There is a work study position in the athletic department.","answer":"Do you know if the position requires experience?","chunks":["do","know","if","the position","requires experience"],"slots":5,"layout":[0,"you",1,2,3,4],"punctuation":"?","timed":true,"key":"thereisaworkstudypositionintheathleticdepartment|doyouknowifthepositionrequiresexperience"},{"id":"SS-C-10","category":"Relative clauses","prompt":"What are you looking for in a new laptop?","answer":"The model that has the longest battery life is my top choice.","chunks":["the model","that has","the longest","battery life","is my","top"],"slots":6,"layout":[0,1,2,3,4,5,"choice"],"punctuation":".","timed":true,"key":"whatareyoulookingforinanewlaptop|themodelthathasthelongestbatterylifeismytopchoice"},{"id":"10-07","category":"Embedded questions","prompt":"Who helped you with the decorations for the graduation ceremony?","answer":"I don't know who arranged the flowers.","chunks":["I","don't","who","arranged","the flowers"],"slots":5,"layout":[0,1,"know",2,3,4],"punctuation":".","timed":true,"key":"whohelpedyouwiththedecorationsforthegraduationceremony|idontknowwhoarrangedtheflowers"},{"id":"SS-G-10","category":"Embedded questions","prompt":"What did Jee-Wha ask you after class?","answer":"She wanted to find out what city Konrad is moving to.","chunks":["to find out","what","city","Konrad","is","moving","there"],"slots":6,"layout":["She wanted",0,1,2,3,4,5,"to"],"punctuation":".","timed":true,"key":"whatdidjeewhaaskyouafterclass|shewantedtofindoutwhatcitykonradismovingto"},{"id":"20-02","category":"Relative clauses","prompt":"Which gym do you prefer?","answer":"The campus gym that has the new equipment is my favorite gym.","chunks":["the","campus gym","that has","the new","equipment is","my","gym"],"slots":7,"layout":[0,1,2,3,4,5,"favorite",6],"punctuation":".","timed":true,"key":"whichgymdoyouprefer|thecampusgymthathasthenewequipmentismyfavoritegym"},{"id":"SS-G-05","category":"Relative clauses","prompt":"Why do you prefer the campus gym?","answer":"I prefer a gym that offers a variety of classes.","chunks":["I prefer","a gym","that","offers","a variety","of","classes"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whydoyoupreferthecampusgym|ipreferagymthatoffersavarietyofclasses"},{"id":"SS-F-05","category":"Direct questions","prompt":"I've been studying French for a few months now.","answer":"How do you practice speaking it?","chunks":["how","do","you","practice","speaking","it"],"slots":6,"layout":[0,1,2,3,4,5],"punctuation":"?","timed":true,"key":"ivebeenstudyingfrenchforafewmonthsnow|howdoyoupracticespeakingit"},{"id":"SS-F-06","category":"Direct questions","prompt":"I'm going to watch a movie tonight with some friends after class.","answer":"What movie are you going to see?","chunks":["what","movie","you","going","to","see"],"slots":6,"layout":[0,1,"are",2,3,4,5],"punctuation":"?","timed":true,"key":"imgoingtowatchamovietonightwithsomefriendsafterclass|whatmovieareyougoingtosee"},{"id":"SS-D-08","category":"Direct questions","prompt":"I lost my wallet on the way to class yesterday.","answer":"Did you report it to campus security?","chunks":["did","report","it","to","campus"],"slots":5,"layout":[0,"you",1,2,3,4,"security"],"punctuation":"?","timed":true,"key":"ilostmywalletonthewaytoclassyesterday|didyoureportittocampussecurity"},{"id":"SS-A-02","category":"Embedded questions","prompt":"I need to buy some supplies for my art project.","answer":"Did you check if the store has everything you need?","chunks":["did you","check","if the","store has","everything you","need"],"slots":6,"layout":[0,1,2,3,4,5],"punctuation":"?","timed":true,"key":"ineedtobuysomesuppliesformyartproject|didyoucheckifthestorehaseverythingyouneed"},{"id":"SS-A-03","category":"Embedded questions","prompt":"I have an interview with the Admission’s Office scheduled for next week.","answer":"Do you know if it's a group or an individual interview?","chunks":["do you","know if","it's a","group or","an individual interview"],"slots":5,"layout":[0,1,2,3,4],"punctuation":"?","timed":true,"key":"ihaveaninterviewwiththeadmissionsofficescheduledfornextweek|doyouknowifitsagrouporanindividualinterview"},{"id":"SS-D-05","category":"Direct questions","prompt":"Do you have any plans after class on Friday?","answer":"No, but what are you planning to do?","chunks":["what","are","planning","to","do"],"slots":5,"layout":["No, but",0,1,"you",2,3,4],"punctuation":"?","timed":true,"key":"doyouhaveanyplansafterclassonfriday|nobutwhatareyouplanningtodo"},{"id":"SS-H-09","category":"Embedded questions","prompt":"What did Michael say to you?","answer":"He was curious about why we arrived so late to the graduation ceremony.","chunks":["about","why","we","arrived","so","late to","the graduation ceremony","did"],"slots":7,"layout":["He was curious",0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"whatdidmichaelsaytoyou|hewascuriousaboutwhywearrivedsolatetothegraduationceremony"},{"id":"23-02","category":"Relative clauses","prompt":"Why are you studying so late?","answer":"I have an assignment I need to finish by tomorrow morning.","chunks":["I have","an assignment I","to","finish","by","tomorrow","morning"],"slots":7,"layout":[0,1,"need",2,3,4,5,6],"punctuation":".","timed":true,"key":"whyareyoustudyingsolate|ihaveanassignmentineedtofinishbytomorrowmorning"},{"id":"SS-F-04","category":"Negation","prompt":"Are you going to attend the workshop hosted by the drama department?","answer":"I don't think I can make it this time.","chunks":["I","don't think I","can","make it","this"],"slots":5,"layout":[0,1,2,3,4,"time"],"punctuation":".","timed":true,"key":"areyougoingtoattendtheworkshophostedbythedramadepartment|idontthinkicanmakeitthistime"},{"id":"SS-D-10","category":"Embedded questions","prompt":"Have you decided which chemistry class to register for?","answer":"I'm still not sure which one to choose.","chunks":["I'm","still not","sure","which","one","to","choose"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"haveyoudecidedwhichchemistryclasstoregisterfor|imstillnotsurewhichonetochoose"},{"id":"SS-B-08","category":"Relative clauses","prompt":"Where did you get that information?","answer":"I read it in the research paper that was published last week.","chunks":["I","in","the research paper","that","was","published last week"],"slots":6,"layout":[0,"read it",1,2,3,4,5],"punctuation":".","timed":true,"key":"wheredidyougetthatinformation|ireaditintheresearchpaperthatwaspublishedlastweek"},{"id":"SS-B-02","category":"Relative clauses","prompt":"Where did you learn to play the piano?","answer":"I took lessons at the music school that is on campus.","chunks":["lessons at","the music","school","that is","on","campus"],"slots":6,"layout":["I took",0,1,2,3,4,5],"punctuation":".","timed":true,"key":"wheredidyoulearntoplaythepiano|itooklessonsatthemusicschoolthatisoncampus"},{"id":"20-09","category":"Relative clauses","prompt":"Why did you move into a new dorm?","answer":"The one I was living in had maintenance issues.","chunks":["the one","I was","living","in","had","maintenance"],"slots":6,"layout":[0,1,2,3,4,5,"issues"],"punctuation":".","timed":true,"key":"whydidyoumoveintoanewdorm|theoneiwaslivinginhadmaintenanceissues"},{"id":"SS-G-08","category":"Negation","prompt":"Did you meet anyone new at the club fair?","answer":"No, I didn't find the time to attend the event.","chunks":["no, I","didn't","find","the","time","to","attend the event"],"slots":7,"layout":[0,1,2,3,4,5,6],"punctuation":".","timed":true,"key":"didyoumeetanyonenewattheclubfair|noididntfindthetimetoattendtheevent"},{"id":"SS-C-05","category":"Embedded questions","prompt":"The assignment deadline has been extended.","answer":"Do you know if the new due date has been announced?","chunks":["you","know","if","the new","due date","has been announced"],"slots":6,"layout":["Do",0,1,2,3,4,5],"punctuation":"?","timed":true,"key":"theassignmentdeadlinehasbeenextended|doyouknowifthenewduedatehasbeenannounced"},{"id":"SS-D-04","category":"Direct questions","prompt":"I'm planning to go on a road trip during our semester break.","answer":"What places will you visit?","chunks":["what","will","you","visit"],"slots":4,"layout":[0,"places",1,2,3],"punctuation":"?","timed":true,"key":"implanningtogoonaroadtripduringoursemesterbreak|whatplaceswillyouvisit"},{"id":"SS-B-09","category":"Embedded questions","prompt":"Professor Smith announced the date for the final exam.","answer":"Do you think it's going to be online or in person?","chunks":["do you","think","it's going","to be","online or","in person"],"slots":6,"layout":[0,1,2,3,4,5],"punctuation":"?","timed":true,"key":"professorsmithannouncedthedateforthefinalexam|doyouthinkitsgoingtobeonlineorinperson"},{"id":"SS-F-08","category":"Relative clauses","prompt":"Why did you miss marching band practice yesterday?","answer":"I had another appointment that I couldn't reschedule.","chunks":["another","appointment","that","I","couldn't","reschedule"],"slots":6,"layout":["I had",0,1,2,3,4,5],"punctuation":".","timed":true,"key":"whydidyoumissmarchingbandpracticeyesterday|ihadanotherappointmentthaticouldntreschedule"},{"id":"SS-F-07","category":"Direct questions","prompt":"Tomorrow is the big game between our school and the rival team.","answer":"What time does the game start?","chunks":["what","time","the","game","start"],"slots":5,"layout":[0,1,"does",2,3,4],"punctuation":"?","timed":true,"key":"tomorrowisthebiggamebetweenourschoolandtherivalteam|whattimedoesthegamestart"},{"id":"SS-B-05","category":"Embedded questions","prompt":"The presentation you gave was very insightful.","answer":"Do you know if the audience had any questions afterward?","chunks":["do you","know","if","the audience","had","any questions"],"slots":6,"layout":[0,1,2,3,4,5,"afterward"],"punctuation":"?","timed":true,"key":"thepresentationyougavewasveryinsightful|doyouknowiftheaudiencehadanyquestionsafterward"},{"id":"SS-C-09","category":"Relative clauses","prompt":"Who will be joining us for the Business Club meeting?","answer":"My classmate who majors in marketing will attend.","chunks":["my classmate","who","majors","in","marketing","will"],"slots":6,"layout":[0,1,2,3,4,5,"attend"],"punctuation":".","timed":true,"key":"whowillbejoiningusforthebusinessclubmeeting|myclassmatewhomajorsinmarketingwillattend"},{"id":"SS-D-01","category":"Embedded questions","prompt":"What did the instructor say about the exam format?","answer":"She wanted to clarify how the questions would be structured and graded.","chunks":["to clarify","how the","questions would","be structured","and graded"],"slots":5,"layout":["She wanted",0,1,2,3,4],"punctuation":".","timed":true,"key":"whatdidtheinstructorsayabouttheexamformat|shewantedtoclarifyhowthequestionswouldbestructuredandgraded"},{"id":"SS-B-06","category":"Embedded questions","prompt":"The university's conference on climate change was very informative.","answer":"Do you know if the keynote speech will be available online?","chunks":["do you","know if","the keynote","speech will","be available"],"slots":5,"layout":[0,1,2,3,4,"online"],"punctuation":"?","timed":true,"key":"theuniversitysconferenceonclimatechangewasveryinformative|doyouknowifthekeynotespeechwillbeavailableonline"},{"id":"SS-A-01","category":"Embedded questions","prompt":"I saw an advertisement for a new online course in data science.","answer":"Can you tell me whether it includes practical projects?","chunks":["you","tell","me whether","it includes","practical","projects"],"slots":6,"layout":["Can",0,1,2,3,4,5],"punctuation":"?","timed":true,"key":"isawanadvertisementforanewonlinecourseindatascience|canyoutellmewhetheritincludespracticalprojects"},{"id":"SS-H-10","category":"Negation","prompt":"Are you able to attend the health and wellness seminar this afternoon?","answer":"Unfortunately, I do not have the time.","chunks":["I","do","not","have","the","time"],"slots":6,"layout":["Unfortunately,",0,1,2,3,4,5],"punctuation":".","timed":true,"key":"areyouabletoattendthehealthandwellnessseminarthisafternoon|unfortunatelyidonothavethetime"},{"id":"SS-C-03","category":"Embedded questions","prompt":"What did the speaker focus on during the seminar?","answer":"She wanted to emphasize how technological advancements are crucial in education.","chunks":["to emphasize","how technological","advancements are","crucial in","education"],"slots":5,"layout":["She wanted",0,1,2,3,4],"punctuation":".","timed":true,"key":"whatdidthespeakerfocusonduringtheseminar|shewantedtoemphasizehowtechnologicaladvancementsarecrucialineducation"},{"id":"SS-B-10","category":"Relative clauses","prompt":"Where did you put the class notes?","answer":"They are in the drawer where I keep the textbooks.","chunks":["they","are","where","I","keep","the","textbooks"],"slots":7,"layout":[0,1,"in the drawer",2,3,4,5,6],"punctuation":".","timed":true,"key":"wheredidyouputtheclassnotes|theyareinthedrawerwhereikeepthetextbooks"},{"id":"SS-A-07","category":"Direct questions","prompt":"I'm studying in Japan next semester with the semester abroad program.","answer":"What places do you plan to visit?","chunks":["what","do","you","plan","to","visit"],"slots":6,"layout":[0,"places",1,2,3,4,5],"punctuation":"?","timed":true,"key":"imstudyinginjapannextsemesterwiththesemesterabroadprogram|whatplacesdoyouplantovisit"},{"id":"SS-A-04","category":"Direct questions","prompt":"I missed the lecture yesterday.","answer":"Did someone record it?","chunks":["someone","record","it"],"slots":3,"layout":["Did",0,1,2],"punctuation":"?","timed":true,"key":"imissedthelectureyesterday|didsomeonerecordit"},{"id":"12-07","category":"Relative clauses","prompt":"What is your favorite place to relax?","answer":"The park that is close to campus is my favorite spot.","chunks":["the","park that","is close","to campus","is","my"],"slots":6,"layout":[0,1,2,3,4,5,"favorite spot"],"punctuation":".","timed":true,"key":"whatisyourfavoriteplacetorelax|theparkthatisclosetocampusismyfavoritespot"},{"id":"SS-B-04","category":"Relative clauses","prompt":"Why didn't you attend the outdoor club meeting yesterday?","answer":"The email I received said it was canceled.","chunks":["the email","I","received","said it","was canceled"],"slots":5,"layout":[0,1,2,3,4],"punctuation":".","timed":true,"key":"whydidntyouattendtheoutdoorclubmeetingyesterday|theemailireceivedsaiditwascanceled"},{"id":"SS-B-07","category":"Embedded questions","prompt":"The spring festival on campus was a lot of fun last year.","answer":"Do you know if they plan to have it again this year?","chunks":["do you","know","if","they","plan to have","it"],"slots":6,"layout":[0,1,2,3,4,5,"again this year"],"punctuation":"?","timed":true,"key":"thespringfestivaloncampuswasalotoffunlastyear|doyouknowiftheyplantohaveitagainthisyear"},{"id":"SS-H-06","category":"Embedded questions","prompt":"Our group has been working really hard on the presentation for Spanish class.","answer":"When do you think it will be finished?","chunks":["when","you","think","it","will be finished"],"slots":5,"layout":[0,"do",1,2,3,4],"punctuation":"?","timed":true,"key":"ourgrouphasbeenworkingreallyhardonthepresentationforspanishclass|whendoyouthinkitwillbefinished"},{"id":"SS-D-06","category":"Embedded questions","prompt":"I spoke with the professor about the assignment. What would you like to know?","answer":"Could you tell me if she approved our proposal for our group project?","chunks":["tell","me","if she","approved our","proposal for"],"slots":5,"layout":["Could you",0,1,2,3,4,"our group project"],"punctuation":"?","timed":true,"key":"ispokewiththeprofessorabouttheassignmentwhatwouldyouliketoknow|couldyoutellmeifsheapprovedourproposalforourgroupproject"},{"id":"SS-D-07","category":"Embedded questions","prompt":"Did you see the announcement about the new class attendance policies?","answer":"Can you tell me whether there are any major changes?","chunks":["you","tell","me whether","there are","any major","changes"],"slots":6,"layout":["Can",0,1,2,3,4,5],"punctuation":"?","timed":true,"key":"didyouseetheannouncementaboutthenewclassattendancepolicies|canyoutellmewhetherthereareanymajorchanges"},{"id":"SS-H-05","category":"Negation","prompt":"Are you planning to attend the workshop on Saturday?","answer":"I have no intention of going.","chunks":["I","no","intention","of","going"],"slots":5,"layout":[0,"have",1,2,3,4],"punctuation":".","timed":true,"key":"areyouplanningtoattendtheworkshoponsaturday|ihavenointentionofgoing"},{"id":"SS-F-01","category":"Direct questions","prompt":"I'm thinking about getting a new laptop.","answer":"Which brand are you considering?","chunks":["which","brand","you","considering"],"slots":4,"layout":[0,1,"are",2,3],"punctuation":"?","timed":true,"key":"imthinkingaboutgettinganewlaptop|whichbrandareyouconsidering"},{"id":"SS-B-03","category":"Relative clauses","prompt":"Where did you find the article you used in your presentation?","answer":"It was in the magazine that I read at the library.","chunks":["it was","in the","I","read","at","the library"],"slots":6,"layout":[0,1,"magazine that",2,3,4,5],"punctuation":".","timed":true,"key":"wheredidyoufindthearticleyouusedinyourpresentation|itwasinthemagazinethatireadatthelibrary"},{"id":"SS-A-09","category":"Negation","prompt":"Did you manage to complete your assignment on time?","answer":"I couldn't finish it before the deadline.","chunks":["I","couldn't","finish","it","before","the deadline"],"slots":6,"layout":[0,1,2,3,4,5],"punctuation":".","timed":true,"key":"didyoumanagetocompleteyourassignmentontime|icouldntfinishitbeforethedeadline"},{"id":"SS-A-06","category":"Relative clauses","prompt":"Why are you carrying that heavy bag?","answer":"It has some books that I need to return to the campus library.","chunks":["some books","that I","need to","return to","the","campus library"],"slots":6,"layout":["It has",0,1,2,3,4,5],"punctuation":".","timed":true,"key":"whyareyoucarryingthatheavybag|ithassomebooksthatineedtoreturntothecampuslibrary"},{"id":"SS-F-03","category":"Direct questions","prompt":"I'm planning to visit the new museum exhibit during semester break.","answer":"Is it free to enter?","chunks":["is","free","to","enter"],"slots":4,"layout":[0,"it",1,2,3],"punctuation":"?","timed":true,"key":"implanningtovisitthenewmuseumexhibitduringsemesterbreak|isitfreetoenter"},{"id":"SS-H-03","category":"Embedded questions","prompt":"Do you have a question about the interview process for the research position at the Chemistry Department?","answer":"Yes. Do you know if I will speak with the head of the department?","chunks":["you","know","if","I","will","speak with","stopped"],"slots":6,"layout":["Yes. Do",0,1,2,3,4,5,"the head of the department"],"punctuation":"?","timed":true,"key":"doyouhaveaquestionabouttheinterviewprocessfortheresearchpositionatthechemistrydepartment|yesdoyouknowifiwillspeakwiththeheadofthedepartment"}],"guide":{"Cause / reason":"A cause is expressed with because, because of or a similar construction.","Coordination":"And, but or or connects clauses or other grammatically equal units.","Direct questions":"The target is the word order of the main question.","Embedded questions":"A wh-word, if or whether introduces a question inside a larger clause. Use statement order inside it.","Infinitive":"The target is a to + base verb construction, such as time to participate.","Negation":"The placement or formation of a negative is the main target.","Noun clauses":"A declarative content clause functions as a noun, such as a that-clause after suggest.","Obligation":"The sentence uses a form such as have to to express a requirement.","Past perfect":"Had + past participle places an event before another past point.","Phrasal verbs":"A verb and particle form a unit whose order is central to the item.","Present perfect":"Have or has + past participle is the main target in a statement.","Present perfect passive":"Have or has been + past participle gives the present perfect passive.","Present perfect questions":"The main question uses have or has before the subject followed by a past participle.","Relative clauses":"The clause describes a noun or pronoun, with who, that, which or an omitted object relative pronoun.","Time clauses":"A word such as when, before or after introduces a clause that sets the time.","Verb patterns":"The target is a complement pattern licensed by a specific verb or expression.","Word order":"General placement of words or phrases is the main target."},"tests":[["117-05","20-08","22-08","22-01","10-04","118-08","23-06","24-02","22-06","24-01"],["10-03","20-03","118-03","22-04","24-08","23-07","117-04","20-05","118-06","22-10"],["23-10","24-03","118-07","117-10","22-05","20-07","20-10","22-02","118-02","23-05"],["22-03","20-04","23-04","20-01","10-10","24-05","10-09","23-09","24-06","24-07"],["117-07","11-10","23-01","24-04","20-06","22-09","10-08","24-09","23-03","23-08"],["SS-C-08","SS-C-02","13-06","SS-F-02","SS-G-02","SS-D-03","SS-A-10","SS-D-09","SS-C-07","SS-H-08"],["12-03","SS-D-02","SS-C-01","SS-C-10","10-07","SS-G-10","20-02","SS-G-05","SS-F-05","SS-F-06"],["SS-D-08","SS-A-02","SS-A-03","SS-D-05","SS-H-09","23-02","SS-F-04","SS-D-10","SS-B-08","SS-B-02"],["20-09","SS-G-08","SS-C-05","SS-D-04","SS-B-09","SS-F-08","SS-F-07","SS-B-05","SS-C-09","SS-D-01"],["SS-B-06","SS-A-01","SS-H-10","SS-C-03","SS-B-10","SS-A-07","SS-A-04","12-07","SS-B-04","SS-B-07"],["SS-H-06","SS-D-06","SS-D-07","SS-H-05","SS-F-01","SS-B-03","SS-A-09","SS-A-06","SS-F-03","SS-H-03"]]}</script>
+<script>
+'use strict';
+const {mode, questions: bank, guide, tests: mixedTests} = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const categories = [...new Set(bank.map(q => q.category))].sort((a,b) => a.localeCompare(b));
+const questionSeconds = 35;
+const questionsById = new Map(bank.map(q => [q.id, q]));
+const progressKey = 'dasha-english.build-a-sentence.mixed.35sec.v1';
+let state;
+let interval;
+let progress = {attempts:[]};
+let browserStorage = true;
+let lastReviewWasMixed = false;
+
+function loadProgress() {
+  if (!browserStorage) return;
+  try {
+    const saved = localStorage.getItem(progressKey);
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (!Array.isArray(data.attempts)) throw new Error('Invalid history');
+      progress = data;
+    }
+  } catch {
+    browserStorage = false;
+  }
+}
+
+function saveProgress() {
+  if (!browserStorage) return;
+  try {
+    localStorage.setItem(progressKey, JSON.stringify(progress));
+  } catch {
+    browserStorage = false;
+  }
+}
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
+}
+
+function visible(section) {
+  for (const id of ['home','session','review']) $(id).hidden = id !== section;
+}
+
+function fillGroups() {
+  $('group').replaceChildren(...categories.map(group => {
+    const count = bank.filter(q => q.category === group).length;
+    return new Option(group + ' (' + count + ')', group);
+  }));
+}
+
+function start(testNumber = 0) {
+  clearInterval(interval);
+  const mixed = testNumber > 0;
+  if (mixed) loadProgress();
+  if (mixed && !mixedTests[testNumber-1]) return;
+  const group = $('group').value;
+  const questions = mixed ? mixedTests[testNumber-1].map(id => questionsById.get(id))
+    : shuffle(bank.filter(q => q.category === group));
+  if (!questions.length) return;
+  state = {mixed, testNumber, questions, i:0, selected: null, entered:Date.now(),
+    timed:!mixed && $('pace').value === 'target', ended:false, items:questions.map(q => ({
+      answers:Array(q.slots).fill(null), order:shuffle(q.chunks.map((_,i) => i)), checked:false, elapsed:0, expired:false
+    }))};
+  visible('session');
+  render();
+  interval = setInterval(updateClock, 150);
+}
+
+function current() { return [state.questions[state.i], state.items[state.i]]; }
+const normalize = value => value.replace(/[’‘]/g,"'").toLocaleLowerCase('en');
+function correct(q,item) {
+  return item.answers.every((answer,i) => answer !== null && normalize(q.chunks[answer]) === normalize(q.chunks[i]));
+}
+function joined(q,item) {
+  const sentence = q.layout.map(p => typeof p === 'string' ? p : item.answers[p] === null ? '___' : q.chunks[item.answers[p]]).join(' ') + q.punctuation;
+  return sentence.replace(/^\p{L}/u, letter => letter.toLocaleUpperCase('en'));
+}
+function button(text, action, className = '') {
+  const node = document.createElement('button');
+  node.type = 'button';
+  node.textContent = text;
+  node.className = className;
+  node.addEventListener('click',action);
+  return node;
+}
+function line(text, parent) {
+  const p = document.createElement('p');
+  p.textContent = text;
+  parent.append(p);
+}
+
+function render() {
+  const [q,item] = current();
+  const testLabel = state.mixed ? 'Mixed Test ' + state.testNumber + ' · ' : '';
+  $('position').textContent = testLabel + 'Question ' + (state.i+1) + ' of ' + state.questions.length;
+  $('prompt').textContent = q.prompt;
+  $('numbers').hidden = state.mixed;
+  $('numbers').replaceChildren(...(state.mixed ? [] : state.items).map((entry,i) => {
+    const node = button(i+1, () => go(i), entry.answers.every(v => v !== null) ? 'done' : '');
+    node.setAttribute('aria-label','Question ' + (i+1));
+    if (i === state.i) node.setAttribute('aria-current','step');
+    return node;
+  }));
+  $('builder').replaceChildren(...q.layout.map(part => {
+    if (typeof part === 'string') {
+      const fixed = document.createElement('span');
+      fixed.textContent = part;
+      return fixed;
+    }
+    const value = item.answers[part];
+    const node = button(value === null ? '' : q.chunks[value], () => {
+      if (value !== null) item.answers[part] = null;
+      state.selected = part;
+      item.checked = false;
+      render();
+      $('builder').querySelectorAll('button')[part]?.focus();
+    }, value === null ? 'slot' : 'slot filled');
+    node.setAttribute('aria-label','Blank ' + (part+1) + (value === null ? '' : ', ' + q.chunks[value]));
+    node.setAttribute('aria-pressed', String(state.selected === part));
+    return node;
+  }));
+  $('builder').append(q.punctuation);
+  $('tiles').replaceChildren(...item.order.map(i => {
+    const node = button(q.chunks[i], () => {
+      const slot = state.selected ?? item.answers.indexOf(null);
+      if (slot < 0 || item.answers[slot] !== null) return;
+      item.answers[slot] = i;
+      state.selected = null;
+      item.checked = false;
+      render();
+      ($('tiles').querySelector('button:not([hidden]):not([disabled])') || (state.mixed ? ($('next').hidden ? $('submit') : $('next')) : $('check'))).focus();
+    }, 'tile');
+    node.hidden = item.answers.includes(i);
+    node.disabled = item.answers.every(value => value !== null);
+    return node;
+  }));
+  $('back').hidden = state.mixed;
+  $('back').disabled = state.i === 0;
+  $('clear').disabled = item.answers.every(value => value === null);
+  $('check').hidden = state.mixed;
+  $('check').disabled = item.answers.includes(null);
+  $('next').hidden = state.i === state.questions.length-1;
+  $('submit').hidden = state.mixed && !$('next').hidden;
+  $('submit').textContent = state.mixed ? 'Submit test' : 'Finish & review';
+  $('feedback').hidden = !item.checked;
+  $('feedback').replaceChildren();
+  if (item.checked) {
+    line(correct(q,item) ? 'Correct.' : 'Expected answer: ' + q.answer, $('feedback'));
+    line('Grammar: ' + q.category + '.', $('feedback'));
+    if (guide[q.category]) line(guide[q.category], $('feedback'));
+  }
+  updateClock();
+}
+
+function go(index) {
+  current()[1].elapsed += Date.now() - state.entered;
+  state.entered = Date.now();
+  state.i = index;
+  state.selected = null;
+  render();
+  if (state.mixed) $('position').focus();
+  else $('numbers').querySelector('[aria-current]')?.focus();
+}
+function clock(seconds) {
+  return Math.floor(seconds/60) + ':' + String(seconds%60).padStart(2,'0');
+}
+function updateClock() {
+  if (!state || state.ended) return;
+  const node = $('clock');
+  if (state.mixed) {
+    const left = Math.max(0, Math.ceil((questionSeconds*1000 - Date.now() + state.entered)/1000));
+    node.textContent = clock(left);
+    node.classList.toggle('over',left <= 5);
+    if (!left) {
+      current()[1].expired = true;
+      if (state.i === state.questions.length-1) finish(true);
+      else go(state.i+1);
+    }
+  } else {
+    const elapsed = Math.floor((current()[1].elapsed + Date.now() - state.entered)/1000);
+    const left = questionSeconds - elapsed;
+    node.textContent = state.timed ? (left < 0 ? '+' : '') + clock(Math.abs(left)) : 'Untimed';
+    node.classList.toggle('over',state.timed && left < 0);
+  }
+}
+
+function finish(expired) {
+  if (state.ended) return;
+  state.ended = true;
+  clearInterval(interval);
+  const mode = state.mixed ? 'Mixed Test' : 'Practice by Grammar';
+  const items = state.questions.map((q,i) => {
+    const entry = state.items[i];
+    const blank = entry.answers.every(value => value === null);
+    const status = blank ? 'skipped' : correct(q,entry) ? 'correct' : 'incorrect';
+    return {status, category:q.category, prompt:q.prompt, answer:q.answer,
+      response:status === 'incorrect' ? joined(q,entry) : '', expired:entry.expired};
+  });
+  const report = {mode, mixed:state.mixed, items, expired};
+  if (state.mixed) {
+    loadProgress();
+    report.testNumber = state.testNumber;
+    report.completedAt = Date.now();
+    progress.attempts.push(report);
+    saveProgress();
+  }
+  showReview(report);
+}
+
+function mixedLabel(report) {
+  return report.testNumber ? 'Mixed Test ' + report.testNumber : 'Random set ' + report.number;
+}
+
+function showReview(report) {
+  lastReviewWasMixed = report.mixed;
+  $('again').textContent = report.mixed ? 'Choose a mixed test' : 'Try another set';
+  const sections = {incorrect:$('mistakes'), skipped:$('skipped'), correct:$('correct-answers')};
+  Object.values(sections).forEach(section => section.replaceChildren());
+  const counts = {incorrect:0, skipped:0, correct:0};
+  report.items.forEach(({status, category, prompt, answer, response, expired},i) => {
+    counts[status]++;
+    const row = document.createElement('li');
+    line('Q' + (i+1) + ' · ' + category + (expired && status !== 'correct' ? ' · Time expired' : ''), row);
+    row.firstElementChild.className = 'result-item-title';
+    if (status !== 'correct') line(prompt,row);
+    if (status === 'incorrect') line('Your answer: ' + response,row);
+    line('Correct answer: ' + answer,row);
+    sections[status].append(row);
+  });
+  $('result').textContent = counts.correct + ' of ' + report.items.length + ' correct';
+  const label = report.mixed ? mixedLabel(report) : report.mode;
+  $('result-note').textContent = label + ' · ' + counts.incorrect + ' incorrect · ' + counts.skipped + ' skipped' + (report.expired ? ' · Time is up' : '');
+  $('no-mistakes').hidden = counts.incorrect > 0;
+  $('skipped-title').textContent = 'Skipped questions (' + counts.skipped + ')';
+  $('correct-title').textContent = 'Correct answers (' + counts.correct + ')';
+  $('skipped-review').hidden = counts.skipped === 0;
+  $('skipped-review').open = counts.incorrect === 0 && counts.skipped > 0;
+  $('correct-review').hidden = counts.correct === 0;
+  $('correct-review').open = false;
+  visible('review');
+  $('result').focus();
+}
+
+function showHistory() {
+  loadProgress();
+  const selected = $('mixed-set').value;
+  const completed = new Set(progress.attempts.map(report => report.testNumber));
+  $('mixed-set').replaceChildren(...mixedTests.map((_,index) => {
+    const number = index+1;
+    return new Option('Mixed Test ' + number + (completed.has(number) ? ' · Completed' : ''), number);
+  }));
+  const firstNew = mixedTests.findIndex((_,index) => !completed.has(index+1)) + 1;
+  $('mixed-set').value = selected || String(firstNew || 1);
+  $('history-note').textContent = !browserStorage ? 'This browser could not save history. Results are available while this page stays open.'
+    : progress.attempts.length ? 'Completed tests are saved in this browser.' : 'Your completed mixed tests will appear here.';
+  $('history-items').replaceChildren(...[...progress.attempts].reverse().map(report => {
+    const row = document.createElement('li');
+    const date = new Date(report.completedAt).toLocaleString(undefined, {dateStyle:'medium', timeStyle:'short'});
+    const score = report.items.filter(item => item.status === 'correct').length;
+    row.append(button(mixedLabel(report) + ' · ' + score + '/' + report.items.length + ' · ' + date, () => showReview(report)));
+    return row;
+  }));
+}
+function home() {
+  clearInterval(interval);
+  if (mode === 'mixed') showHistory();
+  visible('home');
+  $(mode === 'mixed' ? 'start-mixed' : 'start-practice').focus();
+}
+
+$('practice-card').hidden = mode === 'mixed';
+$('mixed-card').hidden = mode === 'practice';
+$('history-card').hidden = mode === 'practice';
+$('bank-size').textContent = mode === 'mixed' ? mixedTests.length + ' tests · ' + bank.length + ' different questions'
+  : bank.length + ' questions across ' + categories.length + ' grammar categories.';
+$('start-practice').onclick = () => start();
+$('start-mixed').onclick = () => start(Number($('mixed-set').value));
+$('check').onclick = () => { current()[1].checked = true; render(); };
+$('clear').onclick = () => {
+  const entry = current()[1];
+  entry.answers.fill(null);
+  entry.checked = false;
+  state.selected = null;
+  render();
+};
+$('back').onclick = () => go(state.i-1);
+$('next').onclick = () => go(state.i+1);
+$('submit').onclick = () => finish(false);
+$('exit').onclick = home;
+$('review-home').onclick = home;
+$('again').onclick = () => {
+  if (lastReviewWasMixed) {
+    home();
+    $('mixed-set').focus();
+  } else start();
+};
+if (mode === 'mixed') showHistory();
+else fillGroups();
+</script>
+</html>
