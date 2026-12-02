@@ -233,12 +233,17 @@ h1 em { display:inline-block; color:#3973ba; font-family:Georgia,'Times New Roma
 .welcome-page .hero-grid { min-height:0; padding-block:64px 76px; }
 .hero-promise { display:block; margin-top:17px; font-size:.49em; line-height:1.16; letter-spacing:-.04em; }
 .welcome-page .hero-copy > p { margin-bottom:25px; }
-.demo-start { position:relative; }
-.cursor-cue { position:absolute; right:-15px; bottom:-15px; width:25px; height:28px; pointer-events:none; opacity:0; filter:drop-shadow(0 1px 2px #1b31493b); animation:welcome-cursor 1.4s .55s ease-in-out; }
-.cursor-cue svg { width:100%; height:100%; overflow:visible; }
-.demo-start:hover .cursor-cue,.hero-grid.engaged .cursor-cue { animation:none; }
-.welcome-page .hero-dino { width:145px; left:-109px; pointer-events:none; transform-origin:70% 88%; animation:welcome-peek .8s .4s ease-out; }
-.welcome-page .hero-dino.demo-nod { animation:welcome-nod .46s ease-in-out; }
+.welcome-page .demo-start { position:relative; background:#9b254d; border-color:#9b254d; padding-right:57px; box-shadow:0 4px 12px #9b254d33; }
+.welcome-page .demo-start:hover { background:#7e1f40; border-color:#7e1f40; }
+.cursor-cue { position:absolute; right:13px; top:50%; width:30px; height:30px; display:grid; place-items:center; pointer-events:none; border-radius:50%; background:#ffffff25; transform:translateY(-50%); animation:welcome-cursor 2.3s .65s ease-in-out 2; }
+.cursor-cue svg { width:21px; height:23px; overflow:visible; }
+.demo-start:hover .cursor-cue { background:#ffffff48; }
+.demo-start.demo-activated .cursor-cue { animation:none; }
+.welcome-page .demo-topline { display:grid; grid-template-columns:54px minmax(0,1fr) auto; gap:10px; align-items:center; }
+.demo-mascot { position:relative; display:grid; place-items:center; width:54px; height:59px; border-radius:12px; background:#f0f5eb; }
+.demo-mascot::before { content:""; position:absolute; inset:auto 8px 6px; height:5px; border-radius:50%; background:#dce5d3; }
+.welcome-page .hero-dino { position:relative; inset:auto; width:49px; height:auto; margin:0; pointer-events:none; transform-origin:55% 85%; animation:welcome-peek 1.6s .35s ease-in-out 3; }
+.welcome-page .hero-dino.demo-nod { animation:welcome-nod .6s ease-in-out; }
 .welcome-page .demo-card { scroll-margin-top:20px; }
 .welcome-page .demo-question { margin:19px 0 7px; }
 .demo-instruction { margin:0 0 12px; color:#285990; font-size:15px; line-height:1.4; font-weight:650; }
@@ -269,22 +274,16 @@ h1 em { display:inline-block; color:#3973ba; font-family:Georgia,'Times New Roma
 .welcome-page .path-section { padding-top:82px; }
 .welcome-page .path-card--skills { background:#ecf5f7; }
 .welcome-page .path-card--practice { background:#eef1fa; }
-@keyframes welcome-cursor { 0% { opacity:0; transform:translate(10px,9px); } 38%,74% { opacity:1; transform:translate(-6px,-6px); } 58% { opacity:1; transform:translate(-6px,-6px) scale(.83); } 100% { opacity:0; transform:translate(-6px,-6px); } }
+@keyframes welcome-cursor { 20%,60% { transform:translate(-4px,-50%); } 38% { background:#ffffff58; transform:translate(-5px,-50%) scale(.8); } }
 @keyframes welcome-option { 50% { background:#e5f0ff; border-color:#82a9d9; } }
-@keyframes welcome-peek { 0% { opacity:.45; transform:translateX(16px) rotate(-4deg); } 65% { transform:translateX(-4px) rotate(2deg); } }
-@keyframes welcome-nod { 45% { transform:rotate(7deg) translateY(-3px); } }
-@media (max-width:1120px) and (min-width:781px) {
-  .welcome-page .hero-dino { width:126px; left:-95px; }
-}
+@keyframes welcome-peek { 25% { transform:rotate(-10deg); } 52% { transform:rotate(9deg); } 73% { transform:rotate(-4deg); } }
+@keyframes welcome-nod { 36%,68% { transform:rotate(13deg) scaleY(.94); } 54% { transform:rotate(-7deg); } }
 @media (max-width:780px) {
   .welcome-page .hero-grid { padding-block:48px 58px; gap:36px; }
-  .welcome-page .hero-interaction { padding-left:82px; }
-  .welcome-page .hero-dino { width:112px; left:-10px; }
+  .welcome-page .hero-interaction { padding-left:0; justify-content:flex-start; }
 }
 @media (max-width:610px) {
-  .welcome-page .hero-grid { gap:55px; }
-  .welcome-page .hero-interaction { padding-left:0; }
-  .welcome-page .hero-dino { position:absolute; left:auto; right:4px; bottom:auto; top:-57px; width:78px; margin:0; }
+  .welcome-page .hero-grid { gap:28px; }
   .welcome-page .hero-actions { align-items:flex-start; }
   .quick-links { grid-template-columns:1fr; }
   .welcome-page .path-section { padding-top:60px; }

@@ -51,9 +51,17 @@
 
     hero.addEventListener('focusin', () => hero.classList.add('engaged'), { once: true });
     hero.addEventListener('pointerdown', () => hero.classList.add('engaged'), { once: true });
+    function nod() {
+      dino.classList.remove('demo-nod');
+      void dino.offsetWidth;
+      dino.classList.add('demo-nod');
+    }
+
     hero.querySelector('.demo-start').addEventListener('click', event => {
       event.preventDefault();
+      event.currentTarget.classList.add('demo-activated');
       options[0].focus();
+      nod();
     });
 
     options.forEach(option => option.addEventListener('click', () => {
@@ -66,11 +74,7 @@
       feedback.textContent = item.feedback[word];
       next.textContent = itemIndex + 1 < items.length ? 'Next question' : 'Start over';
       next.hidden = !correct;
-      if (correct) {
-        dino.classList.remove('demo-nod');
-        void dino.offsetWidth;
-        dino.classList.add('demo-nod');
-      }
+      if (correct) nod();
     }));
     next.addEventListener('click', () => {
       itemIndex = (itemIndex + 1) % items.length;
