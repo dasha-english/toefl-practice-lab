@@ -1,28 +1,83 @@
 // Standalone site interactions. No tracker, backend or third-party framework required.
 (() => {
+  const hero = document.querySelector('.hero-grid');
   const options = [...document.querySelectorAll('.answer-option')];
+  const question = document.getElementById('demo-question');
   const feedback = document.getElementById('demo-feedback');
-  const reset = document.getElementById('demo-reset');
-  if (options.length && feedback && reset) {
-    options.forEach(option => option.addEventListener('click', () => {
-      const correct = option.dataset.answer === 'plausible';
-      options.forEach(btn => {
-        btn.disabled = true;
-        if (btn.dataset.answer === 'plausible') btn.dataset.state = 'correct';
+  const next = document.getElementById('demo-reset');
+  if (hero && options.length && question && feedback && next) {
+    const dino = hero.querySelector('.hero-dino');
+    const items = [
+      {
+        before: 'The research provided a ', after: ' explanation for the unexpected results.',
+        choices: ['plausible', 'arbitrary', 'negligible'],
+        answer: 'plausible',
+        feedback: {
+          plausible: 'Correct. A plausible explanation is one that could reasonably be true.',
+          arbitrary: 'Arbitrary means based on chance or personal choice. Look for a word that means believable.',
+          negligible: 'Negligible means too small to matter. Look for a word that means believable.'
+        }
+      },
+      {
+        before: 'The library added more study rooms to ', after: ' demand during exam week.',
+        choices: ['conduct', 'meet', 'draw'],
+        answer: 'meet',
+        feedback: {
+          conduct: 'You conduct research or an interview. Which verb means to provide enough for what people need?',
+          meet: 'Correct. To meet demand means to provide enough of something for the people who need it.',
+          draw: 'You can draw attention or draw a conclusion. Here, the rooms must be enough for what students need.'
+        }
+      }
+    ];
+    let itemIndex = 0;
+
+    function showItem() {
+      const item = items[itemIndex];
+      const blank = document.createElement('span');
+      blank.className = 'blank';
+      blank.textContent = '____';
+      question.replaceChildren(item.before, blank, item.after);
+      question.closest('.demo-card').dataset.answer = item.answer;
+      options.forEach((option, index) => {
+        const word = item.choices[index];
+        option.dataset.answer = word;
+        delete option.dataset.state;
+        option.lastChild.textContent = ' ' + word;
       });
-      if (!correct) option.dataset.state = 'wrong';
-      feedback.textContent = correct
-        ? 'Exactly. “Plausible” means reasonable or believable.'
-        : 'Not quite. “Plausible” means reasonable or believable.';
-      feedback.classList.toggle('correct', correct);
-      reset.hidden = false;
-    }));
-    reset.addEventListener('click', () => {
-      options.forEach(btn => { btn.disabled = false; delete btn.dataset.state; });
-      feedback.textContent = 'Pick an answer to see instant feedback.';
-      feedback.classList.remove('correct');
-      reset.hidden = true;
+      feedback.textContent = '';
+      delete feedback.dataset.state;
+      next.hidden = true;
+    }
+
+    hero.addEventListener('focusin', () => hero.classList.add('engaged'), { once: true });
+    hero.addEventListener('pointerdown', () => hero.classList.add('engaged'), { once: true });
+    hero.querySelector('.demo-start').addEventListener('click', event => {
+      event.preventDefault();
+      options[0].focus();
     });
+
+    options.forEach(option => option.addEventListener('click', () => {
+      const item = items[itemIndex];
+      const word = option.dataset.answer;
+      const correct = word === item.answer;
+      options.forEach(button => delete button.dataset.state);
+      option.dataset.state = correct ? 'correct' : 'wrong';
+      feedback.dataset.state = option.dataset.state;
+      feedback.textContent = item.feedback[word];
+      next.textContent = itemIndex + 1 < items.length ? 'Next question' : 'Start over';
+      next.hidden = !correct;
+      if (correct) {
+        dino.classList.remove('demo-nod');
+        void dino.offsetWidth;
+        dino.classList.add('demo-nod');
+      }
+    }));
+    next.addEventListener('click', () => {
+      itemIndex = (itemIndex + 1) % items.length;
+      showItem();
+      options[0].focus();
+    });
+    showItem();
   }
 
   const menuToggle = document.querySelector('.menu-toggle');
@@ -158,7 +213,7 @@
     if (!btn || !enabled) return;
     const answer = btn.closest('.answer-option');
     if (answer) {
-      const correct = answer.dataset.answer === 'plausible';
+      const correct = answer.dataset.answer === answer.closest('.demo-card').dataset.answer;
       if (correct) { tone(523, 0.11, 0, 0.017); tone(784, 0.16, 0.10, 0.014); }
       else tone(270, 0.12, 0, 0.011);
     } else tone(390, 0.065, 0, 0.009);

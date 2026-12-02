@@ -5,18 +5,18 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#f6f9fd" name="theme-color"/>
 <meta content="Free, interactive TOEFL practice and focused skill builders. Learn, practice and prepare at your own pace." name="description"/>
-<title>Free TOEFL Practice &amp; Skill Builders | dashaenglish.</title>
+<title>Free TOEFL Practice &amp; Skill Builders | Exam Training Lab</title>
 <link href="https://fonts.googleapis.com/" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="assets/styles.css" rel="stylesheet"/>
-<script defer="" src="assets/script.js"></script>
+<link href="assets/styles.css?v=welcome-2" rel="stylesheet"/>
+<script defer="" src="assets/script.js?v=welcome-2"></script>
 </head>
-<body>
+<body class="welcome-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container nav-row">
-<a aria-label="dashaenglish TOEFL homepage" class="brand" href="index.html"><span class="brand-dark">dasha</span><span class="brand-blue">english.</span><span class="brand-slash"> / TOEFL</span></a>
+<a class="brand brand-dark" href="index.html">Exam Training Lab</a>
 <nav aria-label="Main navigation" class="main-nav">
 <a href="#skills">Skill Builders</a>
 <a href="#test-practice">Test Practice</a>
@@ -40,20 +40,20 @@
 <svg aria-hidden="true" class="announcement-icon" fill="none" viewbox="0 0 32 32"><path d="M5 14.5h6l14-7v17l-14-7H5zM10 18l2.3 7h4.3l-2.7-8M26 13l3-1.5M26.5 18H30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"></path></svg>
 <span class="announcement-head">Updated for the January 2026 TOEFL format</span>
 <span aria-hidden="true" class="announcement-divider"></span>
-<span class="announcement-copy">New task types, practice sets, and skill trainers.</span>
+<span class="announcement-copy">New task types, practice sets and skill trainers.</span>
 </div>
 <div class="hero-grid">
 <div class="hero-copy">
-<h1 id="hero-title">Practice for the<br/><em>new TOEFL.</em><br/>Right here.</h1>
-<p>Free interactive trainers that build the skills underneath the test, then let you practice every task, timed or at your own pace.</p>
+<h1 id="hero-title">Practice for the<br/><em>new TOEFL.</em><span class="hero-promise">Learn the skills behind the test.</span></h1>
+<p>Build a skill with short drills, then use it in an exam-style task.</p>
 <div class="hero-actions">
-<a class="btn btn-primary btn-lg" href="#choose-path">Start practicing — free <span aria-hidden="true">↗</span></a>
-<a class="btn btn-secondary btn-lg" href="#choose-path">Explore all trainers</a>
+<a class="btn btn-primary btn-lg demo-start" href="#vocabulary-demo">Try a free exercise
+<span aria-hidden="true" class="cursor-cue"><svg viewBox="0 0 25 28"><path d="M3 2v20l5.2-5.1 4.1 8.1 3.6-1.8-4.1-8.1h7.4Z" fill="#a12650" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span></a>
 </div>
 </div>
 <div class="hero-interaction">
 <img alt="A friendly green dinosaur holding a book" class="hero-dino" height="212" src="assets/dino.svg" width="205"/>
-<div aria-label="Interactive vocabulary demonstration" class="demo-card">
+<div aria-label="Interactive vocabulary demonstration" class="demo-card" id="vocabulary-demo">
 <div class="demo-topline">
 <div class="demo-eyebrow">Vocabulary <span class="eyebrow-dot">·</span> Word choice</div>
 <button aria-label="Enable optional interface sounds" aria-pressed="false" class="sound-toggle" id="sound-toggle" title="Optional sounds (off by default)" type="button">
@@ -61,18 +61,32 @@
 <span id="sound-toggle-label">Sound off</span>
 </button>
 </div>
-<p class="demo-question">The research provided a <span class="blank">____</span> explanation for the unexpected results.</p>
-<div aria-label="Choose the best word" class="answer-list" role="group">
+<p class="demo-question" id="demo-question">The research provided a <span class="blank">____</span> explanation for the unexpected results.</p>
+<p class="demo-instruction" id="demo-instruction">Pick an answer to see why it fits.</p>
+<div aria-labelledby="demo-question" aria-describedby="demo-instruction" class="answer-list" role="group">
 <button class="answer-option" data-answer="plausible" type="button"><span class="option-letter">A.</span> plausible</button>
 <button class="answer-option" data-answer="arbitrary" type="button"><span class="option-letter">B.</span> arbitrary</button>
 <button class="answer-option" data-answer="negligible" type="button"><span class="option-letter">C.</span> negligible</button>
 </div>
 <div class="demo-bottom">
-<p aria-live="polite" class="demo-feedback" id="demo-feedback">Pick an answer to see instant feedback.</p>
-<button class="demo-reset" hidden="" id="demo-reset" type="button">Try again ↻</button>
+<p class="demo-feedback" id="demo-feedback" role="status"></p>
+<button class="demo-reset" hidden="" id="demo-reset" type="button">Next question</button>
 </div>
 </div>
 </div>
+</div>
+</div>
+</section>
+<section aria-labelledby="quick-start-title" class="quick-start" id="quick-start">
+<div class="container">
+<div class="quick-start-heading">
+<h2 id="quick-start-title">Start with one exercise</h2>
+<button class="quick-check" data-open-check="" type="button">Not sure? Take the 3-minute check</button>
+</div>
+<div class="quick-links">
+<a class="quick-link" href="trainers/build-a-sentence-grammar.html"><span>I get stuck putting sentences together</span><strong>Build a Sentence</strong></a>
+<a class="quick-link" href="https://toefl-argument-practice.pages.dev/"><span>I run out of things to say</span><strong>Argument Builder</strong></a>
+<a class="quick-link" href="https://listen-and-repeat2.pages.dev/"><span>I want to practice speaking under time pressure</span><strong>Listen &amp; Repeat</strong></a>
 </div>
 </div>
 </section>
@@ -87,7 +101,7 @@
 <article class="path-card path-card--skills" id="skills">
 <svg aria-hidden="true" class="path-icon" fill="none" viewbox="0 0 56 56"><path d="M28 50V28M28 30C17 30 12 24 12 11c12 0 18 6 16 19ZM28 32c0-14 7-21 19-21 0 13-7 21-19 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>
 <h3>Build my skills</h3>
-<p class="path-description">Guided drills for the skills the test depends on. Good if you're not sure why tasks feel hard.</p>
+<p class="path-description">Practice word order, choose more precise words or build a fuller speaking answer with short, focused drills.</p>
 <p class="path-contents">Grammar · Vocabulary · Typing · Argument Builder</p>
 <a class="btn btn-secondary card-cta" href="skill-builders.html">Go to Skill Builders <span aria-hidden="true">→</span></a>
 </article>
@@ -95,12 +109,11 @@
 <article class="path-card path-card--practice" id="test-practice">
 <svg aria-hidden="true" class="path-icon" fill="none" viewbox="0 0 56 56"><circle cx="25" cy="30" r="21" stroke="currentColor" stroke-width="2.4"></circle><circle cx="25" cy="30" r="13" stroke="currentColor" stroke-width="2.4"></circle><circle cx="25" cy="30" r="5" stroke="currentColor" stroke-width="2.4"></circle><path d="m25 30 23-23m-10 0h10v10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
 <h3>Practice the TOEFL</h3>
-<p class="path-description">Every TOEFL task type, at your own pace or under timed conditions.</p>
+<p class="path-description">Try exam-style tasks in reading, listening, speaking and writing. Timed practice is available for selected tasks.</p>
 <p class="path-contents">Reading · Listening · Speaking · Writing</p>
 <a class="btn btn-secondary card-cta" href="test-practice.html">Go to Test Practice <span aria-hidden="true">→</span></a>
 </article>
 </div>
-<p class="path-help">Not sure which one you need? <button class="text-button" data-open-check="" type="button">Take the 3-minute check <span aria-hidden="true">→</span></button></p>
 </div>
 </section>
 <section aria-labelledby="about-heading" class="about-section section-space" id="about">
@@ -109,14 +122,14 @@
 <img alt="Dasha smiling in a black top" class="about-portrait" decoding="async" height="140" loading="lazy" src="assets/dasha-portrait.webp" width="140"/>
 <div class="about-heading-group"><p class="eyebrow">About me</p><h2 id="about-heading">Hi, I'm Dasha.</h2></div>
 <div aria-hidden="true" class="about-divider"></div>
-<p class="about-bio">MA in TESL/TEFL (Colorado State University), Fulbright scholar, 18 years teaching English. I build clear, practical TOEFL practice so you know exactly what to work on next.</p>
-<a class="about-site" href="https://dashaenglish.pro/" rel="noopener noreferrer" target="_blank">dashaenglish.pro <span aria-hidden="true">↗</span></a>
+<p class="about-bio">MA in TESL/TEFL (Colorado State University), Fulbright scholar, 18 years teaching English. I build TOEFL practice that helps you see what to work on next.</p>
+<a class="about-site" href="https://dashaenglish.pro/" rel="noopener noreferrer" target="_blank">More about Dasha <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
 </main>
 <footer class="site-footer">
-<div class="container footer-row"><span>© dashaenglish.pro</span><a href="https://dashaenglish.pro/" target="_blank" rel="noopener noreferrer">Meet Dasha · TOEFL teacher ↗</a></div>
+<div class="container footer-row"><span>© Exam Training Lab</span><a href="https://dashaenglish.pro/" target="_blank" rel="noopener noreferrer">Meet Dasha · TOEFL teacher ↗</a></div>
 </footer>
 <dialog aria-labelledby="check-title" class="check-dialog" id="check-dialog">
 <div class="dialog-inner">
