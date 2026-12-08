@@ -48,6 +48,10 @@ mark.attempt{text-decoration:line-through}
 [hidden]{display:none!important}
 @media(max-width:450px){main{margin:1.6rem auto}}
 .back-link{display:inline-block;margin-bottom:.75rem;color:var(--deep);font-weight:650}
+#repeat-transcript{margin-top:1rem}
+#repeat-transcript summary{width:fit-content;color:var(--deep);font-weight:700;cursor:pointer}
+#repeat-transcript summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#repeat-transcript p{margin-top:.55rem;padding:.65rem .85rem;background:var(--wash);border-radius:.5rem}
 </style>
 </head>
 <body>
@@ -86,6 +90,10 @@ mark.attempt{text-decoration:line-through}
     </div>
   </form>
   <div id="feedback" aria-live="polite" hidden></div>
+  <details id="repeat-transcript" hidden>
+    <summary>Show transcript</summary>
+    <p id="repeat-transcript-text"></p>
+  </details>
   <div class="actions">
     <button id="next" type="button" hidden>Continue</button>
     <button id="next-topic" type="button" class="secondary" hidden>Next topic</button>
@@ -179,6 +187,10 @@ function render(focus = true) {
   play.textContent = 'Play audio';
   play.disabled = false;
   form.hidden = !step || step.mode === 'repeat';
+  const repeatTranscript = $('repeat-transcript');
+  repeatTranscript.open = false;
+  repeatTranscript.hidden = step?.mode !== 'repeat';
+  $('repeat-transcript-text').textContent = repeatTranscript.hidden ? '' : step.clip.text;
   $('answer-label').textContent = step?.mode === 'chunk' ? 'Type the words you heard' : 'Type the full sentence from memory';
   reveal.textContent = step?.mode === 'first' ? 'I don’t remember' : 'Show transcript';
   next.hidden = nextTopic.hidden = Boolean(step);
@@ -187,7 +199,7 @@ function render(focus = true) {
   const copy = {
     first: ['Listen once and repeat', 'Listen once, repeat the sentence aloud, then type what you remember.'],
     chunk: ['Listen and type', 'Play this part of the sentence and type the words you hear. You can replay it.'],
-    repeat: ['Repeat the whole sentence', 'Listen again, then say the whole sentence aloud from memory.'],
+    repeat: ['Repeat the whole sentence', 'Listen again and say the whole sentence aloud. Open the transcript if you need it.'],
     transfer: ['Try a new sentence', 'Listen once, repeat aloud, then type the sentence from memory and check your answer.'],
     done: ['Practice complete', 'Think of one thing to listen for next time, such as small words, verb endings or the last phrase.']
   };
