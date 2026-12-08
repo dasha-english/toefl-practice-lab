@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEFL Grammar &amp; Email Trainer | Exam Training Lab</title>
+<style>
+:root{color-scheme:light;--ocean:#104764;--deep:#102e43;--ink:#172e3e;--muted:#4c6575;--border:#cbdde7;--wash:#edf6fb;--wine:#802747}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7fa;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+header{background:var(--deep);color:#fff;padding:1rem max(1.25rem,calc((100% - 45rem)/2));font-weight:700;white-space:nowrap;letter-spacing:.025em}
+main{width:min(45rem,calc(100% - 2rem));margin:2.7rem auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,6vw,2.85rem);line-height:1.13;letter-spacing:-.04em}
+.subtitle,.instruction,.note{color:var(--muted)}
+.subtitle{margin-top:.45rem}
+.settings,.status,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.settings{gap:.65rem 1.4rem;margin:1.4rem 0}
+.settings label{display:flex;gap:.5rem;align-items:center;font-weight:650}
+.settings select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #9db8c8;border-radius:.65rem;padding:.55rem .7rem}
+.settings select{max-width:100%;min-height:44px}
+.status{justify-content:space-between;font-size:.95rem;font-weight:650;margin-bottom:.45rem}
+progress{display:block;width:100%;height:.5rem;accent-color:var(--ocean)}
+article{background:#fff;border:1px solid var(--border);border-radius:1.15rem;box-shadow:0 12px 30px #1c4d6810;margin-top:1.1rem;padding:clamp(1.1rem,4vw,2rem)}
+h2{font-size:clamp(1.35rem,4vw,1.75rem);line-height:1.25}
+.instruction{margin:.5rem 0 .85rem}
+#cue{padding:.8rem 1rem;background:var(--wash);border-left:3px solid #2a7195;border-radius:.3rem;font-weight:600;overflow-wrap:anywhere}
+textarea{display:block;width:100%;resize:vertical;min-height:6rem}
+label[for=answer]{display:block;margin:.9rem 0 .35rem;font-weight:650}
+button{border:1px solid var(--ocean);border-radius:.65rem;background:var(--ocean);color:#fff;font:inherit;font-weight:700;padding:.62rem .95rem;min-height:44px;cursor:pointer}
+button:hover:enabled{background:#0b3854}
+button:disabled{opacity:.55;cursor:default}
+button.secondary{color:var(--ocean);background:white;border-color:var(--border)}
+button.secondary:hover:enabled{background:var(--wash)}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #228cb2;outline-offset:3px}
+.correction{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.12em}
+input[type=checkbox]{accent-color:var(--ocean)}
+[hidden]{display:none!important}
+@media(max-width:480px){main{margin:1.6rem auto}}
+#full-email{margin-top:1.55rem;scroll-margin-top:1.2rem}
+.email-link{display:inline-block;margin:.65rem 0 0;color:var(--ocean);font-weight:700}
+.email-settings{margin:.85rem 0}
+#full-email h3{margin:0 0 .45rem;font-size:1.16rem}
+#full-email label[for]{display:block;margin:.9rem 0 .35rem;font-weight:650}
+#full-email .actions{margin:.75rem 0 0}
+#email-checklist{border:0;margin:.65rem 0 0;padding:0}
+#email-checklist legend{font-weight:700}
+#email-checklist label{display:flex;align-items:baseline;gap:.55rem;margin:.5rem 0}
+#email-checklist input{flex:none}
+.email-text{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.7rem;padding:.7rem .85rem;background:var(--wash);border-radius:.5rem}
+#full-email details{margin-top:.75rem}
+#full-email summary{color:var(--ocean);cursor:pointer;font-weight:700}
+.phrase{padding:.1rem .24rem;border-radius:.28rem;background:#fff2ce;color:#513500;font-weight:650;text-decoration:none}
+.phrase:hover,.phrase:focus-visible{background:#f8df9f;color:#513500}
+.phrase sup{font-size:.72em}
+.email-edit{margin-top:1rem}
+.email-result[data-verdict=correct]{color:#17643a}
+.email-result[data-verdict=incorrect]{color:#982820}
+.email-result[data-verdict=minor]{color:#855000}
+#email-edit-status{margin-top:.45rem}
+#email-sentence-form .actions{margin-top:.7rem}
+#email-sentence-form input{margin-bottom:.55rem}
+#full-email h4{margin-bottom:.3rem}
+#email-prompt-heading{scroll-margin-top:1.1rem}
+#email-types{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+#email-types button{font-size:.92rem;padding:.5rem .72rem}
+#email-types button[aria-pressed=true]{background:var(--ocean);border-color:var(--ocean);color:#fff}
+.email-choice{padding:.75rem 0 0;margin:1rem 0;border:0;border-top:1px solid var(--border);min-width:0}
+.email-choice legend{display:block;float:left;width:100%;margin-bottom:.4rem;font-weight:650}
+.email-options,.email-choice>.note{clear:both}
+.email-choice mark{padding:.05rem .2rem;background:#fff2ce;color:#513500;border-radius:.2rem}
+.email-options{display:flex;flex-wrap:wrap;gap:.4rem .8rem}
+.email-options label{display:flex;gap:.4rem;align-items:baseline;cursor:pointer;padding:.16rem 0}
+.email-options input{flex:none;accent-color:var(--ocean)}
+#email-sentences-status,#email-edit-status{margin-top:.45rem}
+#email-review{margin-top:1rem}
+#email-coverage li{margin-bottom:.35rem}
+.email-replacement{display:block;clear:both;width:100%;min-height:44px;padding:.55rem .65rem;border:1px solid #9db8c8;border-radius:.5rem;font:inherit;color:var(--ink);background:#fff}
+.email-choice mark,.phrase:not(.gap){text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.11em}
+.exercise-instructions{margin:.65rem 0 1rem;padding:.65rem .85rem;border:1px solid #9db8c8;border-radius:.5rem;background:var(--wash);color:var(--ink)}
+.timing-options{margin:0 0 1rem}
+.timing-options label{display:inline-flex;align-items:center;gap:.45rem;font-weight:650}
+.timing-options label input{margin:0;accent-color:var(--ocean)}
+.exercise-clock{display:table;clear:both;margin:0 0 .4rem;color:var(--ocean);font-variant-numeric:tabular-nums;font-weight:700;font-size:.92rem}
+.exercise-clock[data-expired=true]{color:var(--wine)}
+#email-clock{position:sticky;top:.5rem;z-index:1;background:#fff;padding:.2rem .55rem;border:1px solid var(--border);border-radius:.45rem}
+.compared-answer{display:block;margin-top:.18rem}
+</style>
+</head>
+<body>
+<header>Exam Training Lab</header>
+<main>
+<h1>TOEFL Grammar &amp; Email Trainer</h1>
+<p class="subtitle">Choose an email type. Fix five sentences, then edit a full email.</p>
+<section id="full-email" aria-label="Email lessons">
+  <nav id="email-types" aria-label="Choose an email type"></nav>
+  <div class="timing-options">
+    <label><input id="email-overtime" type="checkbox" checked> Allow overtime</label>
+    <p class="note">30 seconds per sentence and 60 seconds for the full email. Timers start when you select an answer field. Sentence timers pause when you leave the field.</p>
+  </div>
+  <div id="email-lesson" aria-live="polite">
+    <h2 id="email-heading" tabindex="-1"></h2>
+  </div>
+  <article aria-labelledby="email-sentence-heading">
+    <h3 id="email-sentence-heading">1. Fix five sentences</h3>
+    <div id="sentence-instructions" class="exercise-instructions"><strong>Rewrite the whole underlined part.</strong> Look for extra or missing words, wrong verb forms or tenses and incorrect word order. Leave the rest of the sentence as it is.</div>
+    <div id="email-sentences"></div>
+    <div class="actions">
+      <button id="check-email-sentences" type="button">Check sentences</button>
+    </div>
+    <p id="email-sentences-status" class="note" role="status"></p>
+  </article>
+  <article aria-labelledby="email-prompt-heading">
+    <h3 id="email-prompt-heading">2. Edit the full email</h3>
+    <p id="email-clock" class="exercise-clock" aria-label="Full email timer"></p>
+    <p id="email-scenario"></p>
+    <ul id="email-requirements"></ul>
+    <h4>Sample email</h4>
+    <div id="email-instructions" class="exercise-instructions"><strong>Rewrite each numbered, underlined part.</strong> Check for extra or missing words and incorrect word forms. For the gap, choose the sentence that covers the missing point in the prompt.</div>
+    <p id="email-sample" class="email-text"></p>
+    <div id="email-edits"></div>
+    <div class="actions">
+      <button id="check-email" type="button">Check email edits</button>
+    </div>
+    <p id="email-edit-status" class="note" role="status"></p>
+    <div id="email-review" hidden>
+      <h4>Corrected email</h4>
+      <p id="email-model" class="email-text"></p>
+      <h4>How it covers the prompt</h4>
+      <ol id="email-coverage"></ol>
+    </div>
+  </article>
+</section>
+</main>
+<script>
+'use strict';
+const contractions = {
+  "i'm":"i am", "i'll":"i will", "i'd":"i would", "can't":"cannot", "couldn't":"could not",
+  "hasn't":"has not", "haven't":"have not", "it's":"it is", "there's":"there is", "that's":"that is"
+};
+
+const $ = id => document.getElementById(id);
+function typography(text) {
+  return text.replace(/[‘’]/g, "'").trim().replace(/\s+/g, ' ');
+}
+
+function normalize(text) {
+  return typography(text).replace(/\b(i'm|i'll|i'd|can't|couldn't|hasn't|haven't|it's|there's|that's)\b/gi, word => {
+    const full = contractions[word.toLowerCase()];
+    return word[0] === word[0].toUpperCase() ? full[0].toUpperCase() + full.slice(1) : full;
+  });
+}
+
+(() => {
+  const tasks = [{"title": "Change a booking", "drills": [{"before": "", "wrong": "I’m writing to ask about to changing my study room reservation.", "after": "", "right": "I’m writing to ask about changing my study room reservation.", "accepted": ["I’m writing to ask if I can change my study room reservation.", "I’m writing to ask about a change to my study room reservation."]}, {"before": "I received a confirmation for Thursday, ", "wrong": "although I had requested for Friday.", "after": "", "right": "although I had requested Friday.", "accepted": ["although I requested Friday.", "although I had asked for Friday.", "although I asked for Friday.", "although I had requested a room for Friday."]}, {"before": "I tried to change the booking on Monday, but ", "wrong": "the page didn’t work since then.", "after": "", "right": "the page hasn’t worked since then.", "accepted": ["the page hasn’t been working since then.", "the page has not worked since then.", "the page has not been working since then.", "the page has been down since then."]}, {"before": "", "wrong": "Could you tell me which rooms are they still available on Friday afternoon?", "after": "", "right": "Could you tell me which rooms are still available on Friday afternoon?", "accepted": ["Could you tell me which rooms are available on Friday afternoon?"]}, {"before": "If the original room is already booked, ", "wrong": "I’d appreciate if you could let me know whether is there another room we could use.", "after": "", "right": "I’d appreciate it if you could let me know whether there is another room we could use.", "accepted": ["I’d appreciate it if you could let me know if there is another room we could use.", "I’d appreciate it if you could let me know whether there’s another room we could use."]}], "scenario": "You reserved a library study room for a group presentation. Your confirmation says Thursday at 4 p.m., but your group needs Friday at 4 p.m. Write to the library reservations team.", "requirements": [["Give the day and time shown in your confirmation and the day and time you actually need.", "The confirmation says Thursday at 4 p.m.; the writer needs Friday at 4 p.m.", true], ["Explain why Friday is the only day your group can meet.", "Friday is the only day all group members can meet to practice.", false], ["Ask for a different room if the original room is unavailable.", "The final question asks for another room if the original one is unavailable.", true]], "edits": [{"before": "Dear Library Reservations Team,\n\n", "wrong": "I’m writing about study room reservation I made last week.", "right": "I’m writing about the study room reservation I made last week.", "accepted": ["I’m writing about a study room reservation I made last week.", "I’m writing about my study room reservation from last week."]}, {"before": " The confirmation says Thursday at 4 p.m., but I need the room on Friday at 4 p.m. ", "wrong": "", "right": "Friday is the only day all group members can meet to practice our presentation.", "accepted": [], "options": ["Our presentation is on Monday, so we need somewhere to practise before then.", "Friday is the only day all group members can meet to practice our presentation.", "Friday at 4 p.m. is when we would prefer to rehearse our presentation."]}, {"before": "\n\nIf the original room is unavailable, ", "wrong": "could you suggest for another room we could use?", "right": "could you suggest another room we could use?", "accepted": ["could you suggest another room for us to use?"]}], "ending": "\n\nThank you for your help.\n\nBest regards,\nAlex Kim"}, {"title": "Report a payment problem", "drills": [{"before": "I’m writing because ", "wrong": "I was charged of the workshop fee twice.", "after": "", "right": "I was charged the workshop fee twice.", "accepted": []}, {"before": "I checked my account yesterday and found that ", "wrong": "the workshop was still listing as unpaid.", "after": "", "right": "the workshop was still listed as unpaid.", "accepted": ["the workshop was still marked as unpaid."]}, {"before": "", "wrong": "I have sent the receipt on Monday", "after": ", but I haven’t heard back yet.", "right": "I sent the receipt on Monday", "accepted": ["I emailed the receipt on Monday", "I sent you the receipt on Monday"]}, {"before": "", "wrong": "Could you confirm has my payment been applied to the correct workshop?", "after": "", "right": "Could you confirm whether my payment has been applied to the correct workshop?", "accepted": ["Could you confirm if my payment has been applied to the correct workshop?", "Could you confirm if my payment was applied to the correct workshop?", "Could you confirm whether my payment was applied to the correct workshop?"]}, {"before": "If the second charge was made in error, ", "wrong": "could you tell me what do I need to do to have it refund?", "after": "", "right": "could you tell me what I need to do to have it refunded?", "accepted": ["could you tell me what I need to do to get it refunded?", "could you tell me what I need to do to get a refund?", "could you tell me what I should do to have it refunded?"]}], "scenario": "Your bank statement shows two charges for a university career workshop. Your student account lists the workshop as unpaid. Write to the finance office.", "requirements": [["Say when you paid and what your bank statement and student account show.", "The writer paid on Monday, the bank shows two charges and the account says unpaid.", true], ["Explain why you need confirmation before the workshop begins.", "The workshop starts on Thursday and the writer wants to know whether they have a place before then.", false], ["Ask the office to check your registration and tell you how to request a refund for the second charge.", "The final two questions ask about registration and a refund for the second charge.", true]], "edits": [{"before": "Dear Finance Office,\n\nI’m writing about the career workshop. I paid on Monday, and ", "wrong": "my bank statement shows two charge of $25.", "right": "my bank statement shows two charges of $25.", "accepted": []}, {"before": " My student account still lists the workshop as unpaid. ", "wrong": "", "right": "The workshop starts on Thursday, so I’d like to know before then whether I have a place.", "accepted": [], "options": ["The workshop starts on Thursday, so I’d like to know before then whether I have a place.", "The workshop starts on Thursday, so I can send proof of both charges today.", "I’d like to resolve the second charge before my next bank statement arrives."]}, {"before": "\n\nCould you check whether I’m registered? ", "wrong": "I’d also like to know how I can request refund for the second charge.", "right": "I’d also like to know how I can request a refund for the second charge.", "accepted": ["I’d also like to know how I can request my refund for the second charge.", "I’d also like to know how to request a refund for the second charge."]}], "ending": "\n\nThank you for your help.\n\nBest regards,\nAlex Kim"}, {"title": "Reschedule a class or lab", "drills": [{"before": "", "wrong": "I won’t be able attending the lab at the new time.", "after": "", "right": "I won’t be able to attend the lab at the new time.", "accepted": []}, {"before": "", "wrong": "The announcement said that the lab had moved by the coordinator to Thursday afternoon.", "after": "", "right": "The announcement said that the lab had been moved by the coordinator to Thursday afternoon.", "accepted": ["The announcement said that the lab was moved by the coordinator to Thursday afternoon.", "The announcement said that the coordinator had moved the lab to Thursday afternoon.", "The announcement said that the lab had been moved to Thursday afternoon."]}, {"before": "Since I already have an appointment at that time, ", "wrong": "so I won’t be able to attend.", "after": "", "right": "I won’t be able to attend.", "accepted": ["I will not be able to attend."]}, {"before": "", "wrong": "Would it be possible for me joining another group instead?", "after": "", "right": "Would it be possible for me to join another group instead?", "accepted": ["Would it be possible to join another group instead?"]}, {"before": "If neither of those times works, ", "wrong": "I’d appreciate it if you could tell me how should I complete the work that I will miss.", "after": "", "right": "I’d appreciate it if you could tell me how I should complete the work that I will miss.", "accepted": ["I’d appreciate it if you could tell me how I can complete the work that I will miss.", "I’d appreciate it if you could tell me how I can complete the work I’ll miss.", "I’d appreciate it if you could tell me how I should complete the work I’ll miss."]}], "scenario": "A required lab was moved to a time when you have a medical appointment. The change was announced yesterday. Write to the lab coordinator.", "requirements": [["Explain what changed and why you cannot attend.", "The lab moved from Wednesday to Thursday afternoon, when the writer has a medical appointment.", true], ["Suggest two specific times when you could attend another session.", "The writer offers Friday morning or Monday after 2 p.m.", true], ["Ask how to complete the work if neither option is available.", "The final question asks how else to complete the work if both times are unavailable.", false]], "edits": [{"before": "Dear Lab Coordinator,\n\nI saw yesterday that the required lab was moved from Wednesday to Thursday afternoon. ", "wrong": "I can’t attend because of I have a medical appointment at the new time.", "right": "I can’t attend because I have a medical appointment at the new time.", "accepted": ["I can’t attend because of a medical appointment at the new time.", "I can’t attend since I have a medical appointment at the new time."]}, {"before": "\n\nWould it be possible for me to join another group? ", "wrong": "I’m available in Friday morning or after 2 p.m. on Monday.", "right": "I’m available on Friday morning or after 2 p.m. on Monday.", "accepted": ["I’m available Friday morning or after 2 p.m. on Monday."]}, {"before": " ", "wrong": "", "right": "If neither time works, could you tell me how else I can complete the lab work?", "accepted": [], "options": ["If neither time works, could you tell me how else I can complete the lab work?", "If neither time works, could you tell me when the next lab will be held?", "If Friday doesn’t work, could you confirm whether I can attend on Monday?"]}], "ending": "\n\nThank you for considering my request.\n\nBest regards,\nAlex Kim"}, {"title": "Ask for a deadline extension", "drills": [{"before": "", "wrong": "I’m writing to ask if I could have an extension of two more day to finish my report.", "after": "", "right": "I’m writing to ask if I could have an extension of two more days to finish my report.", "accepted": ["I’m writing to ask if I could have a two-day extension to finish my report.", "I’m writing to ask if I could have an extra two days to finish my report."]}, {"before": "", "wrong": "I have been unable to access the file since my laptop has stopped working on Monday.", "after": "", "right": "I have been unable to access the file since my laptop stopped working on Monday.", "accepted": ["I haven’t been able to access the file since my laptop stopped working on Monday.", "I’ve been unable to access the file since my laptop stopped working on Monday."]}, {"before": "", "wrong": "Despite I backed up most of the report", "after": ", I can’t open the latest version.", "right": "Despite backing up most of the report", "accepted": ["Despite having backed up most of the report", "Despite the fact that I backed up most of the report", "Despite the fact that I had backed up most of the report", "Despite my backup of most of the report"]}, {"before": "", "wrong": "If you could you extend the deadline to Friday", "after": ", I could submit the complete report.", "right": "If you could extend the deadline to Friday", "accepted": ["If you were able to extend the deadline to Friday"]}, {"before": "", "wrong": "I’d appreciate it if you could let me know would it be helpful if I send the sections I have finished.", "after": "", "right": "I’d appreciate it if you could let me know whether it would be helpful if I sent the sections I have finished.", "accepted": ["I’d appreciate it if you could let me know if it would be helpful if I sent the sections I have finished.", "I’d appreciate it if you could let me know whether it would be helpful for me to send the sections I have finished.", "I’d appreciate it if you could let me know if it would be helpful for me to send the sections I have finished."]}], "scenario": "Your laptop stopped working two days before a report was due. Part of the report is on that laptop. Write to your instructor to ask for a two-day extension.", "requirements": [["Explain what happened to your laptop and how it affected the report.", "The laptop stopped working and the writer cannot access part of the report.", true], ["Ask for a two-day extension and say when you can submit the report.", "The writer asks to move the deadline from Wednesday to Friday.", true], ["Offer to send the part of the report you have now.", "The writer offers to send the section that is accessible.", false]], "edits": [{"before": "Dear Professor Rivera,\n\nI’m writing about the report due on Wednesday. My laptop stopped working on Monday, and ", "wrong": "I can’t access to part of the report.", "right": "I can’t access part of the report.", "accepted": ["I don’t have access to part of the report."]}, {"before": " The repair shop expects to return my laptop on Thursday.\n\nCould I have two more days to finish the report? I can submit the full report on Friday. ", "wrong": "", "right": "I can send you the section I have now if that would help.", "accepted": [], "options": ["If you’d like an update, I can let you know on Thursday whether the repair is finished.", "If that deadline works for you, I can email the completed report on Friday.", "I can send you the section I have now if that would help."]}, {"before": "\n\n", "wrong": "Thank you for consider my request.", "right": "Thank you for considering my request.", "accepted": []}], "ending": "\n\nBest regards,\nAlex Kim"}, {"title": "Ask for information", "drills": [{"before": "", "wrong": "I’m writing to ask for some informations about the volunteer training.", "after": "", "right": "I’m writing to ask for some information about the volunteer training.", "accepted": ["I’m writing to ask for information about the volunteer training.", "I’m writing to ask for more information about the volunteer training."]}, {"before": "I volunteered at a local pantry last year and ", "wrong": "would be interested to joining your weekend team.", "after": "", "right": "would be interested in joining your weekend team.", "accepted": ["would like to join your weekend team."]}, {"before": "", "wrong": "The notice mentions an orientation session but it doesn’t say how long does it last.", "after": "", "right": "The notice mentions an orientation session but it doesn’t say how long it lasts.", "accepted": ["The notice mentions an orientation session but it does not say how long it lasts.", "The notice mentions an orientation session but it doesn’t say how long it will last.", "The notice mentions an orientation session but doesn’t say how long it lasts.", "The notice mentions an orientation session, but it doesn’t say how long it lasts."]}, {"before": "", "wrong": "Could you confirm whether I have to complete the training before can I sign up for a shift?", "after": "", "right": "Could you confirm whether I have to complete the training before I can sign up for a shift?", "accepted": ["Could you confirm whether I need to complete the training before I can sign up for a shift?", "Could you confirm if I have to complete the training before I can sign up for a shift?"]}, {"before": "If all the weekend shifts are full, ", "wrong": "I’d be grateful if you could let me know when can I apply again and is there a waiting list.", "after": "", "right": "I’d be grateful if you could let me know when I can apply again and whether there is a waiting list.", "accepted": ["I’d be grateful if you could let me know when I can apply again and if there is a waiting list.", "I’d be grateful if you could let me know when I can apply again and whether there’s a waiting list.", "I’d be grateful if you could let me know when I could apply again and whether there is a waiting list."]}], "scenario": "You want to volunteer at the campus food pantry. An online notice gives general information but leaves out some details. Write to the volunteer coordinator.", "requirements": [["Explain why you want to volunteer.", "The writer has previous food pantry experience and wants to help students on campus.", true], ["Ask when training begins and how long it takes.", "The email asks for both the start date and the length of training.", true], ["Ask whether weekend shifts are available.", "The email asks whether the pantry offers weekend shifts.", false]], "edits": [{"before": "Dear Volunteer Coordinator,\n\nI’m interested in joining the campus food pantry team. ", "wrong": "I volunteered at a local food pantry in last year", "right": "I volunteered at a local food pantry last year", "accepted": []}, {"before": " and would like to help students on campus.\n\nCould you tell me when training begins and how long it takes? ", "wrong": "", "right": "Could you also tell me whether weekend shifts are available?", "accepted": ["Are weekend shifts available?", "Could you also tell me if weekend shifts are available?"], "options": ["Could you let me know whether the training is offered on weekends?", "Could you also tell me whether weekend shifts are available?", "Could you let me know how many shifts volunteers are expected to work each month?"]}, {"before": "\n\n", "wrong": "I look forward to hear from you.", "right": "I look forward to hearing from you.", "accepted": []}], "ending": "\n\nBest regards,\nAlex Kim"}, {"title": "Suggest an improvement", "drills": [{"before": "", "wrong": "The writing center would be more accessible to students who has evening classes.", "after": "", "right": "The writing center would be more accessible to students who have evening classes.", "accepted": ["The writing center would be more accessible to students with evening classes."]}, {"before": "", "wrong": "I suggest to keep the center open until seven twice a week.", "after": "", "right": "I suggest keeping the center open until seven twice a week.", "accepted": ["I suggest that you keep the center open until seven twice a week.", "I suggest you keep the center open until seven twice a week."]}, {"before": "Although the center offers online feedback, ", "wrong": "but students still need a chance to discuss their work in person.", "after": "", "right": "students still need a chance to discuss their work in person.", "accepted": ["students still need a chance to discuss their work in person.", "students still need an opportunity to discuss their work in person."]}, {"before": "", "wrong": "If the center would stay open later twice a week, more students could get help before their deadlines.", "after": "", "right": "If the center stayed open later twice a week, more students could get help before their deadlines.", "accepted": ["If the center stayed open later twice a week, more students would be able to get help before their deadlines."]}, {"before": "", "wrong": "One reason I’d suggest extending the hours is because students who finish class at six, they can’t get feedback before the center closes.", "after": "", "right": "One reason I’d suggest extending the hours is that students who finish class at six can’t get feedback before the center closes.", "accepted": ["One reason I’d suggest extending the hours is that students who finish class at six cannot get feedback before the center closes.", "One reason I’d suggest extending the hours is because students who finish class at six can’t get feedback before the center closes."]}], "scenario": "Your campus writing center closes before several evening classes finish. The center has asked students for suggestions. Write to the coordinator.", "requirements": [["Describe the problem and explain whom it affects.", "Students in evening classes cannot visit because the center closes before class ends.", true], ["Suggest a specific change to the opening hours.", "The writer suggests staying open until 7 p.m. on Tuesdays and Thursdays.", true], ["Explain one benefit for students if the center makes the change.", "Students could get feedback after class and revise assignments before their deadlines.", false]], "edits": [{"before": "Dear Writing Center Coordinator,\n\nI’m writing to suggest a change to the center’s opening hours. ", "wrong": "Most evening class finish after the center closes.", "right": "Most evening classes finish after the center closes.", "accepted": ["Most evening classes finish after the center has closed."]}, {"before": " Students in those classes rarely get a chance to meet with a tutor.\n\nI suggest keeping the center open until 7 p.m. on Tuesdays and Thursdays. ", "wrong": "", "right": "Students could get feedback after class and revise their assignments before the deadline.", "accepted": [], "options": ["Students could get feedback after class and revise their assignments before the deadline.", "I’d suggest trying these hours for a month to see whether students use them.", "Evening classes finish at different times, so Tuesday and Thursday might work better than Friday."]}, {"before": "\n\n", "wrong": "I’d be happy to discuss about the idea if you’d like more details.", "right": "I’d be happy to discuss the idea if you’d like more details.", "accepted": ["I’d be happy to talk about the idea if you’d like more details."]}], "ending": "\n\nThank you for your time.\n\nBest regards,\nAlex Kim"}];
+  const nav = $('email-types');
+  const sentenceList = $('email-sentences');
+  const editor = $('email-edits');
+  const overtime = $('email-overtime');
+  const newClock = () => ({elapsed: 0, since: null});
+  const sentenceLimit = 30000;
+  const emailLimit = 60000;
+  const records = tasks.map(task => ({
+    sentences: task.drills.map(() => ''),
+    edits: task.edits.map(() => ''),
+    sentenceClocks: task.drills.map(newClock),
+    emailClock: newClock(),
+    checkedSentences: false,
+    checkedEmail: false
+  }));
+  let index = 0, sentenceRows, editRows;
+  const current = () => records[index];
+
+  function node(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    if (className) element.className = className;
+    return element;
+  }
+
+  function comparisonTokens(text) {
+    return Array.from(text.matchAll(/[\p{L}\p{N}]+(?:['’‘][\p{L}\p{N}]+)*|[^\s]/gu), match => ({
+      start: match.index,
+      end: match.index + match[0].length,
+      parts: normalize(match[0]).split(' ')
+    }));
+  }
+
+  function compareTokens(answer, model) {
+    const actualTokens = comparisonTokens(answer);
+    const modelTokens = comparisonTokens(model);
+    const expand = tokens => tokens.flatMap((token, index) => token.parts.map(value => ({value, index})));
+    const actual = expand(actualTokens), expected = expand(modelTokens);
+    const distances = Array.from({length: actual.length + 1}, (_, i) =>
+      Array.from({length: expected.length + 1}, (_, j) => i ? (j ? 0 : i) : j));
+
+    for (let i = 1; i <= actual.length; i++) {
+      for (let j = 1; j <= expected.length; j++) {
+        const change = actual[i - 1].value === expected[j - 1].value ? 0 : 1;
+        distances[i][j] = Math.min(distances[i - 1][j] + 1, distances[i][j - 1] + 1, distances[i - 1][j - 1] + change);
+      }
+    }
+
+    const actualChanged = new Set(), modelChanged = new Set();
+    let i = actual.length, j = expected.length;
+    const distance = distances[i][j];
+    while (i || j) {
+      if (i && j && actual[i - 1].value === expected[j - 1].value) {
+        i--; j--;
+      } else if (i && j && distances[i][j] === distances[i - 1][j - 1] + 1) {
+        actualChanged.add(actual[--i].index);
+        modelChanged.add(expected[--j].index);
+      } else if (i && distances[i][j] === distances[i - 1][j] + 1) {
+        actualChanged.add(actual[--i].index);
+      } else {
+        modelChanged.add(expected[--j].index);
+      }
+    }
+    return {distance, model, actualTokens, modelTokens, actualChanged, modelChanged};
+  }
+
+  function appendDifferences(container, text, tokens, changed) {
+    let offset = 0;
+    for (const [index, token] of tokens.entries()) {
+      if (!changed.has(index)) continue;
+      container.append(text.slice(offset, token.start), node('strong', text.slice(token.start, token.end), 'correction'));
+      offset = token.end;
+    }
+    container.append(text.slice(offset));
+  }
+
+  function showResult(row, answer) {
+    const {item, result} = row;
+    const value = normalize(answer);
+    const typed = !item.options;
+    const possibilities = [item.right, ...(item.accepted ?? [])];
+    if (typed && item.after !== undefined) {
+      possibilities.push(...possibilities.map(key => item.before + key + item.after));
+    }
+    const keys = possibilities.map(normalize);
+    const matched = keys.includes(value);
+    const punctuation = /[.?!]$/u;
+    const missingMark = typed && !matched && !punctuation.test(value)
+      ? keys.find(key => punctuation.test(key) && key.slice(0, -1) === value)?.slice(-1)
+      : undefined;
+    const original = normalize(item.wrong).toLowerCase();
+    const wrong = !matched && (!typed || value.toLowerCase() === original);
+    result.dataset.verdict = matched ? 'correct' : missingMark ? 'minor' : 'incorrect';
+    const markName = missingMark === '?' ? 'question mark' : missingMark === '!' ? 'exclamation mark' : 'period';
+    const label = matched ? 'Correct:' : missingMark ? 'Grammar correct. Add a ' + markName + ':' :
+      !value ? 'No answer. Model:' : wrong ? 'Correct answer:' : 'Compare with the model:';
+    result.replaceChildren(node('strong', label), ' ');
+    if (typed && value && !matched) {
+      const originalAnswer = answer.trim();
+      let closest = compareTokens(originalAnswer, possibilities[0]);
+      for (const model of possibilities.slice(1)) {
+        const candidate = compareTokens(originalAnswer, model);
+        if (candidate.distance < closest.distance) closest = candidate;
+        if (closest.distance <= 1) break;
+      }
+      appendDifferences(result, closest.model, closest.modelTokens, closest.modelChanged);
+      if (closest.actualChanged.size) {
+        const submitted = node('span', '', 'compared-answer');
+        submitted.append(node('strong', 'Your wording:'), ' ');
+        appendDifferences(submitted, originalAnswer, closest.actualTokens, closest.actualChanged);
+        result.append(submitted);
+      }
+    } else {
+      result.append(node('strong', matched ? answer.trim() : item.right, 'correction'));
+    }
+    result.hidden = false;
+    return matched;
+  }
+
+  function renderFeedback(rows, answers, status) {
+    const correct = rows.filter((row, i) => showResult(row, answers[i])).length;
+    status.textContent = correct + ' of ' + rows.length + ' correct.';
+  }
+
+  function timeUsed(clock, now = performance.now()) {
+    return clock.elapsed + (clock.since === null ? 0 : now - clock.since);
+  }
+
+  function pauseClock(clock, now = performance.now()) {
+    clock.elapsed = timeUsed(clock, now);
+    clock.since = null;
+  }
+
+  function startClock(clock, limit) {
+    if (clock.since === null && (overtime.checked || clock.elapsed < limit)) clock.since = performance.now();
+    refreshClocks();
+  }
+
+  function paintClock(clock, limit, display, fields, now) {
+    const expired = timeUsed(clock, now) >= limit;
+    if (expired && !overtime.checked && clock.since !== null) {
+      pauseClock(clock, now);
+      clock.elapsed = limit;
+    }
+    const elapsed = timeUsed(clock, now);
+    display.dataset.expired = String(expired);
+    const label = expired
+      ? (overtime.checked ? '+' + Math.floor((elapsed - limit) / 1000) + ' sec overtime' : 'Time’s up')
+      : Math.ceil((limit - elapsed) / 1000) + ' sec';
+    if (display.textContent !== label) display.textContent = label;
+    const locked = expired && !overtime.checked;
+    for (const field of fields) {
+      if (field.type === 'radio') field.disabled = locked;
+      else field.readOnly = locked;
+    }
+  }
+
+  function refreshClocks() {
+    const state = current(), now = performance.now();
+    sentenceRows.forEach((row, position) => {
+      paintClock(state.sentenceClocks[position], sentenceLimit, row.clock, row.element.querySelectorAll('input'), now);
+    });
+    paintClock(state.emailClock, emailLimit, $('email-clock'), editor.querySelectorAll('input'), now);
+  }
+
+  function choiceRow(item, group, position, caption, status) {
+    const block = node('fieldset', '', 'email-choice');
+    const id = group + '-' + (position + 1);
+    block.id = id;
+    const legend = node('legend');
+    if (group === 'sentences') {
+      legend.append((position + 1) + '. ' + item.before, node('mark', item.wrong), item.after);
+    } else {
+      legend.textContent = caption;
+      if (item.wrong) legend.append(node('mark', item.wrong));
+    }
+    block.append(legend);
+    const clock = group === 'sentences' ? node('p', '', 'exercise-clock') : null;
+    if (clock) {
+      clock.id = id + '-clock';
+      block.append(clock);
+    }
+    const result = node('p', '', 'email-result');
+    result.hidden = true;
+    function remember(value) {
+      const state = current();
+      state[group][position] = value;
+      const flag = group === 'sentences' ? 'checkedSentences' : 'checkedEmail';
+      if (state[flag]) {
+        state[flag] = false;
+        const rows = group === 'sentences' ? sentenceRows : editRows;
+        rows.forEach(entry => { entry.result.hidden = true; });
+        if (group === 'edits') $('email-review').hidden = true;
+      }
+      status.textContent = '';
+      if (group === 'sentences') startClock(state.sentenceClocks[position], sentenceLimit);
+      else startClock(state.emailClock, emailLimit);
+    }
+
+    if (item.options) {
+      const options = node('div', '', 'email-options');
+      for (const [optionIndex, option] of item.options.entries()) {
+        const row = node('label');
+        const radio = node('input');
+        radio.type = 'radio';
+        radio.name = id;
+        radio.id = id + '-option-' + optionIndex;
+        radio.checked = current()[group][position] === option;
+        radio.addEventListener('change', () => remember(option));
+        row.append(radio, node('span', option));
+        options.append(row);
+      }
+      block.append(options);
+    } else {
+      const input = node('input', '', 'email-replacement');
+      input.type = 'text';
+      input.id = id + '-answer';
+      input.maxLength = 400;
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.value = current()[group][position];
+      input.setAttribute('aria-label', 'Rewrite the underlined part for item ' + (position + 1));
+      input.setAttribute('aria-describedby', group === 'sentences' ? 'sentence-instructions ' + clock.id : 'email-instructions email-clock');
+      input.addEventListener('input', () => remember(input.value));
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.isComposing) {
+          event.preventDefault();
+          $(group === 'sentences' ? 'check-email-sentences' : 'check-email').click();
+        }
+      });
+      block.append(input);
+    }
+    block.addEventListener('focusin', () => {
+      const state = current();
+      if (group === 'sentences' && !state.checkedSentences) startClock(state.sentenceClocks[position], sentenceLimit);
+      if (group === 'edits' && !state.checkedEmail) startClock(state.emailClock, emailLimit);
+    });
+    if (group === 'sentences') block.addEventListener('focusout', event => {
+      if (!block.contains(event.relatedTarget)) pauseClock(current().sentenceClocks[position]);
+    });
+    block.append(result);
+    return {element: block, result, item, clock};
+  }
+
+  function render() {
+    const topic = tasks[index], record = current();
+    $('email-heading').textContent = topic.title;
+    $('email-scenario').textContent = topic.scenario;
+    const requirements = $('email-requirements');
+    const coverage = $('email-coverage');
+    const sample = $('email-sample');
+    const model = $('email-model');
+    [requirements, coverage, sample, model, sentenceList, editor].forEach(element => element.replaceChildren());
+    $('email-sentences-status').textContent = '';
+    $('email-edit-status').textContent = '';
+    nav.querySelectorAll('button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+
+    sentenceRows = topic.drills.map((item, position) => {
+      const row = choiceRow(item, 'sentences', position, '', $('email-sentences-status'));
+      sentenceList.append(row.element);
+      return row;
+    });
+    for (const [requirement, evidence, covered] of topic.requirements) {
+      requirements.append(node('li', requirement));
+      const point = node('li');
+      if (!covered) point.append(node('strong', 'Added: '));
+      point.append(evidence);
+      coverage.append(point);
+    }
+    editRows = topic.edits.map((item, position) => {
+      const number = position + 1;
+      const link = node('a', item.wrong || '[Missing sentence]', item.wrong ? 'phrase' : 'phrase gap');
+      link.href = '#edits-' + number;
+      link.append(' ', node('sup', String(number)));
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        $('edits-' + number).querySelector('input').focus();
+      });
+      sample.append(item.before, link);
+      model.append(item.before, node('strong', item.right, 'correction'));
+      const label = item.wrong ? number + '. ' : number + '. Choose the missing sentence';
+      const row = choiceRow(item, 'edits', position, label, $('email-edit-status'));
+      editor.append(row.element);
+      return row;
+    });
+    sample.append(topic.ending);
+    model.append(topic.ending);
+    $('email-review').hidden = !record.checkedEmail;
+    if (record.checkedSentences) renderFeedback(sentenceRows, record.sentences, $('email-sentences-status'));
+    if (record.checkedEmail) renderFeedback(editRows, record.edits, $('email-edit-status'));
+    refreshClocks();
+  }
+
+  function check(rows, group, status, flag) {
+    const record = current();
+    refreshClocks();
+    const missing = record[group].findIndex((answer, position) => {
+      const clock = group === 'sentences' ? record.sentenceClocks[position] : record.emailClock;
+      const limit = group === 'sentences' ? sentenceLimit : emailLimit;
+      return !answer.trim() && (overtime.checked || timeUsed(clock) < limit);
+    });
+    if (missing !== -1) {
+      status.textContent = (rows[missing].item.options ? 'Choose an answer for item ' : 'Type a correction for item ') + (missing + 1) + '.';
+      rows[missing].element.querySelector('input').focus();
+      return;
+    }
+    record[flag] = true;
+    if (group === 'sentences') record.sentenceClocks.forEach(clock => pauseClock(clock));
+    else pauseClock(record.emailClock);
+    renderFeedback(rows, record[group], status);
+    if (group === 'edits') $('email-review').hidden = false;
+  }
+
+  tasks.forEach((topic, topicIndex) => {
+    const button = node('button', topic.title, 'secondary');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      if (topicIndex === index) return;
+      const state = current();
+      state.sentenceClocks.forEach(clock => pauseClock(clock));
+      pauseClock(state.emailClock);
+      index = topicIndex;
+      render();
+    });
+    nav.append(button);
+  });
+  $('check-email-sentences').addEventListener('click', () => check(sentenceRows, 'sentences', $('email-sentences-status'), 'checkedSentences'));
+  $('check-email').addEventListener('click', () => check(editRows, 'edits', $('email-edit-status'), 'checkedEmail'));
+  overtime.addEventListener('change', refreshClocks);
+  render();
+  setInterval(refreshClocks, 250);
+})();
+</script>
+</body>
+</html>
