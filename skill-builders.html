@@ -2,7 +2,239 @@
 
 
 <!-- saved from url=(0071)https://toefl-practice-lab.daryakom-business.workers.dev/skill-builders -->
-<html lang="en"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Skill Builders | dashaenglish.</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="assets/styles.css" rel="stylesheet"/><link href="assets/test-practice.css" rel="stylesheet"/><script defer="" src="assets/script.js"></script></head>
+<html lang="en"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Skill Builders | dashaenglish.</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/><link href="assets/styles.css" rel="stylesheet"/><link href="assets/test-practice.css" rel="stylesheet"/><script defer="" src="assets/script.js"></script>
+<style>
+  .skills-hero { padding-block: clamp(42px, 6vw, 78px) clamp(32px, 4vw, 54px); }
+  .skills-hero h1 { font-size: clamp(42px, 5vw, 70px); margin-bottom: 16px; }
+  .skills-hero .skills-intro { margin-bottom: 22px; }
+  .skills-hero .tp-teacher-note { font-size: 13px; }
+  .skill-jumps { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-jumps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: white;
+    color: var(--blue-deep);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .skill-jumps a:hover { border-color: var(--blue); text-decoration: underline; }
+  .skill-sections { display: grid; gap: 22px; padding-block: 34px clamp(48px, 8vw, 100px); }
+  .skill-section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(26px, 4.5vw, 72px);
+    align-items: start;
+    scroll-margin-top: 88px;
+    padding: clamp(24px, 3.2vw, 42px);
+    border-radius: 20px;
+    background: #eef2fa;
+  }
+  .skill-section:nth-child(even) { background: #f1f5f0; }
+  .skill-section h2 {
+    margin: 0;
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.13;
+    font-weight: 850;
+  }
+  .skill-benefit { max-width: 36ch; margin: 0; color: var(--body); line-height: 1.65; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 15px; }
+  .skill-tag {
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .skill-tag--reading { background: #dce8f8; color: #244973; }
+  .skill-tag--speaking { background: #ede3f2; color: #5a3f6c; }
+  .skill-tag--writing { background: #deece3; color: #305741; }
+  .skill-tools { list-style: none; margin: 0; padding: 0; }
+  .skill-tools li + li { border-top: 1px solid var(--line); }
+  .skill-tool {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: 16px;
+    row-gap: 4px;
+    padding-block: 15px;
+  }
+  .skill-tools li:first-child .skill-tool { padding-top: 0; }
+  .skill-tools li:last-child .skill-tool { padding-bottom: 0; }
+  .skill-tool-name { font-size: clamp(17px, 1.75vw, 21px); line-height: 1.25; font-weight: 800; }
+  .skill-tool-arrow { color: var(--blue-deep); text-align: right; line-height: 1.25; }
+  .skill-tool-detail { grid-column: 1; color: var(--body); font-size: 15px; line-height: 1.5; }
+  .skill-tool:hover .skill-tool-name { color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 720px) {
+    .skill-section { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .skill-benefit { max-width: 56ch; }
+    .skill-tools { border-top: 1px solid var(--line); }
+    .skill-tools li:first-child .skill-tool { padding-top: 15px; }
+  }
+</style>
+</head>
 <body><header class="site-header"><div class="container nav-row"><a class="brand" href="index.html"><span class="brand-dark">dasha</span><span class="brand-blue">english.</span><span class="brand-slash"> / TOEFL</span></a><nav aria-label="Main navigation" class="main-nav"><a aria-current="page" href="skill-builders.html">Skill Builders</a><a href="test-practice.html">Test Practice</a><a href="index.html#about">About</a><a class="btn btn-primary nav-cta" href="index.html">Homepage ↗</a></nav><button aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu" class="menu-toggle" type="button"><span></span><span></span><span></span></button></div><nav aria-label="Mobile navigation" class="mobile-nav" hidden="" id="mobile-nav"><a href="index.html">Home</a><a href="skill-builders.html">Skill Builders</a><a href="test-practice.html">Test Practice</a></nav></header>
-<main><section class="subpage-hero"><div class="container"><p class="eyebrow">Build your foundations</p><h1>Skill Builders<span style="color:var(--blue)">.</span></h1><p>Focused language drills to help you understand and improve what makes TOEFL tasks difficult.</p><a class="btn btn-secondary" href="index.html">← Back to the homepage</a><p class="tp-teacher-note">Created by <a href="https://dashaenglish.pro/" target="_blank" rel="noopener noreferrer">Dasha English ↗</a> · MA TESL/TEFL</p></div></section><section class="catalogue"><div class="container"><h2>What you can work on</h2><div class="catalogue-grid"><article class="catalogue-item"><h3>Word Foundations</h3><p>Build word-completion skills step by step: grammar, verb patterns, academic collocations, word formation and progressively longer passages. 420 target words across 52 sets.</p><a class="btn btn-primary" href="trainers/complete-the-words-foundations.html">Start Foundations ↗</a></article><article class="catalogue-item"><h3>Complete the Words</h3><p>34 titled passages · 340 missing words · Search by topic or browse color-coded tags. Practice untimed or try a two-minute exam.</p><a class="btn btn-primary" href="trainers/complete-the-words.html">Open Complete the Words ↗</a></article><article class="catalogue-item"><h3>Grammar</h3><p>Work on sentence accuracy and structure.</p><a class="btn btn-secondary" href="trainers/build-a-sentence-grammar.html">Build a Sentence · Grammar Practice ↗</a></article><article class="catalogue-item"><h3>Vocabulary</h3><p>Build academic vocabulary with the EN–/EM– verbs collection and focused word-completion passages.</p><a class="btn btn-primary" href="labs/vocabulary.html">Open Vocabulary Lab ↗</a> <a class="btn btn-secondary" href="https://academic-english-lab.pages.dev/">Academic English Lab ↗</a><p style="margin-top:14px"><a href="trainers/en-em-verbs-vocabulary.html">EN–/EM– Academic Verbs ↗</a></p><p><a href="trainers/en-em-mini-c-tests.html">EN–/EM– Mini C-Tests ↗</a></p><p><a href="trainers/en-em-speaking-question-bank.html">EN–/EM– Speaking Question Bank ↗</a></p></article><article class="catalogue-item"><h3>Spelling Lab</h3><p>Practise spelling patterns and review mistakes.</p><a class="btn btn-secondary" href="trainers/spelling-lab.html">Open Spelling Lab ↗</a></article><article class="catalogue-item"><h3>Typing</h3><p>Practise speed, accuracy and punctuation.</p><a class="btn btn-secondary" href="trainers/type-it-faster.html">Type It Faster ↗</a></article><article class="catalogue-item"><h3>Argument Builder</h3><p>Learn to develop ideas and support them with examples.</p><a class="btn btn-secondary" href="https://toefl-argument-practice.pages.dev/">Argument Builder ↗</a> <a class="btn btn-secondary" href="trainers/oral-pattern-lab-v3.html">Oral Pattern Lab ↗</a></article></div></div></section></main><footer class="site-footer"><div class="container footer-row"><span>© dashaenglish.pro</span><a href="https://dashaenglish.pro/" target="_blank" rel="noopener noreferrer">Meet Dasha · TOEFL teacher ↗</a></div></footer>
+<main>
+<section class="subpage-hero skills-hero" aria-labelledby="skills-title">
+  <div class="container">
+    <h1 id="skills-title">Skill Builders<span style="color:var(--blue)">.</span></h1>
+    <p class="skills-intro">Choose a skill to improve. The labels show where it helps on the TOEFL.</p>
+    <nav class="skill-jumps" aria-label="Jump to a skill">
+      <a href="#missing-letters">Missing letters</a>
+      <a href="#word-order">Word order</a>
+      <a href="#academic-vocabulary">Academic vocabulary</a>
+      <a href="#fuller-answers">Fuller answers</a>
+      <a href="#spelling-typing">Spelling &amp; typing</a>
+    </nav>
+    <p class="tp-teacher-note">Created by <a href="https://dashaenglish.pro/" target="_blank" rel="noopener noreferrer">Dasha English ↗</a> · MA TESL/TEFL</p>
+  </div>
+</section>
+<div class="container skill-sections">
+  <section class="skill-section" id="missing-letters" aria-labelledby="missing-letters-title">
+    <div>
+      <h2 id="missing-letters-title">Fill in missing letters</h2>
+      <div class="skill-tags">
+        <span class="skill-tag skill-tag--reading">Reading</span>
+      </div>
+      <p class="skill-benefit">Use grammar and clues in the text to work out the missing word and spell it correctly.</p>
+    </div>
+    <ul class="skill-tools" role="list">
+      <li>
+        <a class="skill-tool" href="trainers/complete-the-words-foundations.html">
+          <span class="skill-tool-name">Word Foundations</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Build up to full passages with guided drills in word forms, verb patterns and collocations.</span>
+        </a>
+      </li>
+      <li>
+        <a class="skill-tool" href="trainers/complete-the-words.html">
+          <span class="skill-tool-name">Complete the Words</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Fill in missing letters in full passages, untimed or with a two-minute timer.</span>
+        </a>
+      </li>
+      <li>
+        <a class="skill-tool" href="trainers/en-em-mini-c-tests.html">
+          <span class="skill-tool-name">EN–/EM– Mini C-Tests</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Fill gaps in short passages featuring verbs like enable and empower.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="skill-section" id="word-order" aria-labelledby="word-order-title">
+    <div>
+      <h2 id="word-order-title">Get word order right</h2>
+      <div class="skill-tags">
+        <span class="skill-tag skill-tag--writing">Writing</span>
+      </div>
+      <p class="skill-benefit">Practise putting subjects and verbs in the right place in statements and questions.</p>
+    </div>
+    <ul class="skill-tools" role="list">
+      <li>
+        <a class="skill-tool" href="trainers/build-a-sentence-grammar.html">
+          <span class="skill-tool-name">Build a Sentence</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Rearrange words to make a complete sentence.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="skill-section" id="academic-vocabulary" aria-labelledby="academic-vocabulary-title">
+    <div>
+      <h2 id="academic-vocabulary-title">Find the right word</h2>
+      <div class="skill-tags">
+        <span class="skill-tag skill-tag--reading">Reading</span>
+        <span class="skill-tag skill-tag--speaking">Speaking</span>
+        <span class="skill-tag skill-tag--writing">Writing</span>
+      </div>
+      <p class="skill-benefit">Recognise academic words in reading and use them when explaining your own ideas.</p>
+    </div>
+    <ul class="skill-tools" role="list">
+      <li>
+        <a class="skill-tool" href="labs/vocabulary.html">
+          <span class="skill-tool-name">Vocabulary Lab</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Browse the EN–/EM– collection of vocabulary, word completion and speaking activities.</span>
+        </a>
+      </li>
+      <li>
+        <a class="skill-tool" href="https://academic-english-lab.pages.dev/">
+          <span class="skill-tool-name">Academic English Lab</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Explore the academic English practice collection.</span>
+        </a>
+      </li>
+      <li>
+        <a class="skill-tool" href="trainers/en-em-verbs-vocabulary.html">
+          <span class="skill-tool-name">EN–/EM– Academic Verbs</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Study 18 academic verbs in context, then test yourself.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="skill-section" id="fuller-answers" aria-labelledby="fuller-answers-title">
+    <div>
+      <h2 id="fuller-answers-title">Give fuller answers</h2>
+      <div class="skill-tags">
+        <span class="skill-tag skill-tag--speaking">Speaking</span>
+        <span class="skill-tag skill-tag--writing">Writing</span>
+      </div>
+      <p class="skill-benefit">Develop your point with a reason and a specific example. Practise putting those ideas into words when you speak.</p>
+    </div>
+    <ul class="skill-tools" role="list">
+      <li>
+        <a class="skill-tool" href="https://toefl-argument-practice.pages.dev/">
+          <span class="skill-tool-name">Argument Builder</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Build an answer step by step, from reason to example.</span>
+        </a>
+      </li>
+      <li>
+        <a class="skill-tool" href="trainers/oral-pattern-lab-v3.html">
+          <span class="skill-tool-name">Oral Pattern Lab</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Use sentence patterns to build spoken answers.</span>
+        </a>
+      </li>
+      <li>
+        <a class="skill-tool" href="trainers/en-em-speaking-question-bank.html">
+          <span class="skill-tool-name">EN–/EM– Speaking Question Bank</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Answer interview questions using the target verbs.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="skill-section" id="spelling-typing" aria-labelledby="spelling-typing-title">
+    <div>
+      <h2 id="spelling-typing-title">Spell and type more accurately</h2>
+      <div class="skill-tags">
+        <span class="skill-tag skill-tag--writing">Writing</span>
+      </div>
+      <p class="skill-benefit">Make fewer spelling and punctuation mistakes and type more quickly when you write.</p>
+    </div>
+    <ul class="skill-tools" role="list">
+      <li>
+        <a class="skill-tool" href="trainers/spelling-lab.html">
+          <span class="skill-tool-name">Spelling Lab</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Practise common spelling patterns and review your mistakes.</span>
+        </a>
+      </li>
+      <li>
+        <a class="skill-tool" href="trainers/type-it-faster.html">
+          <span class="skill-tool-name">Type It Faster</span>
+          <span class="skill-tool-arrow" aria-hidden="true">→</span>
+          <span class="skill-tool-detail">Practise typing speed, accuracy and punctuation.</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-row"><span>© dashaenglish.pro</span><a href="https://dashaenglish.pro/" target="_blank" rel="noopener noreferrer">Meet Dasha · TOEFL teacher ↗</a></div></footer>
 <script defer src="assets/back-navigation.js"></script></body></html>
