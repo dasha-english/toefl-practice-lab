@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentence Insertion · Dasha English Practice Lab</title>
+<style>
+:root{color-scheme:light;--paper:#f4f6fb;--ink:#192540;--muted:#4d5c74;--line:#d4ddec;--blue:#2c49a4;--pale:#e9efff;--good:#1c633e;--green:#e5f4eb;--bad:#972d43;--rose:#fbeaf0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:auto;padding-inline:clamp(16px,4vw,34px)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:760;letter-spacing:.03em}
+.brand span{color:var(--blue)}
+.domain{color:var(--muted);font-size:.875rem}
+main{padding-block:clamp(24px,5vw,52px)}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2.4rem,6vw,4rem)/1.05 Georgia,serif;letter-spacing:-.045em}
+h2{font-size:1.2rem;line-height:1.3}
+.lead{margin-top:12px;color:var(--muted);line-height:1.55}
+.panel{border:1px solid var(--line);border-radius:20px;background:white;padding:clamp(17px,3vw,28px)}
+.start,.summary{margin-top:24px;max-width:680px}
+.start p,.summary p{margin:10px 0 20px;line-height:1.55}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding:12px 16px}
+.progress{font-weight:720}
+.timer{background:var(--pale);color:var(--blue);border-radius:999px;padding:7px 12px;font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:740}
+.timer.over{color:var(--bad);background:var(--rose)}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.prompt{grid-column:2;grid-row:1}
+.passage-panel{grid-column:1;grid-row:1}
+.prompt p{margin-top:9px;color:var(--muted);line-height:1.5}
+blockquote{margin:13px 0 0;background:var(--pale);border-inline-start:4px solid var(--blue);border-radius:0 10px 10px 0;padding:12px 14px;line-height:1.5;font-weight:670}
+#passage{margin-top:14px;font-size:1.02rem;line-height:1.8;overflow-wrap:anywhere}
+#passage p+p{margin-top:12px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #5774d5;outline-offset:3px}
+button:disabled{cursor:default}
+.gap{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;min-width:36px;min-height:34px;margin:1px 2px;background:var(--pale);color:var(--blue);border:1px solid #adbee9;border-radius:7px;font-size:.88rem;font-weight:780}
+.gap:hover:not(:disabled){background:#d8e3ff}
+.gap.selected{color:#fff;background:var(--blue);border-color:var(--blue)}
+.gap.correct{color:var(--good);background:var(--green);border-color:var(--good)}
+.gap.wrong{color:var(--bad);background:var(--rose);border-color:var(--bad)}
+.insert{color:var(--blue);background:var(--pale);border-radius:4px;padding:2px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:620}
+.insert.correct{color:var(--good);background:var(--green)}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.primary{min-height:45px;padding:9px 17px;border:1px solid transparent;border-radius:10px;background:var(--blue);color:#fff;font-weight:700}
+.primary:hover:enabled{background:#203a8f}
+.primary:disabled{background:#e2e8f4;color:#53627b}
+.feedback{margin-top:16px;background:#fff}
+.feedback h2{color:var(--good)}
+.feedback.wrong h2{color:var(--bad)}
+.feedback p{line-height:1.6;margin-top:9px}
+.summary ol{padding-left:24px;margin:0 0 20px}
+.summary li{margin-bottom:8px;line-height:1.5}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:720px){
+  .grid{grid-template-columns:1fr}
+  .prompt,.passage-panel{grid-column:auto;grid-row:auto}
+  .gap{min-width:44px;min-height:44px}
+  .domain{display:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><span>Dasha English</span> / Practice Lab</div><div class="domain">dashaenglish.pro</div></div></header>
+<main class="wrap">
+  <h1>Sentence Insertion</h1>
+  <p class="lead">TOEFL Reading · Find where a sentence fits in an academic passage.</p>
+  <section class="panel start" id="intro" aria-labelledby="intro-heading">
+    <h2 id="intro-heading">Six practice questions</h2>
+    <p>Tap A, B, C or D in the passage to preview the sentence there. You have one minute per question and can keep working in overtime. Check your answer to see the clues that point to the best placement.</p>
+    <button class="primary" id="start" type="button">Start practice</button>
+  </section>
+  <section id="exercise" hidden aria-label="Practice question">
+    <div class="panel toolbar"><span class="progress" id="progress"></span><span class="timer" id="timer" role="timer" aria-live="off"></span><span class="sr-only" id="announcement" role="status"></span></div>
+    <div class="grid">
+      <section class="panel prompt" aria-labelledby="prompt-heading">
+        <h2 id="prompt-heading" tabindex="-1">Where does this sentence fit?</h2>
+        <p>Choose A, B, C or D in the passage.</p>
+        <blockquote id="sentence"></blockquote>
+      </section>
+      <section class="panel passage-panel" aria-labelledby="topic">
+        <h2 id="topic"></h2>
+        <div id="passage"></div>
+      </section>
+    </div>
+    <section class="panel feedback" id="feedback" hidden aria-labelledby="verdict">
+      <h2 id="verdict" tabindex="-1"></h2>
+      <p id="explanation"></p>
+      <p id="alternatives"></p>
+    </section>
+    <div class="actions">
+      <button class="primary" id="check" type="button" disabled>Check answer</button>
+      <button class="primary" id="next" type="button" hidden>Next question</button>
+    </div>
+  </section>
+  <section class="panel summary" id="summary" hidden aria-labelledby="summary-heading">
+    <h2 id="summary-heading" tabindex="-1">Your results</h2>
+    <p id="score"></p>
+    <ol id="breakdown"></ol>
+    <button class="primary" id="restart" type="button">Practice again</button>
+  </section>
+</main>
+<script>
+"use strict";
+
+const questions = [
+  {
+    title: "Cave Paintings",
+    passage: "One of the most puzzling aspects of the paintings is their location. Other rock paintings—for example, those of Bushmen in South Africa—are either located near cave entrances or completely in the open. [A] Cave paintings in France and Spain, however, are in recesses and caverns far removed from original cave entrances. [B] This means that artists were forced to work in cramped spaces and without sources of natural light. [C] It also implies that whoever made them did not want them to be easily found. [D] Since cave dwellers normally lived close to entrances, there must have been some reason why so many generations of Lascaux cave dwellers hid their art.",
+    sentence: "This made it easy for the artists to paint and display them for the rest of the cave dwellers.",
+    answer: "A",
+    explanation: "“This” refers to the accessible locations just described: near cave entrances or out in the open. The next sentence uses “however” to contrast those locations with the deeper caves in France and Spain.",
+    alternatives: "B, C and D all come after the passage has switched to caves that were difficult to reach. By then, “made it easy” has lost its connection to the accessible sites."
+  },
+  {
+    title: "Railroad Travel",
+    passage: "The railroad also speeded up the decline in travel times that had been underway for decades with improved roads, stagecoaches (passenger carriages pulled by horses for long-distance transportation), canals, and steamboats. In 1790, it took one week to reach Maine from New York City and two weeks to reach Florida, and no stagecoaches crossed the Appalachian Mountains (intrepid travelers would spend at least five weeks reaching the present site of Chicago). [A] By 1860, a New Yorker could reach Maine in a day, and Florida in three; most dramatic was the fact that by rail Chicago was now only two days away. [B] Soon, rail travel between East Coast and West Coast cities would be made possible at speeds that would have amazed earlier generations. [C] Although automobiles and airplanes would further reduce travel times in the next century, the impact of the railroad was arguably more profound. [D] Many regions that had previously been isolated were now enveloped in the national economy.",
+    sentence: "On June 4, 1876, a train arrived in San Francisco, California, only 83 hours and 39 minutes after leaving New York City.",
+    answer: "C",
+    explanation: "The sentence before C introduces fast coast-to-coast rail travel. The 1876 journey from New York City to San Francisco gives a specific example before the passage moves on to transportation in the next century.",
+    alternatives: "A and B introduce the 1876 trip before the paragraph brings up coast-to-coast travel. D returns to a specific journey after the author has already shifted to the railroad’s wider impact."
+  },
+  {
+    title: "Livestock and Overgrazing",
+    passage: "[A] The raising of livestock is a major economic activity in semiarid lands, where grasses are generally the dominant type of natural vegetation. [B] The consequences of an excessive number of livestock grazing in an area are the reduction of the vegetation cover and the trampling and pulverization of the soil. [C] This is usually followed by the drying of the soil and accelerated erosion. [D]",
+    sentence: "This economic reliance on livestock in certain regions makes large tracts of land susceptible to overgrazing.",
+    answer: "B",
+    explanation: "“This economic reliance” points back to livestock raising as a major economic activity. “Overgrazing” then sets up the next sentence, which explains what happens when too many animals graze in one area.",
+    alternatives: "At A, the reader has yet to learn about the economic reliance. C and D would introduce the risk of overgrazing after the paragraph has already started describing its consequences."
+  },
+  {
+    title: "Early Film Projection",
+    passage: "[A] Exhibitors, however, wanted to maximize their profits, which they could do more readily by projecting a handful of films to hundreds of customers at a time (rather than one at a time) and by charging 25 to 50 cents admission. [B] About a year after the opening of the first Kinetoscope parlor in 1894, showmen such as Louis and Auguste Lumière, Thomas Armat and Charles Francis Jenkins, and Orville and Woodville Latham (with the assistance of Edison’s former assistant, William Dickson) perfected projection devices. [C] These early projection devices were used in vaudeville theaters, legitimate theaters, local town halls, makeshift storefront theaters, fairgrounds, and amusement parks to show films to a mass audience. [D]",
+    sentence: "When this widespread use of projection technology began to hurt his Kinetoscope business, Edison acquired a projector developed by Armat and introduced it as “Edison’s latest marvel, the Vitascope.”",
+    answer: "D",
+    explanation: "“This widespread use” refers to the list of venues where films were projected for mass audiences. Once the passage shows how common projection had become, Edison’s response makes sense.",
+    alternatives: "At A and B, the devices’ development is still ahead. At C, the devices have been developed but the passage has yet to describe their widespread use."
+  },
+  {
+    title: "Sound Underwater",
+    passage: "… twenty meters, less than the length of a blue whale.\n\n[A] One sense that does do better underwater is sound. [B] Sound travels about four times faster than in air. [C] More important, and in contrast to light, sound is less weakened by water than air. [D] While there are a few sounds of terrestrial mammals that travel over kilometers—the roars of lions, the rumbles of elephants, and the howls of wolves—most sounds of most terrestrial mammals are lost at much shorter ranges. Many underwater sounds of marine mammals, on the other hand, can be heard in quiet conditions at a kilometer and some travel very much farther.",
+    sentence: "There are a couple of reasons for this.",
+    answer: "B",
+    explanation: "“This” refers to sound doing better underwater. “A couple of reasons” signals the two points that follow: sound travels faster in water and weakens less as it travels.",
+    alternatives: "At A, the claim about sound has yet to appear. At C, the first reason has already been given. At D, the author has given both reasons and moves on to examples of how far animal sounds travel."
+  },
+  {
+    title: "Motion and Industrial Efficiency",
+    passage: "The leading supporter of productivity was Frederick Winslow Taylor, whose time-and-motion studies revolutionized the industrial workplace and whose writings, especially The Principles of Scientific Management, had unquestionable authority among industrial engineers and factory managers. Taylor was obsessed with order and efficiency. Taylor also grew up at a time when the processes of motion were fascinating to many Americans. Artists such as Thomas Eakins were painting the human form in ways that showed its dexterity. [A] In the 1870s, in California, the Englishborn photographer Eadweard Muybridge was developing a multiple-camera technique to record an animal in motion. [B] Muybridge’s experiments, which laid the groundwork for motion pictures, started out to settle a bet whether all four of a racehorse’s hooves simultaneously left the ground at some point during its stride (he showed that they did), but they attracted national attention for demonstrating that machines could measure movement. [C] Picture frame by picture frame, Muybridge revealed what the naked eye could not see, and by breaking down complex movement his cameras made it understandable and potentially subject to control. [D]\n\nIn the iron and steel factories that Taylor visited during the 1870s and 1880s, he saw only disorder and inefficiency on shop floors where skilled workers controlled the rhythms and division of labor. Taylor believed that scientific study could break down the industrial process into its simplest parts, which, once understood, would allow managers to increase production and lower costs by reducing unnecessary motion and workers. Stopwatch in hand, he recorded the time workers spent on each particular task and then suggested changes in the jobs to improve efficiency. In his most famous demonstration, at the Bethlehem Steel Company in 1898, Taylor designed fifteen kinds of ore shovels, each for a specific task and to be used in a specific way. He was able to show that 140 men could do the work of 600. The company therefore fired the “excess” shovelers, cutting its oreshoveling costs by half. It also gave the remaining shovelers a raise in salary.",
+    sentence: "Taylor was determined to apply this new understanding of motion to the improvement of industrial processes.",
+    answer: "D",
+    explanation: "“This new understanding of motion” points back to Muybridge’s finding that complex movement could be broken down and studied. The sentence also leads into the next paragraph, where Taylor applies that idea to factory work.",
+    alternatives: "A and B come before the passage explains the findings. C would interrupt the explanation of Muybridge’s work before the author is ready to shift to Taylor."
+  }
+];
+
+const byId = id => document.getElementById(id);
+const intro = byId("intro");
+const exercise = byId("exercise");
+const summary = byId("summary");
+const passage = byId("passage");
+const timer = byId("timer");
+const announcement = byId("announcement");
+const feedback = byId("feedback");
+const check = byId("check");
+const next = byId("next");
+
+const limit = 60;
+let index = 0;
+let selection = null;
+let checked = false;
+let startedAt = 0;
+let interval;
+let answers = [];
+let overtimeAnnounced = false;
+let placements = [];
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  return minutes + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+function elapsedSeconds() {
+  return Math.floor((performance.now() - startedAt) / 1000);
+}
+
+function updateTimer() {
+  const elapsed = elapsedSeconds();
+  const overtime = elapsed >= limit;
+  timer.textContent = overtime ? "Overtime +" + formatTime(elapsed - limit) : formatTime(limit - elapsed) + " left";
+  timer.classList.toggle("over", overtime);
+  if (overtime && !overtimeAnnounced) {
+    announcement.textContent = "You’re in overtime. You can still check your answer.";
+    overtimeAnnounced = true;
+  }
+}
+
+function buildPassage(question) {
+  passage.replaceChildren();
+  placements = [];
+  for (const paragraph of question.passage.split("\n\n")) {
+    const element = document.createElement("p");
+    for (const part of paragraph.split(/\[([A-D])\]/g).entries()) {
+      const [position, text] = part;
+      if (position % 2 === 0) {
+        element.append(text);
+        continue;
+      }
+      const button = document.createElement("button");
+      button.className = "gap";
+      button.type = "button";
+      button.textContent = text;
+      button.setAttribute("aria-label", "Position " + text);
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        selection = text;
+        check.disabled = false;
+        updatePlacements();
+      });
+      const preview = document.createElement("span");
+      preview.className = "insert";
+      preview.textContent = " " + question.sentence;
+      preview.hidden = true;
+      placements.push({letter: text, button, preview});
+      element.append(button, preview);
+    }
+    passage.append(element);
+  }
+}
+
+function updatePlacements() {
+  const answer = questions[index].answer;
+  for (const {letter, button, preview} of placements) {
+    const selected = letter === selection;
+    const correct = checked && letter === answer;
+    const wrong = checked && selected && !correct;
+    button.disabled = checked;
+    button.setAttribute("aria-pressed", String(selected));
+    button.setAttribute("aria-label", "Position " + letter + (correct ? ", correct" : wrong ? ", your incorrect choice" : ""));
+    button.classList.toggle("selected", selected && !checked);
+    button.classList.toggle("correct", correct);
+    button.classList.toggle("wrong", wrong);
+    preview.hidden = checked ? !correct : !selected;
+    preview.classList.toggle("correct", correct);
+  }
+}
+
+function startQuestion() {
+  const question = questions[index];
+  clearInterval(interval);
+  selection = null;
+  checked = false;
+  overtimeAnnounced = false;
+  announcement.textContent = "";
+  byId("progress").textContent = "Question " + (index + 1) + " of " + questions.length;
+  byId("topic").textContent = question.title;
+  byId("sentence").textContent = question.sentence;
+  buildPassage(question);
+  feedback.hidden = true;
+  check.hidden = false;
+  check.disabled = true;
+  next.hidden = true;
+  startedAt = performance.now();
+  updateTimer();
+  interval = setInterval(updateTimer, 150);
+  byId("prompt-heading").focus();
+  window.scrollTo(0, 0);
+}
+
+function startPractice() {
+  index = 0;
+  answers = [];
+  intro.hidden = true;
+  summary.hidden = true;
+  exercise.hidden = false;
+  startQuestion();
+}
+
+function showResults() {
+  exercise.hidden = true;
+  summary.hidden = false;
+  const correct = answers.filter(item => item.selected === item.answer).length;
+  byId("score").textContent = correct + " out of " + questions.length + " correct";
+  const breakdown = byId("breakdown");
+  breakdown.replaceChildren();
+  for (const item of answers) {
+    const row = document.createElement("li");
+    const result = item.selected === item.answer ? "Correct (" + item.answer + ")" : "Chose " + item.selected + " · Correct answer " + item.answer;
+    const overtime = item.elapsed >= limit ? " (overtime +" + formatTime(item.elapsed - limit) + ")" : "";
+    row.textContent = item.title + " · " + result + " · " + formatTime(item.elapsed) + overtime;
+    breakdown.append(row);
+  }
+  byId("summary-heading").focus();
+  window.scrollTo(0, 0);
+}
+
+byId("start").addEventListener("click", startPractice);
+byId("restart").addEventListener("click", startPractice);
+check.addEventListener("click", () => {
+  if (!selection || checked) return;
+  const question = questions[index];
+  const elapsed = elapsedSeconds();
+  const correct = selection === question.answer;
+  checked = true;
+  clearInterval(interval);
+  timer.textContent = "Time " + formatTime(elapsed) + (elapsed >= limit ? " · +" + formatTime(elapsed - limit) : "");
+  timer.classList.toggle("over", elapsed >= limit);
+  answers.push({title: question.title, selected: selection, answer: question.answer, elapsed});
+  updatePlacements();
+  byId("verdict").textContent = correct ? "Correct · " + question.answer : "Correct answer · " + question.answer + " (you chose " + selection + ")";
+  byId("explanation").textContent = question.explanation;
+  byId("alternatives").textContent = question.alternatives;
+  feedback.classList.toggle("wrong", !correct);
+  feedback.hidden = false;
+  check.hidden = true;
+  next.textContent = index + 1 === questions.length ? "See results" : "Next question";
+  next.hidden = false;
+  byId("verdict").focus();
+});
+next.addEventListener("click", () => {
+  index += 1;
+  if (index === questions.length) showResults();
+  else startQuestion();
+});
+</script>
+</body>
+</html>
