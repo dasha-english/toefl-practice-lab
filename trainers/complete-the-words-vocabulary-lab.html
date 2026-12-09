@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complete the Words Vocabulary Lab</title>
+<style>
+:root{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#182c3c;background:#f3f7f8;--blue:#155367;--dark:#173344;--muted:#4d6472;--line:#d7e3e8;--soft:#edf5f6;--wine:#822d47;--white:#fff}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}[hidden]{display:none!important}button{cursor:pointer}button:disabled{cursor:default;opacity:.58}:focus-visible{outline:3px solid #81506b;outline-offset:4px}h1,h2,p{margin:0}h1,h2{line-height:1.13;letter-spacing:-.04em}h1{max-width:15ch;font-size:clamp(2.45rem,7vw,4.45rem);font-weight:780}h2{font-size:clamp(1.4rem,4vw,2.1rem)}.shell{width:min(100% - 32px,990px);margin:0 auto}.masthead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;color:var(--dark)}.brand{font-size:.86rem;font-weight:800;letter-spacing:.07em}.hero{background:var(--dark);color:#fff;border-radius:22px;padding:clamp(25px,5vw,53px);border-inline-start:5px solid #a95670}.hero p{color:#dbe8ed;max-width:56ch;margin-top:15px;font-size:1.05rem}.hero small{display:block;margin-bottom:10px;color:#b6dbe0;font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;font-weight:750}.section-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:26px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}.set{border:1px solid var(--line);background:#fff;border-radius:15px;color:inherit;text-align:left;padding:18px 19px;min-height:118px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}.set:hover{border-color:var(--blue);background:#fafdfe}.set strong{font-size:1.14rem;line-height:1.25}.set span{color:var(--muted);font-size:.92rem}.set small{margin-top:auto;color:var(--blue);font-weight:700}.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:42px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--dark);font-weight:700;padding:8px 13px}.btn:hover:not(:disabled){background:#e6f0f3}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover:not(:disabled){background:#0e4658}.muted{color:var(--muted)}.panel{border:1px solid var(--line);border-radius:17px;background:#fff;padding:clamp(16px,4vw,32px);margin:10px 0 26px}.top{display:flex;justify-content:space-between;gap:13px;align-items:flex-start;flex-wrap:wrap}.top h2{margin-top:6px}.clock{padding:7px 12px;min-width:68px;text-align:center;border-radius:9px;border:1px solid var(--line);font-weight:800;font-variant-numeric:tabular-nums;color:var(--blue);white-space:nowrap}.clock.overtime{background:#fff1f5;color:var(--wine);border-color:#efd5de}.timer-toggle{display:inline-flex;gap:6px;align-items:center;font-size:.86rem;color:var(--muted);white-space:nowrap}.timer-toggle input{width:17px;height:17px;accent-color:var(--blue)}.clock-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.track{height:6px;border-radius:4px;background:#e7eef2;overflow:hidden;margin:18px 0}.track div{height:100%;background:#24778b;transition:width .18s}.label{font-size:.82rem;color:var(--muted);font-weight:750}.prompt{margin:14px 0 9px;background:var(--soft);border-radius:12px;padding:clamp(12px,3vw,22px);font-size:clamp(16px,2.8vw,21px);line-height:2.3;overflow-wrap:break-word}.gap{display:inline-flex;align-items:baseline;position:relative;vertical-align:baseline;white-space:nowrap;font-weight:750}.boxes{display:inline-flex;align-items:baseline;gap:2px;margin-inline-start:2px;position:relative}.box{display:block;flex:none;width:1.15em;height:1.57em;line-height:1.4;text-align:center;border-bottom:2px solid #58818e;border-radius:2px 2px 0 0;background:#fff}.boxes input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;font-size:16px;border:none;margin:0;padding:0}.boxes:focus-within .box{background:#e0eef4;border-color:var(--blue)}.gap.right .box{background:#e2f3e9;border-color:#3b815a}.gap.wrong .box{background:#fce9ee;border-color:#a64762}.gap .box.revealed{background:#f3e6ed;border-color:#985671;color:#6e2742}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:14px}.feedback{padding:12px 14px;background:#f4f8fa;border-radius:9px;margin-top:14px}.feedback p+p{margin-top:4px}.feedback strong{color:var(--blue)}.feedback.wrong strong{color:var(--wine)}.source{font-size:.8rem;color:var(--muted)}.score{font-weight:750;font-size:1.15rem;margin:10px 0}.review-list{padding-inline-start:22px;color:var(--muted)}.review-list li+li{margin-top:6px}.word-list{margin:12px 0 0}.word-list div{border-top:1px solid var(--line);padding:10px 0}.word-list dt{font-weight:750}.word-list dd{margin:3px 0 0;color:var(--muted)}details{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin:9px 0}summary{cursor:pointer;font-weight:750}.helper{font-size:.87rem;color:var(--muted);margin-top:7px}.return{margin:12px 0 2px}
+@media(max-width:530px){.grid{grid-template-columns:1fr}.shell{width:calc(100% - 24px)}.set{min-height:0}.hero{border-radius:15px}.masthead{padding:12px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="shell masthead"><span class="brand">DASHA ENGLISH · READING LAB</span><button class="btn" id="open-bank" type="button">Word bank</button></header>
+<main class="shell">
+  <div id="home">
+    <header class="hero">
+      <small>TOEFL vocabulary practice</small>
+      <h1>Complete the Words Vocabulary Lab</h1>
+      <p>Practice 25 challenging words and 25 academic collocations from the reading bank in fresh sentences.</p>
+    </header>
+    <div class="section-bar"><h2>Choose a set</h2></div>
+    <div id="sets" class="grid"></div>
+  </div>
+
+  <div id="practice" hidden>
+    <button class="btn return" id="practice-back" type="button">← All sets</button>
+    <section class="panel" aria-labelledby="set-title">
+      <div class="top">
+        <div><p class="label" id="position"></p><h2 id="set-title" tabindex="-1"></h2></div>
+        <div class="clock-group"><label class="timer-toggle"><input id="use-timer" type="checkbox" checked> Timer on</label><div id="clock" class="clock" role="timer" aria-live="off"></div></div>
+      </div>
+      <div class="track" aria-hidden="true"><div id="progress"></div></div>
+      <div id="answer-area">
+        <p class="label" id="target-kind"></p>
+        <p class="helper" id="instruction">Type only the missing letters. You have a two-minute target per set. The clock pauses during feedback and counts overtime after two minutes.</p>
+        <div class="prompt" id="prompt"></div>
+        <div class="feedback" id="feedback" aria-live="polite" hidden>
+          <p><strong id="feedback-label"></strong></p>
+          <p id="feedback-meaning"></p>
+          <p id="feedback-sentence"></p>
+          <p class="source" id="feedback-source"></p>
+        </div>
+        <p class="helper" id="answer-message" role="status" hidden></p>
+        <div class="controls">
+          <button id="check" class="btn primary" type="button">Check answer</button>
+          <button id="reveal" class="btn" type="button">Reveal a letter</button>
+          <button id="skip" class="btn" type="button">Skip word</button>
+          <button id="next" class="btn primary" type="button" hidden>Next word</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="results" class="panel" hidden aria-labelledby="results-title">
+    <h2 id="results-title" tabindex="-1">Set results</h2>
+    <p id="score" class="score"></p>
+    <ul id="missed" class="review-list"></ul>
+    <div class="controls"><button id="retry" class="btn primary" type="button">Retry missed words</button><button id="results-back" class="btn" type="button">All sets</button></div>
+  </section>
+
+  <section id="bank" class="panel" hidden aria-labelledby="bank-title">
+    <h2 id="bank-title" tabindex="-1">Word bank</h2>
+    <p class="helper">Check the meaning and see which reading passage each target came from.</p>
+    <div id="bank-items"></div>
+    <button id="bank-back" class="btn return" type="button">Back</button>
+  </section>
+</main>
+<script id="vocab-data" type="application/json">
+[{"title":"Research & evidence","description":"Explain what research shows and how findings are interpreted.","items":[{"kind":"word","source":41,"sourceTitle":"Archaeological Methods","term":"consideration","meaning":"Careful thought about a factor before making a decision.","before":"Any decision about the new bus route requires careful ","after":" of travel costs.","prefix":"con","answer":"consideration"},{"kind":"word","source":29,"sourceTitle":"Natural Selection","term":"advantageous","meaning":"Helpful in giving someone or something an advantage.","before":"In a dry climate, deeper roots can be ","after":" because they reach water farther below the surface.","prefix":"adv","answer":"advantageous"},{"kind":"word","source":12,"sourceTitle":"Bird Migration","term":"subtle","meaning":"Small or difficult to notice.","before":"Two recordings can sound identical at first even when there is a ","after":" difference in pitch.","prefix":"sub","answer":"subtle"},{"kind":"word","source":42,"sourceTitle":"Insect Behavior","term":"spatial","meaning":"Related to where things are and how they are arranged.","before":"The map helps students understand the ","after":" arrangement of rooms in the building.","prefix":"spa","answer":"spatial"},{"kind":"word","source":39,"sourceTitle":"Biochemistry","term":"investigation","meaning":"A detailed study carried out to discover what happened or why.","before":"The lab launched an ","after":" into the cause of the unexpected results.","prefix":"inv","answer":"investigation"},{"kind":"phrase","source":25,"sourceTitle":"Paleontology A","term":"provide valuable insights into","meaning":"Help someone understand an issue better.","before":"Interviews with commuters can provide valuable ","after":" into why people avoid the new train line.","prefix":"ins","answer":"insights"},{"kind":"phrase","source":28,"sourceTitle":"Paleontology B","term":"provide critical evidence of","meaning":"Give important information that helps establish a fact.","before":"The newly discovered footprints provide critical ","after":" of animals living in the area long before humans arrived.","prefix":"evi","answer":"evidence"},{"kind":"phrase","source":20,"sourceTitle":"Rock formations","term":"gain a deeper understanding of","meaning":"Come to understand an issue in greater detail.","before":"Comparing the two diaries helped historians ","after":" a deeper understanding of everyday life during the strike.","prefix":"ga","answer":"gain"},{"kind":"phrase","source":41,"sourceTitle":"Archaeological Methods","term":"interpret the findings","meaning":"Explain what research results mean.","before":"Before drawing a conclusion, the team had to ","after":" the findings in light of the study’s small sample.","prefix":"int","answer":"interpret"},{"kind":"phrase","source":41,"sourceTitle":"Archaeological Methods","term":"trace migration patterns","meaning":"Follow or reconstruct how groups move over time.","before":"GPS tags allow ecologists to trace migration ","after":" across several seasons.","prefix":"pat","answer":"patterns"}]},{"title":"Change & impact","description":"Describe causes, influence and effects precisely.","items":[{"kind":"word","source":6,"sourceTitle":"Reusable Rockets","term":"refurbish","meaning":"Repair and update an older item so it can be used again.","before":"The library chose to ","after":" its old computers by replacing worn parts and updating the software.","prefix":"ref","answer":"refurbish"},{"kind":"word","source":40,"sourceTitle":"Oceanography and Hydrology","term":"redistribute","meaning":"Spread something differently among places or people.","before":"New bus routes can ","after":" traffic by moving some of it from the city center to surrounding roads.","prefix":"red","answer":"redistribute"},{"kind":"word","source":38,"sourceTitle":"Fungi in Ecosystems","term":"sustain","meaning":"Keep something going over time.","before":"A single donation can launch the program, but the team needs regular funding to ","after":" it.","prefix":"sus","answer":"sustain"},{"kind":"word","source":44,"sourceTitle":"Environmental Awareness","term":"feasibility","meaning":"Whether an idea can realistically be carried out.","before":"The report examines the economic ","after":" of converting the empty office into student housing.","prefix":"fea","answer":"feasibility"},{"kind":"word","source":42,"sourceTitle":"Insect Behavior","term":"underscore","meaning":"Emphasize the importance of something.","before":"The higher accident rate seems to ","after":" the need for safer crossings near schools.","prefix":"und","answer":"underscore"},{"kind":"phrase","source":6,"sourceTitle":"Reusable Rockets","term":"pave the way for","meaning":"Make a later development possible or easier.","before":"The successful pilot project could ","after":" the way for a citywide recycling program.","prefix":"pa","answer":"pave"},{"kind":"phrase","source":34,"sourceTitle":"Feudalism in Medieval Europe","term":"exert substantial influence over","meaning":"Strongly affect how decisions are made or events develop.","before":"A few major investors can ","after":" substantial influence over the company’s long-term plans.","prefix":"exe","answer":"exert"},{"kind":"phrase","source":44,"sourceTitle":"Environmental Awareness","term":"gain prominence","meaning":"Become more widely known or important.","before":"Once remote classes expanded, online tutoring began to gain ","after":" as a way to support students after school.","prefix":"pro","answer":"prominence"},{"kind":"phrase","source":3,"sourceTitle":"South Pacific History","term":"experience profound changes","meaning":"Undergo deep or significant changes.","before":"Towns that depend on tourism may experience ","after":" changes after a new airport opens nearby.","prefix":"pro","answer":"profound"},{"kind":"phrase","source":10,"sourceTitle":"Urban Gardens","term":"require consistent maintenance","meaning":"Need regular care to keep working well.","before":"Public bike-sharing stations require consistent ","after":", including weekly checks and repairs.","prefix":"mai","answer":"maintenance"}]},{"title":"Environment & adaptation","description":"Work with academic language about species and resources.","items":[{"kind":"word","source":26,"sourceTitle":"Deserts","term":"resilience","meaning":"The ability to recover after damage or cope with stress.","before":"The wetland’s ","after":" was evident when its plant life returned after several years of flooding.","prefix":"res","answer":"resilience"},{"kind":"word","source":18,"sourceTitle":"Crop rotation","term":"deplete","meaning":"Use up or greatly reduce a supply.","before":"Pumping water faster than rainfall can replace it may ","after":" local groundwater reserves.","prefix":"dep","answer":"deplete"},{"kind":"word","source":30,"sourceTitle":"Climate Change","term":"mitigate","meaning":"Make a harmful effect less severe.","before":"Planting trees near apartment blocks can ","after":" extreme heat by providing shade.","prefix":"mit","answer":"mitigate"},{"kind":"word","source":37,"sourceTitle":"Plant Structures and Photosynthesis","term":"arid","meaning":"Very dry, with little rain.","before":"Farmers in ","after":" regions often rely on irrigation because rainfall is scarce.","prefix":"ar","answer":"arid"},{"kind":"word","source":38,"sourceTitle":"Fungi in Ecosystems","term":"decompose","meaning":"Break down naturally into simpler substances.","before":"Fallen leaves ","after":" more quickly in warm, moist soil.","prefix":"dec","answer":"decompose"},{"kind":"phrase","source":18,"sourceTitle":"Crop rotation","term":"improve crop yields","meaning":"Increase the amount of food produced from crops.","before":"Access to reliable irrigation can improve crop ","after":" during the dry season.","prefix":"yie","answer":"yields"},{"kind":"phrase","source":26,"sourceTitle":"Deserts","term":"pose unique challenges","meaning":"Create difficulties particular to a situation.","before":"Building a rail line through mountains can ","after":" unique challenges for engineers.","prefix":"po","answer":"pose"},{"kind":"phrase","source":38,"sourceTitle":"Fungi in Ecosystems","term":"promote biodiversity","meaning":"Support a greater variety of living species.","before":"Leaving room for native plants can promote ","after":" in urban parks.","prefix":"bio","answer":"biodiversity"},{"kind":"phrase","source":16,"sourceTitle":"Renewable Energy","term":"balance supply and demand","meaning":"Match what is available with what people need or want.","before":"Storing electricity during quiet hours helps balance supply and ","after":" when many households run appliances at once.","prefix":"dem","answer":"demand"},{"kind":"phrase","source":2,"sourceTitle":"Aquariums","term":"replicate natural habitats","meaning":"Recreate conditions in which species live in the wild.","before":"Conservation teams try to ","after":" natural habitats in breeding centers by matching light, temperature and shelter.","prefix":"rep","answer":"replicate"}]},{"title":"History & the arts","description":"Practice language for cultural change and artistic techniques.","items":[{"kind":"word","source":45,"sourceTitle":"Chiaroscuro in Art","term":"chiaroscuro","meaning":"An artistic technique that uses strong contrasts between light and dark.","before":"The artist used ","after":" to illuminate the sitter’s face while leaving the background in darkness.","prefix":"chi","answer":"chiaroscuro"},{"kind":"word","source":19,"sourceTitle":"Ottoman Empire","term":"zenith","meaning":"The highest point of power, success or development.","before":"The trading city reached its ","after":" in the late 1500s, when its port was busier than any nearby port.","prefix":"ze","answer":"zenith"},{"kind":"word","source":36,"sourceTitle":"Theater","term":"flourish","meaning":"Grow or develop successfully.","before":"Local theater began to ","after":" when small companies gained access to affordable venues.","prefix":"flou","answer":"flourish"},{"kind":"word","source":8,"sourceTitle":"Pigments","term":"durability","meaning":"The ability to remain in good condition over time.","before":"The museum tested the ","after":" of the ink to see whether it would fade under bright light.","prefix":"dur","answer":"durability"},{"kind":"word","source":45,"sourceTitle":"Chiaroscuro in Art","term":"exemplify","meaning":"Serve as a clear example of a quality, idea or style.","before":"These two houses ","after":" the architect’s minimalist style, with simple forms and almost no decoration.","prefix":"exe","answer":"exemplify"},{"kind":"phrase","source":22,"sourceTitle":"Renaissance","term":"mark a renewed interest in","meaning":"Show that people are becoming interested in something again.","before":"The popularity of the exhibition marked a ","after":" interest in early photography.","prefix":"ren","answer":"renewed"},{"kind":"phrase","source":19,"sourceTitle":"Ottoman Empire","term":"play a pivotal role in","meaning":"Have a decisive or especially important part in something.","before":"Local newspapers played a ","after":" role in organizing the campaign to protect the library.","prefix":"piv","answer":"pivotal"},{"kind":"phrase","source":17,"sourceTitle":"Museums","term":"foster a deeper appreciation for","meaning":"Help people better recognize the value of something.","before":"A behind-the-scenes tour can ","after":" a deeper appreciation for the work that goes into an exhibition.","prefix":"fos","answer":"foster"},{"kind":"phrase","source":45,"sourceTitle":"Chiaroscuro in Art","term":"evoke drama","meaning":"Create a sense of tension or excitement.","before":"The director uses sudden shifts in light to ","after":" drama during quiet scenes.","prefix":"ev","answer":"evoke"},{"kind":"phrase","source":13,"sourceTitle":"Ancient Maps","term":"pass down through generations","meaning":"Transmit knowledge or traditions from older people to younger people over time.","before":"In many families, recipes are passed down through ","after":" even when no one writes them down.","prefix":"gen","answer":"generations"}]},{"title":"Academic language in context","description":"Practice adaptable language from science, education and public health.","items":[{"kind":"word","source":7,"sourceTitle":"Child Development","term":"encompass","meaning":"Include several related things within a larger whole.","before":"A complete plan should ","after":" both the cost of the equipment and the training staff will need.","prefix":"enc","answer":"encompass"},{"kind":"word","source":14,"sourceTitle":"Sound and Music","term":"perceived","meaning":"Experienced or understood in a particular way, whether or not it matches what was measured.","before":"Changing the lighting alters the ","after":" size of the room, although its actual dimensions stay the same.","prefix":"per","answer":"perceived"},{"kind":"word","source":43,"sourceTitle":"Urban Sanitation","term":"sanitation","meaning":"Systems and practices that keep places clean and protect public health.","before":"The city invested in ","after":" by improving sewage treatment and waste collection.","prefix":"san","answer":"sanitation"},{"kind":"word","source":35,"sourceTitle":"Agriculture","term":"millennia","meaning":"Periods of one thousand years. The singular is millennium.","before":"The oldest settlement in the region was built several ","after":" ago.","prefix":"mil","answer":"millennia"},{"kind":"word","source":44,"sourceTitle":"Environmental Awareness","term":"depletion","meaning":"A significant reduction in the amount of something available.","before":"Scientists linked the ","after":" of groundwater to years of excessive pumping.","prefix":"dep","answer":"depletion"},{"kind":"phrase","source":7,"sourceTitle":"Child Development","term":"language acquisition","meaning":"The process of learning a language.","before":"Researchers study language ","after":" by observing how children learn new words in conversation.","prefix":"acq","answer":"acquisition"},{"kind":"phrase","source":8,"sourceTitle":"Pigments","term":"be derived from","meaning":"Come from or be obtained from a particular source.","before":"The dye used on the cloth is ","after":" from the roots of a local plant.","prefix":"der","answer":"derived"},{"kind":"phrase","source":44,"sourceTitle":"Environmental Awareness","term":"grapple with","meaning":"Struggle to understand or deal with a difficult problem.","before":"Universities continue to grapple ","after":" the cost of keeping tuition affordable.","prefix":"w","answer":"with"},{"kind":"phrase","source":43,"sourceTitle":"Urban Sanitation","term":"reduce the spread of","meaning":"Limit how widely something passes from one place or person to another.","before":"Improved ventilation can reduce the ","after":" of airborne infections in crowded classrooms.","prefix":"spr","answer":"spread"},{"kind":"phrase","source":44,"sourceTitle":"Environmental Awareness","term":"necessitate a paradigm shift","meaning":"Make a fundamental change in thinking or practice necessary.","before":"Moving away from single-use packaging may necessitate a ","after":" shift in how retailers design and distribute products.","prefix":"par","answer":"paradigm"}]}]
+</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const units = JSON.parse(byId('vocab-data').textContent);
+const panes = ['home','practice','results','bank'];
+const TARGET_TIME = 120000;
+let panel = 'home';
+let bankReturn = 'home';
+let unit;
+let queue = [];
+let cursor = 0;
+let errors = [];
+let revealedCount = 0;
+let correctWithHint = 0;
+let answered = false;
+let currentInput;
+let gap;
+let elapsed = 0;
+let startedAt = null;
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function goTo(name) {
+  panel = name;
+  for (const id of panes) byId(id).hidden = id !== name;
+  byId('open-bank').hidden = name === 'bank';
+}
+
+function clockText(ms) {
+  const seconds = Math.floor(ms / 1000);
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+}
+
+function updateClock() {
+  const clock = byId('clock');
+  clock.hidden = !byId('use-timer').checked;
+  const used = elapsed + (startedAt === null ? 0 : performance.now() - startedAt);
+  const left = TARGET_TIME - used;
+  clock.classList.toggle('overtime', left < 0);
+  clock.textContent = left < 0 ? '+' + clockText(-left) + ' overtime' : clockText(Math.ceil(left / 1000) * 1000);
+}
+
+function pauseClock() {
+  if (startedAt !== null) {
+    elapsed += performance.now() - startedAt;
+    startedAt = null;
+  }
+  updateClock();
+}
+
+function resumeClock() {
+  if (byId('use-timer').checked && panel === 'practice' && !answered && startedAt === null) {
+    startedAt = performance.now();
+  }
+  updateClock();
+}
+
+function ending(item) {
+  return item.answer.slice(item.prefix.length);
+}
+
+function renderQuestion() {
+  const item = queue[cursor];
+  answered = false;
+  revealedCount = 0;
+  byId('position').textContent = 'Word ' + (cursor + 1) + ' of ' + queue.length;
+  byId('progress').style.width = (100 * cursor / queue.length) + '%';
+  byId('set-title').textContent = unit.title;
+  byId('target-kind').textContent = item.kind === 'word' ? 'Vocabulary' : 'Collocation';
+  byId('feedback').hidden = true;
+  byId('answer-message').hidden = true;
+  byId('check').hidden = false;
+  byId('reveal').hidden = false;
+  byId('skip').hidden = false;
+  byId('next').hidden = true;
+
+  const solution = ending(item);
+  const length = solution.length;
+  gap = el('span', undefined, 'gap');
+  const boxes = el('span', undefined, 'boxes');
+  const cells = Array.from({length}, () => el('span', '\u00a0', 'box'));
+  for (const cell of cells) cell.setAttribute('aria-hidden','true');
+  currentInput = el('input');
+  currentInput.type = 'text';
+  currentInput.autocomplete = 'off';
+  currentInput.spellcheck = false;
+  currentInput.setAttribute('autocapitalize', 'off');
+  currentInput.setAttribute('aria-describedby', 'instruction');
+  const reveal = byId('reveal');
+  function paintLetters() {
+    const remaining = length - revealedCount;
+    currentInput.maxLength = remaining;
+    currentInput.value = currentInput.value.replace(/[^a-z]/gi, '').slice(0, remaining);
+    currentInput.setAttribute('aria-label', 'Missing ending for ' + item.prefix + solution.slice(0, revealedCount) + ', ' + remaining + (remaining === 1 ? ' letter' : ' letters'));
+    cells.forEach((cell, index) => {
+      const revealed = index < revealedCount;
+      cell.textContent = revealed ? solution[index] : currentInput.value[index - revealedCount] || '\u00a0';
+      cell.classList.toggle('revealed', revealed);
+    });
+    reveal.disabled = remaining <= 1;
+  }
+  currentInput.addEventListener('input', () => {
+    byId('answer-message').hidden = true;
+    paintLetters();
+  });
+  reveal.onclick = () => {
+    if (answered || reveal.disabled) return;
+    const letter = solution[revealedCount++];
+    const typed = currentInput.value;
+    currentInput.value = typed[0]?.toLowerCase() === letter.toLowerCase() ? typed.slice(1) : '';
+    paintLetters();
+    currentInput.focus({preventScroll:true});
+    const message = byId('answer-message');
+    message.textContent = 'Revealed ' + letter.toUpperCase() + '. ' + currentInput.maxLength + (currentInput.maxLength === 1 ? ' letter left.' : ' letters left.');
+    message.hidden = false;
+  };
+  paintLetters();
+  currentInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) {
+      event.preventDefault();
+      checkAnswer();
+    }
+  });
+  boxes.append(...cells, currentInput);
+  gap.append(el('span', item.prefix), boxes);
+  byId('prompt').replaceChildren(item.before, gap, item.after);
+  currentInput.focus({preventScroll:true});
+  resumeClock();
+}
+
+function begin(selected, items = selected.items) {
+  pauseClock();
+  unit = selected;
+  queue = items;
+  cursor = 0;
+  errors = [];
+  correctWithHint = 0;
+  elapsed = 0;
+  goTo('practice');
+  window.scrollTo(0,0);
+  renderQuestion();
+}
+
+function grade(skipped) {
+  if (answered) return;
+  pauseClock();
+  byId('answer-message').hidden = true;
+  answered = true;
+  const item = queue[cursor];
+  const correct = !skipped && currentInput.value.toLowerCase() === ending(item).slice(revealedCount).toLowerCase();
+  if (!correct) errors.push(item);
+  else if (revealedCount) correctWithHint++;
+  gap.classList.add(correct ? 'right' : 'wrong');
+  currentInput.disabled = true;
+  const feedback = byId('feedback');
+  feedback.classList.toggle('wrong', !correct);
+  byId('feedback-label').textContent = (correct ? (revealedCount ? 'Correct with a hint · ' : 'Correct · ') : 'Answer · ') + item.term;
+  byId('feedback-meaning').textContent = item.meaning;
+  byId('feedback-sentence').replaceChildren(item.before, el('b',item.answer), item.after);
+  byId('feedback-source').textContent = 'From passage ' + item.source + ' · ' + item.sourceTitle;
+  feedback.hidden = false;
+  byId('check').hidden = true;
+  byId('reveal').hidden = true;
+  byId('skip').hidden = true;
+  const next = byId('next');
+  next.textContent = cursor + 1 === queue.length ? 'See results' : 'Next word';
+  next.hidden = false;
+  next.focus();
+}
+
+function finish() {
+  goTo('results');
+  window.scrollTo(0,0);
+  const correct = queue.length - errors.length;
+  byId('score').textContent = correct + ' of ' + queue.length + ' correct'
+    + (correctWithHint ? ' · ' + correctWithHint + ' with hints' : '');
+  const missed = byId('missed');
+  missed.replaceChildren(...errors.map(item => {
+    const entry = el('li');
+    entry.append(el('strong', item.term), ' · ' + item.meaning);
+    return entry;
+  }));
+  missed.hidden = !errors.length;
+  byId('retry').hidden = !errors.length;
+  byId('results-title').focus();
+}
+
+function backHome() {
+  pauseClock();
+  goTo('home');
+  window.scrollTo(0,0);
+  byId('sets').querySelector('button').focus();
+}
+
+for (const entry of units) {
+  const card = el('button',undefined,'set');
+  card.type = 'button';
+  card.append(el('strong',entry.title),el('span',entry.description),el('small',entry.items.length + ' targets'));
+  card.onclick = () => begin(entry);
+  byId('sets').append(card);
+
+  const category = el('details');
+  const list = el('dl',undefined,'word-list');
+  for (const item of entry.items) {
+    const row = el('div');
+    row.append(el('dt',item.term),el('dd',item.meaning),el('dd','Passage ' + item.source + ' · ' + item.sourceTitle,'source'));
+    list.append(row);
+  }
+  category.append(el('summary',entry.title),list);
+  byId('bank-items').append(category);
+}
+
+function checkAnswer() {
+  if (answered) return;
+  if (!currentInput.value) {
+    const message = byId('answer-message');
+    message.textContent = 'Type the missing letters or choose Skip word.';
+    message.hidden = false;
+    currentInput.focus();
+    return;
+  }
+  grade(false);
+}
+
+byId('check').onclick = checkAnswer;
+byId('skip').onclick = () => grade(true);
+byId('next').onclick = () => {
+  cursor++;
+  if (cursor === queue.length) finish();
+  else renderQuestion();
+};
+byId('retry').onclick = () => begin(unit, errors);
+byId('practice-back').onclick = backHome;
+byId('results-back').onclick = backHome;
+byId('use-timer').onchange = () => {
+  if (byId('use-timer').checked) resumeClock();
+  else pauseClock();
+};
+byId('open-bank').onclick = () => {
+  bankReturn = panel;
+  pauseClock();
+  goTo('bank');
+  window.scrollTo(0,0);
+  byId('bank-title').focus();
+};
+byId('bank-back').onclick = () => {
+  goTo(bankReturn);
+  if (bankReturn === 'practice') {
+    resumeClock();
+    (answered ? byId('next') : currentInput).focus();
+  } else byId('open-bank').focus();
+};
+setInterval(() => {
+  if (startedAt !== null) updateClock();
+}, 200);
+</script>
+</body>
+</html>
