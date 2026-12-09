@@ -67,12 +67,12 @@
         <p>Work on one pattern and check each answer as you go.</p>
         <div class="stack">
           <div><label for="group">Grammar category</label><select id="group"></select></div>
-          <div><label for="pace">Pace</label><select id="pace"><option value="untimed">Untimed</option><option value="target">35-second target per question</option></select></div>
+          <div><label for="pace">Pace</label><select id="pace"><option value="untimed">Untimed</option><option value="target">30-second target per question</option></select></div>
         </div>
         <button class="primary" id="start-practice">Start practice</button>
       </section>
       <section class="card" id="mixed-card" aria-label="Choose a mixed test">
-        <p>Each test has 10 questions. You have 35 seconds per question. Select Next to move on early. When time runs out, the next question starts automatically.</p>
+        <p>Each 10-question test has one shared 5-minute timer. Select Next when you’re ready. When time runs out, the test ends.</p>
         <div class="stack"><div><label for="mixed-set">Choose a test</label><select id="mixed-set"></select></div></div>
         <button class="primary" id="start-mixed">Start mixed test</button>
       </section>
@@ -122,7 +122,7 @@
 const {mode, questions: bank, guide, tests: mixedTests} = JSON.parse(document.getElementById('data').textContent);
 const $ = id => document.getElementById(id);
 const categories = [...new Set(bank.map(q => q.category))].sort((a,b) => a.localeCompare(b));
-const questionSeconds = 35;
+const questionSeconds = 30;
 const questionsById = new Map(bank.map(q => [q.id, q]));
 const progressKey = 'dasha-english.build-a-sentence.mixed.35sec.v1';
 let state;
@@ -183,7 +183,7 @@ function start(testNumber = 0) {
   const questions = mixed ? mixedTests[testNumber-1].map(id => questionsById.get(id))
     : shuffle(bank.filter(q => q.category === group));
   if (!questions.length) return;
-  state = {mixed, testNumber, questions, i:0, selected: null, entered:Date.now(),
+  state = {mixed, testNumber, questions, i:0, selected: null, started:Date.now(), entered:Date.now(),
     timed:!mixed && $('pace').value === 'target', ended:false, items:questions.map(q => ({
       answers:Array(q.slots).fill(null), order:shuffle(q.chunks.map((_,i) => i)), checked:false, elapsed:0, expired:false
     }))};
@@ -294,13 +294,13 @@ function updateClock() {
   if (!state || state.ended) return;
   const node = $('clock');
   if (state.mixed) {
-    const left = Math.max(0, Math.ceil((questionSeconds*1000 - Date.now() + state.entered)/1000));
+    const duration = state.questions.length * questionSeconds * 1000;
+    const left = Math.max(0, Math.ceil((state.started + duration - Date.now())/1000));
     node.textContent = clock(left);
-    node.classList.toggle('over',left <= 5);
+    node.classList.toggle('over',left <= 30);
     if (!left) {
       current()[1].expired = true;
-      if (state.i === state.questions.length-1) finish(true);
-      else go(state.i+1);
+      finish(true);
     }
   } else {
     const elapsed = Math.floor((current()[1].elapsed + Date.now() - state.entered)/1000);

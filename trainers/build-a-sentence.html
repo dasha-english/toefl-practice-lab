@@ -54,13 +54,13 @@
         <div class="stack">
           <div><label for="practice-kind">Browse by</label><select id="practice-kind"><option value="category">Grammar category</option><option value="test">Source test</option></select></div>
           <div><label id="group-label" for="group">Grammar category</label><select id="group"></select></div>
-          <div><label for="pace">Pace</label><select id="pace"><option value="untimed">Untimed</option><option value="target">35-second target per question</option></select></div>
+          <div><label for="pace">Pace</label><select id="pace"><option value="untimed">Untimed</option><option value="target">30-second target per question</option></select></div>
         </div>
         <button class="primary" id="start-practice">Start practice</button>
       </section>
       <section class="card" aria-labelledby="mixed-title">
         <h2 id="mixed-title">Mixed Tests</h2>
-        <p>Each test has 10 questions and one shared 6-minute timer.</p>
+        <p>Each test has 10 questions and one shared 5-minute timer.</p>
         <div class="stack"><div><label for="mixed-set">Choose a test</label><select id="mixed-set"></select></div></div>
         <button class="primary" id="start-mixed">Start mixed test</button>
       </section>
@@ -108,8 +108,7 @@ const $ = id => document.getElementById(id);
 const categories = [...new Set(bank.map(q => q.category))].sort((a,b) => a.localeCompare(b));
 const tests = [...new Set(bank.map(q => q.test))].sort((a,b) => a-b);
 const used = new Map();
-const practiceTargetSeconds = 35;
-const mixedTestSeconds = 360;
+const practiceTargetSeconds = 30;
 const mixedTests = [
   ['117-05','20-08','22-08','22-01','10-04','118-08','23-06','24-02','22-06','24-01'],
   ['10-03','20-03','118-03','22-04','24-08','23-07','117-04','20-05','118-06','22-10'],
@@ -308,7 +307,7 @@ function updateClock() {
   if (!state || state.ended) return;
   const node = $('clock');
   if (state.mixed) {
-    const left = Math.max(0, Math.ceil((mixedTestSeconds*1000 - Date.now() + state.started)/1000));
+    const left = Math.max(0, Math.ceil((state.questions.length * practiceTargetSeconds * 1000 - Date.now() + state.started)/1000));
     node.textContent = clock(left);
     node.classList.toggle('over',left <= 30);
     if (!left) finish(true);
