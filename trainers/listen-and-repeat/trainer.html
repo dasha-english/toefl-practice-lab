@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Independent TOEFL-style Listen & Repeat practice by Dasha English.">
+  <title>Listen & Repeat · Student art gallery | Dasha English</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="https://examtraininglab.com/" aria-label="Dasha English TOEFL Practice Lab homepage">dasha<span>english.</span><small> / TOEFL</small></a>
+    <nav class="header-nav" aria-label="Main TOEFL navigation"><a href="https://examtraininglab.com/">Practice Lab</a><a href="https://examtraininglab.com/test-practice.html">Test Practice</a><a href="https://examtraininglab.com/skill-builders.html">Skill Builders</a></nav>
+  </header>
+  <main class="site-body">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://examtraininglab.com/">PRACTICE LAB</a><span>/</span><a href="index.html">ALL LISTEN &amp; REPEAT TESTS</a><span>/</span><strong aria-current="page">CURRENT TEST</strong></nav>
+    <section id="setup" class="screen">
+      <a class="back-to-library" href="index.html">← Back to all 10 Listen &amp; Repeat tests</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">SPEAKING · LISTEN &amp; REPEAT</div>
+          <h1><span id="testHeading">Student art gallery</span><span class="period">.</span></h1>
+          <p class="lead">Listen to seven sentences in a realistic scenario. Repeat each sentence clearly, once.</p>
+          <div class="meta"><span>7 sentences</span><span>Original practice material</span></div>
+          <fieldset class="mode-picker">
+            <legend>Choose your mode</legend>
+            <label class="mode-card"><input type="radio" name="mode" value="practice" checked><span><strong>Practice mode</strong><small>More comfortable layout and larger visual cues. Replay sentences, re-record answers and move on when ready.</small></span></label>
+            <label class="mode-card"><input type="radio" name="mode" value="exam"><span><strong>Test mode · exam-style simulation</strong><small>Compact test-style screen, each prompt played once, automatic response time and a “Stop speaking” transition. No skipping, replaying or retries.</small></span></label>
+          </fieldset>
+          <details class="transcript-collection" id="fullTranscript">
+            <summary><span class="transcript-summary-label">Read all 7 sentences</span><span class="transcript-summary-hint">View transcript</span></summary>
+            <div class="transcript-collection-body">
+              <p>Read the complete script before practising. These sentences are hidden in Test Mode until your review.</p>
+              <ol id="fullTranscriptList"></ol>
+            </div>
+          </details>
+          <p class="minor-note">Test mode follows the ETS 8–12 second response range. Exact per-position times and the 15-second directions screen are simulation settings, not independently verified ETS timings. Allow microphone access when you start; there is no separate microphone check. Recordings stay on your device.</p>
+          <button class="button primary large" id="start">Start Listen &amp; Repeat <span aria-hidden="true">→</span></button>
+          <p class="helper" id="setupMessage" role="status"></p>
+        </div>
+        <div class="hero-art"><img id="setupScene" src="images/scene_00.webp" alt="Grayscale practice scenario illustration"></div>
+      </div>
+    </section>
+    <section id="directions" class="screen hidden" aria-label="Exam-style directions">
+      <div class="exam-topline">Speaking <span class="exam-topsep">|</span> Directions</div>
+      <div class="directions-panel">
+        <div class="eyebrow">LISTEN &amp; REPEAT</div>
+        <h1>Directions<span class="period">.</span></h1>
+        <p>You will hear someone speaking in a situation. Listen carefully, then repeat exactly what you hear. Each statement plays once.</p>
+        <p>There is no preparation time. The amount of time available for each spoken response varies from 8 to 12 seconds.</p>
+        <div class="directions-timer" aria-label="Simulated directions countdown">
+          <div class="tiny-title">DIRECTIONS · PRACTICE COUNTDOWN</div>
+          <div class="clock" id="directionsClock">00:15</div>
+        </div>
+        <p class="helper">This 15-second directions screen is a simulation setting, not an ETS-confirmed duration. The scenario begins automatically.</p>
+      </div>
+    </section>
+    <section id="intro" class="screen hidden" aria-label="Scenario introduction">
+      <div class="section-header practice-intro-header"><span class="kicker">SCENARIO</span><button class="text-button" id="introSkip">Skip introduction →</button></div>
+      <div class="exam-topline">Speaking <span class="exam-topsep">|</span> Introduction</div>
+      <div class="exam-scenario-copy" id="introExamText"></div>
+      <div class="practice-grid">
+        <div class="art-frame"><img id="introScene" src="images/scene_00.webp" alt="Unhighlighted scenario illustration"></div>
+        <div class="exam-audio exam-intro-player" aria-label="Introduction audio progress"><span class="exam-audio-symbol" aria-hidden="true">▶</span><div class="exam-audio-track"><div id="introAudioFill"></div></div><span id="introAudioTime">00:00 / 00:00</span><span class="exam-audio-speed">1.0×</span></div>
+        <div class="intro-countdown" aria-label="Scenario audio time remaining"><span>SCENARIO AUDIO LEFT</span><strong id="introClock">--:--</strong></div>
+        <div class="action-panel">
+          <span class="tag">LISTEN TO THE SCENARIO</span>
+          <h2>Listen to the instructions.</h2>
+          <p class="explain" id="scenarioText"></p>
+          <div class="sound-indicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="status intro-status-caption" id="introStatus" aria-live="polite">Loading introduction…</p>
+          <button class="button secondary hidden" id="introPlay">▶ Play introduction</button>
+          <p class="helper">The first sentence will begin automatically after the introduction.</p>
+        </div>
+      </div>
+    </section>
+    <section id="exercise" class="screen hidden" aria-label="Listen and repeat exercise">
+      <div class="exam-topline">Speaking <span class="exam-topsep">|</span> <span id="examQuestionNumber">Question 1 of 7</span></div>
+      <div class="exam-instruction">Listen and repeat only once</div>
+      <div class="section-header">
+        <div><span class="kicker">LISTEN &amp; REPEAT</span><h2 class="section-title" id="exerciseTitle">Student art gallery</h2></div>
+        <span class="question-tag" id="questionNumber">QUESTION 1 / 7</span>
+      </div>
+      <div class="progress" aria-label="Question progress" id="progress"></div>
+      <div class="practice-grid">
+        <div class="art-frame">
+          <div class="scene-with-focus">
+            <img id="activeScene" src="images/scene_01.webp" alt="Practice illustration with an orange highlight of the current sentence’s subject.">
+            <svg id="sceneFocus" class="scene-focus" viewBox="0 0 100 100" aria-hidden="true" hidden>
+              <ellipse id="sceneFocusRing"></ellipse>
+            </svg>
+          </div>
+          <div class="art-caption">The highlighted area changes with each sentence.</div>
+        </div>
+        <div class="action-panel">
+          <div class="exam-audio" aria-label="Audio playback progress"><span class="exam-audio-symbol" aria-hidden="true">▶</span><div class="exam-audio-track"><div id="examAudioFill"></div></div><span id="examAudioTime">00:00 / 00:00</span><span class="exam-audio-speed">1.0×</span></div>
+          <span class="tag" id="phaseLabel">LISTEN</span>
+          <h2 id="actionTitle">Listen carefully.</h2>
+          <p class="explain" id="actionDesc">The sentence plays once. Repeat it after the speaking cue.</p>
+          <div class="timer-zone">
+            <div class="tiny-title" id="timeLabel">RESPONSE TIMER</div>
+            <div id="clock" class="clock">00:00</div>
+            <div class="helper" id="timerHelper">Timer starts after the sentence.</div>
+          </div>
+          <div class="sound-indicator" id="soundIndicator" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="status" id="exerciseStatus" aria-live="polite">Preparing audio…</p>
+          <div class="actions">
+            <button class="button primary hidden" id="playPrompt">▶ Play sentence</button>
+            <button class="button primary hidden" id="stopRecord">■ Finish speaking</button>
+            <button class="button primary hidden" id="nextQuestion">Next sentence →</button>
+            <button class="button secondary hidden" id="retryQuestion">↻ Try again</button>
+            <button class="button secondary hidden" id="skipQuestion">Skip sentence</button>
+            <button class="button secondary hidden" id="toggleSentenceTranscript" type="button" aria-controls="sentenceTranscript" aria-expanded="false">Show transcript</button>
+          </div>
+          <div class="sentence-transcript hidden" id="sentenceTranscript" aria-live="polite"></div>
+          <p id="micBanner" class="mic-banner hidden"></p>
+        </div>
+      </div>
+      <div class="below-panel"><span>YOUR AUDIO IS TEMPORARY</span><button class="text-button" id="exitTest">Exit test</button></div>
+      <div class="stop-overlay hidden" id="stopOverlay" role="status" aria-live="polite"><div class="stop-dialog"><div class="stop-heading">Stop Speaking</div><div class="stop-divider"></div><p>Response time has ended.<br>Please wait for the next sentence.</p></div></div>
+    </section>
+    <section id="review" class="screen hidden">
+      <div class="completion-dino" aria-hidden="true">🦕</div>
+      <div class="eyebrow">SET COMPLETE</div>
+      <h1>Practice complete<span class="period">.</span></h1>
+      <h2 class="review-subheading">Transcript &amp; your responses</h2>
+      <p class="lead">Compare each recording with the original audio and text. You can replay or download your own answers.</p>
+      <div class="review-list" id="reviewList"></div>
+      <div class="review-actions"><button class="button primary" id="restart">Try this test again ↻</button><a class="button secondary" href="index.html">Choose another Listen &amp; Repeat test</a><a class="button secondary" href="https://examtraininglab.com/test-practice.html">Explore other TOEFL trainers →</a><button class="button secondary" id="backToSetup">Back to this test</button></div>
+      <p class="minor-note">No automatic scoring or pronunciation analysis is provided. Recordings disappear when you close or reload the page unless you download them.</p>
+    </section>
+    <footer>Independent TOEFL-style practice by Dasha English.</footer>
+  </main>
+  <audio id="audioPlayer" preload="auto"></audio>
+  <script src="test-data.js"></script><script src="app.js"></script>
+</body>
+</html>
