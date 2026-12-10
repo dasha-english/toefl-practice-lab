@@ -11,6 +11,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 <link href="assets/styles.css?v=welcome-3" rel="stylesheet"/>
 <script defer="" src="assets/script.js?v=welcome-3"></script>
+<style>
+  .welcome-page .path-section .path-card {
+    --path-accent:#235b51;
+    --path-edge:#b5d0c7;
+    --path-surface:#f3f9f6;
+    --path-icon-surface:#e8f2ec;
+    padding:clamp(18px, 2.2vw, 30px);
+    border:1px solid var(--path-edge);
+    border-top:5px solid var(--path-accent);
+    background:var(--path-surface);
+  }
+  .welcome-page .path-section .path-card--practice {
+    --path-accent:#344f87;
+    --path-edge:#bcc9e0;
+    --path-surface:#f5f7fc;
+    --path-icon-surface:#eaf0fa;
+  }
+  .path-card-heading { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .path-card-heading .path-icon {
+    width:40px;
+    height:40px;
+    padding:8px;
+    border-radius:10px;
+    background:var(--path-icon-surface);
+    color:var(--path-accent);
+  }
+  .path-card .path-card-heading h3 { margin:0; font-size:clamp(20px, 2.4vw, 38px); }
+  .path-menu { display:grid; gap:7px; margin:0; padding:0; list-style:none; }
+  .path-menu a {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:6px;
+    min-height:clamp(50px, 5vw, 64px);
+    padding:8px 10px;
+    border:1px solid var(--path-edge);
+    border-radius:9px;
+    background:#fff;
+    line-height:1.3;
+    transition:background-color .18s ease, border-color .18s ease;
+  }
+  .path-menu strong { font-size:clamp(14px, 1.2vw, 17px); }
+  .path-menu small { display:block; color:var(--path-accent); font-size:13px; margin-top:2px; }
+  .path-menu a:hover { border-color:var(--path-accent); background:var(--path-icon-surface); }
+  .path-menu a:focus-visible, .path-menu-footer:focus-visible {
+    outline:2px solid var(--path-accent);
+    outline-offset:2px;
+  }
+  .path-menu-arrow { flex:none; color:var(--path-accent); font-size:1.12em; }
+  .path-menu-intro { margin:0 0 10px; color:var(--body); font-size:15px; }
+  .path-menu--practice { grid-template-columns:repeat(2, minmax(0, 1fr)); color:var(--path-accent); }
+  .path-menu-footer {
+    align-self:flex-start;
+    margin-top:auto;
+    padding-top:clamp(18px, 2vw, 28px);
+    color:var(--path-accent);
+    font-size:15px;
+    font-weight:750;
+  }
+  .path-menu-footer:hover { text-decoration:underline; }
+
+  .signpost-board--skills { transform-origin:67px 93px; }
+  .signpost-board--practice { transform-origin:67px 140px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .signpost.is-turning .signpost-board--skills {
+      animation:signpost-point-left .9s ease-in-out;
+    }
+    .signpost.is-turning .signpost-board--practice {
+      animation:signpost-turn-right .9s .55s cubic-bezier(.35, .1, .25, 1) both;
+    }
+    .signpost-board { transition:rotate .2s ease; }
+    .paths:has(.path-card--skills:focus-within) .signpost-board--skills,
+    .paths:has(.path-card--practice:focus-within) .signpost-board--practice { rotate:-7deg; }
+    @media (hover: hover) {
+      .paths:has(.path-card--skills:hover) .signpost-board--skills,
+      .paths:has(.path-card--practice:hover) .signpost-board--practice { rotate:-7deg; }
+    }
+  }
+  @keyframes signpost-point-left {
+    35% { transform:rotate(-12deg); }
+    70% { transform:rotate(4deg); }
+  }
+  @keyframes signpost-turn-right {
+    from { transform:scaleX(-1); }
+    80% { transform:scaleX(1) rotate(-5deg); }
+    to { transform:scaleX(1); }
+  }
+
+  @media (min-width:611px) {
+    .welcome-page .path-section .path-card { min-height:clamp(350px, 34vw, 405px); }
+  }
+  @media (min-width:611px) and (max-width:710px) {
+    .path-menu--practice { grid-template-columns:1fr; }
+  }
+</style>
 </head>
 <body class="welcome-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -99,19 +194,36 @@
 </div>
 <div class="paths">
 <article class="path-card path-card--skills" id="skills">
-<svg aria-hidden="true" class="path-icon" fill="none" viewbox="0 0 56 56"><path d="M28 50V28M28 30C17 30 12 24 12 11c12 0 18 6 16 19ZM28 32c0-14 7-21 19-21 0 13-7 21-19 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>
-<h3>Build my skills</h3>
-<p class="path-description">Practice word order, choose more precise words or build a fuller speaking answer with short, focused drills.</p>
-<p class="path-contents">Grammar · Vocabulary · Typing · Argument Builder</p>
-<a class="btn btn-secondary card-cta" href="skill-builders.html">Go to Skill Builders <span aria-hidden="true">→</span></a>
+  <div class="path-card-heading">
+    <svg aria-hidden="true" class="path-icon" fill="none" viewBox="0 0 56 56"><path d="M28 50V28M28 30C17 30 12 24 12 11c12 0 18 6 16 19ZM28 32c0-14 7-21 19-21 0 13-7 21-19 21Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"></path></svg>
+    <h3>Build my skills</h3>
+  </div>
+  <ul class="path-menu" role="list">
+    <li><a href="trainers/build-a-sentence-grammar.html"><span><strong>Fix my word order</strong><small>Build a Sentence</small></span><span class="path-menu-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="skill-builders.html#academic-vocabulary"><span><strong>Choose more precise words</strong><small>Word Choice</small></span><span class="path-menu-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="/trainers/argument-builder"><span><strong>Develop fuller answers</strong><small>Argument Builder</small></span><span class="path-menu-arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+  <a class="path-menu-footer" href="skill-builders.html">See all Skill Builders <span class="path-menu-arrow" aria-hidden="true">→</span></a>
 </article>
-<svg aria-label="Two signs pointing in different directions" class="signpost" height="236" role="img" viewbox="0 0 130 236" width="130"><path d="M62 52h10v165H62z" fill="#a57c58" stroke="#6e5848" stroke-width="2.2"></path><path d="M64 76H26L9 93l17 17h67V76z" fill="#e5ebda" stroke="#6b795e" stroke-linejoin="round" stroke-width="2.5"></path><path d="M70 123h35l16 17-16 17H44v-34z" fill="#d9e4f5" stroke="#536d98" stroke-linejoin="round" stroke-width="2.5"></path><path d="M69 93H39m0 0 8-7m-8 7 8 7" fill="none" stroke="#344b36" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"></path><path d="M62 140h34m0 0-8-7m8 7-8 7" fill="none" stroke="#2e4d77" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"></path><path d="M49 218h34M56 217l-5-13M79 217l4-10" stroke="#86a57e" stroke-linecap="round" stroke-width="3"></path></svg>
+<svg aria-hidden="true" class="signpost" height="236" viewBox="0 0 130 236" width="130">
+  <path d="M62 52h10v165H62z" fill="#a57c58" stroke="#6e5848" stroke-width="2.2"></path>
+  <g class="signpost-board signpost-board--skills"><path d="M64 76H26L9 93l17 17h67V76z" fill="#e5ebda" stroke="#6b795e" stroke-linejoin="round" stroke-width="2.5"></path><path d="M69 93H39m0 0 8-7m-8 7 8 7" fill="none" stroke="#344b36" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"></path></g>
+  <g class="signpost-board signpost-board--practice"><path d="M70 123h35l16 17-16 17H44v-34z" fill="#d9e4f5" stroke="#536d98" stroke-linejoin="round" stroke-width="2.5"></path><path d="M62 140h34m0 0-8-7m8 7-8 7" fill="none" stroke="#2e4d77" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"></path></g>
+  <path d="M49 218h34M56 217l-5-13M79 217l4-10" stroke="#86a57e" stroke-linecap="round" stroke-width="3"></path>
+</svg>
 <article class="path-card path-card--practice" id="test-practice">
-<svg aria-hidden="true" class="path-icon" fill="none" viewbox="0 0 56 56"><circle cx="25" cy="30" r="21" stroke="currentColor" stroke-width="2.4"></circle><circle cx="25" cy="30" r="13" stroke="currentColor" stroke-width="2.4"></circle><circle cx="25" cy="30" r="5" stroke="currentColor" stroke-width="2.4"></circle><path d="m25 30 23-23m-10 0h10v10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
-<h3>Practice the TOEFL</h3>
-<p class="path-description">Try exam-style tasks in reading, listening, speaking and writing. Timed practice is available for selected tasks.</p>
-<p class="path-contents">Reading · Listening · Speaking · Writing</p>
-<a class="btn btn-secondary card-cta" href="test-practice.html">Go to Test Practice <span aria-hidden="true">→</span></a>
+  <div class="path-card-heading">
+    <svg aria-hidden="true" class="path-icon" fill="none" viewBox="0 0 56 56"><circle cx="25" cy="30" r="21" stroke="currentColor" stroke-width="2.4"></circle><circle cx="25" cy="30" r="13" stroke="currentColor" stroke-width="2.4"></circle><circle cx="25" cy="30" r="5" stroke="currentColor" stroke-width="2.4"></circle><path d="m25 30 23-23m-10 0h10v10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+    <h3>Practice the TOEFL</h3>
+  </div>
+  <p class="path-menu-intro">Choose a section to try exam-style tasks.</p>
+  <ul class="path-menu path-menu--practice" role="list">
+    <li><a href="reading-tests.html"><strong>Reading</strong><span class="path-menu-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="trainers/teacher-practice-test-1-listening-module-2.html"><strong>Listening</strong><span class="path-menu-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="/trainers/listen-and-repeat/"><strong>Speaking</strong><span class="path-menu-arrow" aria-hidden="true">→</span></a></li>
+    <li><a href="trainers/build-a-sentence-mixed.html"><strong>Writing</strong><span class="path-menu-arrow" aria-hidden="true">→</span></a></li>
+  </ul>
+  <a class="path-menu-footer" href="test-practice.html">See all Test Practice <span class="path-menu-arrow" aria-hidden="true">→</span></a>
 </article>
 </div>
 </div>
@@ -144,4 +256,18 @@
 <button class="btn btn-secondary check-back" hidden="" id="check-back" type="button">← Previous</button>
 </div>
 </dialog>
+<script>
+  (() => {
+    const signpost = document.querySelector('#choose-path .signpost');
+    if (!signpost || !('IntersectionObserver' in window)) return;
+    const motion = window.matchMedia('(min-width: 611px) and (prefers-reduced-motion: no-preference)');
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.6 && motion.matches) {
+        signpost.classList.add('is-turning');
+        observer.disconnect();
+      }
+    }, { threshold: 0.6 });
+    observer.observe(signpost);
+  })();
+</script>
 </body></html>
