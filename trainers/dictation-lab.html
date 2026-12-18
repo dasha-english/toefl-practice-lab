@@ -40,6 +40,7 @@ button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-vis
 label{display:block;font-weight:650;margin:1rem 0 .4rem}
 textarea{display:block;width:100%;min-height:5rem;resize:vertical;border:1px solid #a7becd;border-radius:.65rem;font:inherit;color:var(--ink);padding:.65rem .8rem}
 #status{margin-top:.6rem;min-height:1.55em;color:var(--muted)}
+#answer-status:not(:empty){margin-top:.5rem;color:var(--wine)}
 #feedback{margin-top:1rem;border-left:3px solid var(--blue);background:var(--wash);padding:.9rem 1rem;border-radius:.35rem}
 #feedback p+p{margin-top:.35rem}
 mark{background:#f8e6ed;color:var(--wine);border-radius:.15rem;padding:0 .12em}
@@ -85,6 +86,7 @@ mark.attempt{text-decoration:line-through}
   <form id="form" hidden novalidate>
     <label id="answer-label" for="answer">Type exactly what you hear</label>
     <textarea id="answer" rows="2" maxlength="400" required spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"></textarea>
+    <p id="answer-status" role="status"></p>
     <div class="actions">
       <button id="check" type="button">Check my answer</button>
       <button id="reveal" type="button" class="secondary">Show transcript</button>
@@ -98,6 +100,7 @@ mark.attempt{text-decoration:line-through}
   <div class="actions">
     <button id="next" type="button" hidden>Continue</button>
     <button id="practice-chunks" type="button" class="secondary" hidden>Practice in chunks</button>
+    <button id="skip-chunks" type="button" class="secondary" hidden>Skip remaining practice</button>
     <button id="next-topic" type="button" class="secondary" hidden>Next topic</button>
   </div>
 </article>
@@ -110,11 +113,12 @@ const $ = id => document.getElementById(id);
 const play = $('play'), next = $('next'), form = $('form'), field = $('answer');
 const check = $('check'), reveal = $('reveal'), feedback = $('feedback'), status = $('status');
 const topic = $('topic'), quick = $('quick'), timer = $('timer'), nextTopic = $('next-topic');
-const practiceChunks = $('practice-chunks');
+const practiceChunks = $('practice-chunks'), skipChunks = $('skip-chunks');
+const answerStatus = $('answer-status');
 const player = new Audio();
 const levels = ['Warm-up', 'Build', 'Stretch'];
 const limits = [18, 22, 26, 28];
-let lesson, steps, index, played, skipPractice, countdown;
+let lesson, steps, index, played, countdown;
 
 for (const [i, entry] of bank.entries()) {
   topic.add(new Option(entry.title, i));
@@ -175,21 +179,20 @@ function render(focus = true) {
   player.pause();
   const step = steps[index];
   played = false;
-  skipPractice = false;
   feedback.hidden = true;
   feedback.replaceChildren();
   form.reset();
   check.disabled = reveal.disabled = false;
   field.readOnly = false;
   field.removeAttribute('aria-invalid');
-  status.textContent = '';
+  status.textContent = answerStatus.textContent = '';
   const total = lesson.practice.length + 1;
   $('progress').value = step?.round ? step.round - 1 : step ? total - 1 : total;
   $('round').textContent = step ? 'Sentence ' + (step.round ?? total) + ' of ' + total : 'Topic complete';
   if (step?.mode === 'chunk') {
     $('phase').textContent = 'Chunk ' + step.number + ' of ' + step.count;
   } else {
-    $('phase').textContent = step?.mode === 'transfer' ? 'Final challenge' : levels[(step?.round ?? 0) - 1] ?? '';
+    $('phase').textContent = step?.round === total ? 'Final challenge' : levels[(step?.round ?? 0) - 1] ?? '';
   }
   play.hidden = status.hidden = !step;
   play.textContent = 'Play audio';
@@ -200,9 +203,10 @@ function render(focus = true) {
   repeatTranscript.hidden = step?.mode !== 'repeat';
   $('repeat-transcript-text').textContent = repeatTranscript.hidden ? '' : step.clip.text;
   $('answer-label').textContent = step?.mode === 'chunk' ? 'Type the words you heard' : 'Type the full sentence from memory';
-  reveal.textContent = step?.mode === 'first' ? 'I don’t remember' : 'Show transcript';
-  next.hidden = nextTopic.hidden = Boolean(step);
-  practiceChunks.hidden = !['first', 'transfer', 'repeat'].includes(step?.mode);
+  next.hidden = Boolean(step && step.mode !== 'repeat');
+  nextTopic.hidden = Boolean(step);
+  practiceChunks.hidden = !['first', 'transfer'].includes(step?.mode);
+  skipChunks.hidden = step?.mode !== 'chunk';
   $('tip').hidden = !step;
 
   const copy = {
@@ -214,19 +218,20 @@ function render(focus = true) {
   };
   [$('heading').textContent, $('instruction').textContent] = copy[step?.mode ?? 'done'];
   if (!step) next.textContent = 'Practice this topic again';
+  if (step?.mode === 'repeat') next.textContent = roundEndLabel(step);
   if (focus) $('heading').focus();
 }
 
 play.addEventListener('click', async () => {
   const step = steps[index];
-  if (!step || (played && step.mode !== 'chunk')) return;
+  if (!step || (step.mode !== 'chunk' && (played || !feedback.hidden))) return;
   play.disabled = true;
   status.textContent = 'Playing…';
   player.src = step.clip.audio;
   try {
     await player.play();
   } catch {
-    if (steps[index] !== step) return;
+    if (steps[index] !== step || !feedback.hidden) return;
     play.disabled = false;
     status.textContent = 'The audio could not play. Try again.';
   }
@@ -244,9 +249,8 @@ player.addEventListener('ended', () => {
   play.textContent = 'Audio played';
   if (step.mode === 'repeat') {
     status.textContent = 'Say it aloud now.';
-    next.textContent = step.round === lesson.practice.length + 1 ? 'Finish' : 'I’ve repeated it';
-    next.hidden = false;
   } else {
+    if (!feedback.hidden) return;
     status.textContent = 'Say it aloud, then type what you remember.';
     startTimer(step.limit);
   }
@@ -302,17 +306,18 @@ function comparisonLine(label, text, marked, style) {
   return line;
 }
 
-function canCheck() {
-  if (!played) {
-    status.textContent = play.disabled ? 'Wait for the audio to finish, then check your answer.' : 'Play the audio first.';
-    return false;
-  }
-  return feedback.hidden;
+function roundEndLabel(step) {
+  return step.round === lesson.practice.length + 1 ? 'Finish topic' : 'Next sentence';
 }
 
 function showTranscript(attempt, timedOut = false) {
   stopTimer();
   const step = steps[index];
+  if (step.mode !== 'chunk') {
+    player.pause();
+    play.disabled = true;
+    if (play.textContent !== 'Play audio') play.textContent = played ? 'Audio played' : 'Audio stopped';
+  }
   const transcript = step.clip.text;
   const diff = attempt === undefined ? null : differences(words(attempt), words(transcript));
   const match = diff && !diff.student.size && !diff.transcript.size;
@@ -335,27 +340,22 @@ function showTranscript(attempt, timedOut = false) {
     feedback.append(vocabulary);
   }
   feedback.hidden = false;
-  status.textContent = '';
+  status.textContent = answerStatus.textContent = '';
+  field.removeAttribute('aria-invalid');
   field.readOnly = true;
   check.disabled = reveal.disabled = true;
 
-  practiceChunks.hidden = true;
-  if (step.mode === 'first' || step.mode === 'transfer') {
-    skipPractice = Boolean(match);
-    next.textContent = match
-      ? (step.mode === 'transfer' ? 'Finish' : 'Next sentence')
-      : 'Practice in chunks';
-  } else {
-    next.textContent = 'Continue';
-  }
+  next.textContent = step.mode === 'chunk'
+    ? (step.number === step.count ? 'Repeat the whole sentence' : 'Next chunk')
+    : roundEndLabel(step);
   next.hidden = false;
   next.focus();
 }
 
 function checkAnswer() {
-  if (!canCheck()) return;
+  if (!feedback.hidden) return;
   if (!words(field.value).length) {
-    status.textContent = 'Type the words you remember, then try again.';
+    answerStatus.textContent = 'Type the words you remember, or show the transcript.';
     field.setAttribute('aria-invalid', 'true');
     field.focus();
     return;
@@ -378,11 +378,11 @@ field.addEventListener('keydown', event => {
 field.addEventListener('input', () => {
   if (field.hasAttribute('aria-invalid')) {
     field.removeAttribute('aria-invalid');
-    status.textContent = '';
+    answerStatus.textContent = '';
   }
 });
 reveal.addEventListener('click', () => {
-  if (canCheck()) showTranscript();
+  if (feedback.hidden) showTranscript();
 });
 practiceChunks.addEventListener('click', () => {
   const step = steps[index];
@@ -392,15 +392,20 @@ practiceChunks.addEventListener('click', () => {
   index = firstChunk;
   render();
 });
+function advancePastRound() {
+  const round = steps[index].round;
+  do { index++; } while (steps[index]?.round === round);
+  render();
+}
+
+skipChunks.addEventListener('click', advancePastRound);
 next.addEventListener('click', () => {
-  if (index === steps.length) {
-    index = 0;
-  } else if (skipPractice) {
-    const round = steps[index].round;
-    do { index++; } while (steps[index]?.round === round);
-  } else {
-    index++;
+  const step = steps[index];
+  if (step && step.mode !== 'chunk') {
+    advancePastRound();
+    return;
   }
+  index = step ? index + 1 : 0;
   render();
 });
 loadTopic(false);
