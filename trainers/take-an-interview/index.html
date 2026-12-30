@@ -21,6 +21,12 @@ header small{white-space:nowrap;letter-spacing:.02em}
 @keyframes pulse{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:reduce){#wave i{animation:none}}
 @media(max-width:650px){article>header{padding-bottom:12px;margin-bottom:16px}.grid img,.intro video{width:min(65%,210px);height:auto;aspect-ratio:16/9}#session:not(.intro) video{width:110px;height:auto}#state{min-height:106px}.grid .row>*{flex:auto}button,select{font-size:16px;padding:10px 12px}#controls{gap:8px;margin-top:12px}}
+/* Keep native selection and give both controls the same box and text metrics. */
+#library .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:420px}
+#library .row :is(select,button){appearance:none;-webkit-appearance:none;display:block;width:100%;min-width:0;height:50px;margin:0;border:0;padding:0 12px;line-height:50px;font-family:inherit;font-size:16px;font-weight:650;box-sizing:border-box;white-space:nowrap}
+#library .row select{padding:0 34px 0 16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%238b291c' stroke-width='1.8'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}
+#library .row :focus-visible{outline:3px solid #18375e;outline-offset:3px}
+@media(max-width:755px) and (min-width:651px),(max-width:460px){#library .row{grid-template-columns:1fr;gap:10px}}
 </style>
 <nav><a href="https://examtraininglab.com/test-practice.html">← Test Practice</a><a href="https://examtraininglab.com/trainers/interview-prompt-bank.html">Written prompts →</a></nav>
 <h1>Take an Interview</h1><p>Listen to four questions. Start speaking after the high beep. Stop at the low beep. You have 45 seconds per answer and no preparation time.</p><p style="font-size:15px;color:#526078">Exam mode moves on automatically. Practice mode lets you repeat a question after your answer.</p>
