@@ -27,22 +27,52 @@ header small{white-space:nowrap;letter-spacing:.02em}
 #library .row select{padding:0 34px 0 16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%238b291c' stroke-width='1.8'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}
 #library .row :focus-visible{outline:3px solid #18375e;outline-offset:3px}
 @media(max-width:755px) and (min-width:651px),(max-width:460px){#library .row{grid-template-columns:1fr;gap:10px}}
+.onlyExam,.frame img{display:none}.frame{display:contents}
+body.exam{max-width:none;padding:0;background:white;color:#141a20}
+.exam>nav,.exam>h1,.exam>p,.exam>footer,.exam #session header,.exam #leave{display:none}
+.exam #session{margin:0;padding:0;border:none}
+.exam .onlyExam{display:block}
+.examBar,.examNav{display:flex;align-items:center;justify-content:space-between;padding:0 3vw;gap:10px}
+.examBar{background:#39686b;color:white;height:62px;font-size:clamp(15px,2vw,21px)}
+.examBar label{display:flex;align-items:center;gap:8px;font-size:14px}
+#volume{width:min(21vw,110px);accent-color:white}
+.examNav{height:44px;border-bottom:1px solid #acb6bf;font-size:clamp(13px,1.5vw,16px)}
+.examNav button{background:none;padding:0;color:#356366;font-size:inherit}
+#step{margin-left:12px;border-left:1px solid #aaa;padding-left:12px}
+#instruction{text-align:center;max-width:1050px;margin:clamp(18px,5vh,60px) auto 24px;padding:0 4%;font-size:clamp(20px,2.3vw,32px);line-height:1.32}
+.exam .intro #instruction{margin-top:18px;font-size:clamp(18px,2vw,27px)}
+.exam #session .grid{display:flex;flex-direction:column;gap:12px}
+.exam .frame{display:grid;place-items:center;width:min(88vw,50vh,480px);aspect-ratio:4/3;background:#d5d8d7;overflow:hidden}
+.exam #session .frame #film,.exam #session .frame img{grid-area:1/1;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:4/3;object-fit:contain;border-radius:0}
+.exam .intro .frame img{display:block}.exam .intro #film{visibility:hidden}
+.exam #state{background:#495764;color:white;border-radius:8px;padding:13px 20px;width:min(88vw,390px);min-height:0}
+.exam #statusText{text-align:center;font-size:19px;font-weight:600}
+.exam #wave{margin:0;height:36px;transform:scale(.65)}
+.exam #wave i{background:#9df2e1}
+.exam #clock{color:white;font-size:44px}
+.exam #remaining{accent-color:#83e1cf;display:block;margin:4px auto}
+.exam #remaining[hidden]{display:none}
+.exam #controls{border:none;justify-content:center;margin:0;padding:12px}
+.exam #controls button{background:#39686b}
+@media(max-width:500px){.examNav strong{display:none}#step{border:none;padding:0;margin:0}}
 </style>
 <nav><a href="https://examtraininglab.com/test-practice.html">← Test Practice</a><a href="https://examtraininglab.com/trainers/interview-prompt-bank.html">Written prompts →</a></nav>
 <h1>Take an Interview</h1><p>Listen to four questions. Start speaking after the high beep. Stop at the low beep. You have 45 seconds per answer and no preparation time.</p><p style="font-size:15px;color:#526078">Exam mode moves on automatically. Practice mode lets you repeat a question after your answer.</p>
 <main id="library"></main>
-<article hidden id="session"><header><h2 id="topicTitle"></h2><small id="count"></small></header><div class="grid"><video id="film" playsinline preload="none"></video><div id="state"><h2 aria-live="polite" id="statusText"></h2><div id="wave" aria-hidden="true" hidden><i style="height:10px;animation-delay:-0ms"></i><i style="height:20px;animation-delay:-347ms"></i><i style="height:32px;animation-delay:-694ms"></i><i style="height:18px;animation-delay:-1041ms"></i><i style="height:40px;animation-delay:-288ms"></i><i style="height:28px;animation-delay:-635ms"></i><i style="height:48px;animation-delay:-982ms"></i><i style="height:25px;animation-delay:-229ms"></i><i style="height:38px;animation-delay:-576ms"></i><i style="height:19px;animation-delay:-923ms"></i><i style="height:29px;animation-delay:-170ms"></i><i style="height:16px;animation-delay:-517ms"></i><i style="height:9px;animation-delay:-864ms"></i></div><div id="clock"></div><progress id="remaining" max="45" hidden></progress></div></div><div id="controls" class=row><button class=alt id="leave">Back to topics</button><button hidden id="repeat">Replay question</button><button hidden id="next">Next question</button></div></article>
+<article hidden id="session"><div class="onlyExam"><div class="examBar"><b>Exam Training Lab</b><label>Volume<input id="volume" type="range" min="0" max="1" step=".01" value="1"></label></div><div class="examNav"><button id="exitExam">‹ Back to topics</button><div><b>Speaking</b><span id="step"></span></div><strong>Exam mode</strong></div><h2 id="instruction"></h2></div><header><h2 id="topicTitle"></h2><small id="count"></small></header><div class="grid"><div class="frame"><img id="portrait" alt=""><video id="film" playsinline preload="none"></video></div><div id="state"><h2 aria-live="polite" id="statusText"></h2><div id="wave" aria-hidden="true" hidden><i style="height:10px;animation-delay:-0ms"></i><i style="height:20px;animation-delay:-347ms"></i><i style="height:32px;animation-delay:-694ms"></i><i style="height:18px;animation-delay:-1041ms"></i><i style="height:40px;animation-delay:-288ms"></i><i style="height:28px;animation-delay:-635ms"></i><i style="height:48px;animation-delay:-982ms"></i><i style="height:25px;animation-delay:-229ms"></i><i style="height:38px;animation-delay:-576ms"></i><i style="height:19px;animation-delay:-923ms"></i><i style="height:29px;animation-delay:-170ms"></i><i style="height:16px;animation-delay:-517ms"></i><i style="height:9px;animation-delay:-864ms"></i></div><div id="clock"></div><progress id="remaining" max="45" hidden></progress></div></div><div id="controls" class=row><button class=alt id="leave">Back to topics</button><button hidden id="repeat">Replay question</button><button hidden id="next">Next question</button></div></article>
 <footer>Exam Training Lab · Dasha English<br>Practice aloud. This session does not record your microphone.</footer>
 <script>
 const topics=[{id:'movies',title:'Entertainment Preferences',scenario:'You’ve agreed to take part in a university study about entertainment preferences and movie-watching habits. A researcher will interview you online.'}];
 const $=id=>document.getElementById(id),film=$('film');
+$('exitExam').onclick=()=>$('leave').click();
+$('volume').oninput=()=>film.volume=Number($('volume').value);
 let topic,q,practice,ctx,timer,run=0;
 for(const t of topics){
 const card=document.createElement('article');
 card.innerHTML='<header><h2>'+t.title+'</h2><small>VIDEO INTERVIEW</small></header><div class="grid"><img loading="lazy" alt="" src="'+t.id+'/poster.webp"><div><p>'+t.scenario+'</p><div class=row><select aria-label="Mode"><option>Exam mode</option><option>Practice mode</option></select><button>Start interview</button></div></div></div>';
-card.querySelector('button').onclick=()=>{topic=t;practice=card.querySelector('select').selectedIndex===1;ctx??=new AudioContext();ctx.resume();$('library').hidden=true;$('session').hidden=false;play(-1)};
+card.querySelector('button').onclick=()=>{topic=t;practice=card.querySelector('select').selectedIndex===1;document.body.classList.toggle('exam',!practice);film.volume=practice?1:Number($('volume').value);if(!practice)$('portrait').src=t.id+'/interviewer.jpg';window.scrollTo(0,0);ctx??=new AudioContext();ctx.resume();$('library').hidden=true;$('session').hidden=false;play(-1)};
 $('library').append(card)}
-function tone(hz){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=hz;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.01);g.gain.linearRampToValueAtTime(0,t+.16);o.start();o.stop(t+.16)}
+function tone(hz){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=hz;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*film.volume,t+.01);g.gain.linearRampToValueAtTime(0,t+.16);o.start();o.stop(t+.16)}
 function hideWave(){$('wave').hidden=true}
 film.onpause=film.onwaiting=film.onseeking=film.onerror=hideWave;
 function play(i){
@@ -51,15 +81,17 @@ clearTimeout(timer);const token=++run;q=i;
 $('next').hidden=$('repeat').hidden=$('remaining').hidden=true;$('clock').textContent='';$('count').textContent='Question '+(q+1)+' of 4';
 $('statusText').textContent='Loading question…';
 $('repeat').textContent='Replay question';
-film.poster=topic.id+'/poster.webp';
+film.poster=topic.id+(practice?'/poster.webp':'/interviewer.jpg');
+$('step').textContent=i===-1?'Interview scenario':$('count').textContent;
+$('instruction').textContent=i===-1?topic.scenario:'Please answer the interviewer’s questions.';
 if(i===-1){
 $('count').textContent='Interview scenario';
-$('statusText').textContent=topic.scenario;
+$('statusText').textContent=practice?topic.scenario:'Listen to the scenario';
 $('statusText').style.fontSize='17px';
 film.onplaying=null;
 film.src=topic.id+'/intro.mp3';
 film.onended=()=>{if(token===run)play(0)};
-$('next').hidden=false;$('next').textContent='Skip intro';
+$('next').hidden=!practice;$('next').textContent='Skip intro';
 }else{
 $('statusText').style.fontSize='';
 film.src=topic.id+'/question-'+(q+1)+'.mp4';
@@ -73,9 +105,9 @@ $('statusText').textContent='Your turn to speak';$('remaining').hidden=false;
 let end=performance.now()+45000;
 function tick(){if(run!==token)return;let s=Math.max(0,(end-performance.now())/1000);$('clock').textContent='00:'+String(Math.ceil(s)).padStart(2,'0');$('remaining').value=s;
 if(s>0){timer=setTimeout(tick,Math.min(80,s*1000));return}
-tone(550);$('statusText').textContent=q===3?'Interview complete':'Time’s up';
+if(!practice&&q===3)$('instruction').textContent='You’ve answered all four questions.';tone(550);$('statusText').textContent=q===3?'Interview complete':'Time’s up';
 if(practice||q===3){$('repeat').hidden=!practice;$('next').hidden=false;$('next').textContent=q===3?'Restart interview':'Next question'}else timer=setTimeout(()=>play(q+1),720)}
 tick()}
 $('repeat').onclick=()=>play(q);$('next').onclick=()=>play(q===3?-1:q+1);
-$('leave').onclick=()=>{hideWave();run++;clearTimeout(timer);film.pause();film.removeAttribute('src');film.load();$('session').hidden=true;$('library').hidden=false};
+$('leave').onclick=()=>{document.body.classList.toggle('exam',false);hideWave();run++;clearTimeout(timer);film.pause();film.removeAttribute('src');film.load();$('session').hidden=true;$('library').hidden=false};
 </script></html>
