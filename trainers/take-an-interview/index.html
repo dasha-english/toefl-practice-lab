@@ -55,23 +55,102 @@ body.exam{max-width:none;padding:0;background:white;color:#141a20}
 .exam #controls{border:none;justify-content:center;margin:0;padding:12px}
 .exam #controls button{background:#39686b}
 @media(max-width:500px){.examNav strong{display:none}#step{border:none;padding:0;margin:0}}
-.modeGuide{margin-top:16px;font-size:15px;color:#475366;display:grid;gap:6px}.modeGuide b{color:#14243e}#controls button{font-size:15px;padding:10px 13px}#controls button[hidden]{display:none}#pauseBtn{background:#35666a}</style>
+.modeGuide{margin-top:16px;font-size:15px;color:#475366;display:grid;gap:6px}.modeGuide b{color:#14243e}#controls button{font-size:15px;padding:10px 13px}#controls button[hidden]{display:none}#pauseBtn{background:#35666a}body{max-width:1340px;padding:28px 5%}nav{font-size:15px}#library{margin-top:32px}
+#library h1{margin:0;font-size:clamp(31px,4.4vw,54px)}
+#library p{margin:8px 0;color:#536077}
+#library .line,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#library .spread{justify-content:space-between}
+#library .modes{display:inline-flex;background:#e9edf4;border-radius:10px;padding:3px}
+.modes button{background:transparent;color:#35445d;font-size:15px;padding:9px 16px}
+.modes button[aria-pressed=true]{background:#a93420;color:white}
+#hint,#countTopics,#library label{font-size:14px;color:#455570}
+#library .modebar{margin:22px 0}
+#filters,#library input,#library select,#random,#showFilters{font-size:15px}
+#library input,#library select,#random,#showFilters{height:44px;background:white;border:1px solid #d5dbe5;border-radius:10px;padding:0 12px;color:#22334a;min-width:0;font-family:inherit}
+#random{color:#9e331e}#random:disabled{opacity:.45}
+#tools{display:flex;gap:10px}#library input{flex:1;width:100%}
+#filters{display:grid;grid-template-columns:1fr 1.15fr 1fr 1fr;gap:10px;flex:3.2}
+#showFilters{display:none}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.tile{position:relative;display:flex;min-width:0}
+.cover{padding:0;overflow:hidden;border:1px solid #dfe3ed;background:white;color:#14243e;border-radius:16px;text-align:left;width:100%;display:flex;flex-direction:column;box-shadow:0 3px 9px #17264006}
+.cover:hover{border-color:#ad4128;box-shadow:0 6px 16px #18264014}
+.cover img{aspect-ratio:16/9;object-fit:cover;border-radius:0;display:block}
+.caption{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px;gap:6px;font-size:clamp(17px,1.6vw,21px);line-height:1.15;font-weight:750;letter-spacing:-.03em;flex:1}
+.caption b{color:#a8341e;font-size:24px}
+.save{position:absolute;top:9px;right:9px;background:#fffffff5;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;padding:0;color:#14243e}
+.save[aria-pressed=true]{color:#ac331e}
+.flag{position:absolute;left:8px;top:10px;font-size:12px;padding:4px 8px;background:white;color:#17605d;border-radius:6px}
+#results{min-height:48px}#reset{background:transparent;color:#99361d;padding:4px;font-size:14px}
+#pages{justify-content:center;margin:24px 0}#pages button{padding:6px 13px}
+dialog{border:0;border-radius:20px;color:inherit;width:min(92%,500px);padding:28px}dialog::backdrop{background:#10233e88}#closeBox{float:right;background:#eff2f6;color:#14243e;padding:4px 12px}dialog p{line-height:1.5}
+@media(max-width:960px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}#tools{flex-wrap:wrap}#filters{flex-basis:100%}}
+@media(max-width:740px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#showFilters{display:block}#filters{display:none}#filters.open{display:grid;grid-template-columns:1fr 1fr}#library .modebar{gap:8px}#library{margin-top:22px}.caption{padding:10px;font-size:16px;overflow-wrap:anywhere}.caption b{display:none}nav{font-size:13px}#library p{font-size:14px}.flag{font-size:10px;left:4px}.save{right:5px;top:6px}#library .spread{gap:6px}#random{height:36px}#library select{font-size:14px;padding:0 5px}}
+@media(max-width:340px){#cards{grid-template-columns:1fr}}</style>
 <nav><a href="https://examtraininglab.com/test-practice.html">← Test Practice</a><a href="https://examtraininglab.com/trainers/interview-prompt-bank.html">Written prompts →</a></nav>
-<h1>Take an Interview</h1><p>Choose a topic and listen to four questions. Start speaking after the high beep. Stop at the low beep. You have 45 seconds per answer and no preparation time.</p>
-<main id="library"></main>
+<main id="library">
+<div class="line spread"><h1>Take an Interview</h1><button id="random">⚄ &nbsp; Random interview</button></div>
+<p>4 questions &nbsp;·&nbsp; 45 seconds per answer &nbsp;·&nbsp; No preparation time</p>
+<div class="line modebar"><div class="modes"><button id="examMode" aria-pressed="true">Exam mode</button><button id="practiceMode" aria-pressed="false">Practice mode</button></div><span id="hint" aria-live="polite">Listen once. The next question starts automatically.</span></div>
+<div id="tools"><input type="search" id="search" placeholder="Search topics" aria-label="Search topics"><button id="showFilters" aria-controls="filters" aria-expanded="false">Filters</button>
+<div id="filters"><select id="category" aria-label="Category"><option value="">All categories</option></select><select id="typeFilter" aria-label="Question type"><option value="">Question type</option></select><select id="progressFilter" aria-label="Progress"><option value="">All progress</option><option>Not attempted</option><option>In progress</option><option>Completed</option><option>Bookmarked</option></select><select id="sort" aria-label="Sort by"><option>Newest first</option><option>Oldest first</option><option>Alphabetical</option></select></div></div>
+<div class="line spread" id="results"><span id="countTopics" aria-live="polite"></span><button id="reset">Reset filters</button></div>
+<div id="cards"></div><div class="line" id="pages"></div>
+</main><dialog id="details" aria-labelledby="selected"><button id="closeBox" aria-label="Close">✕</button><small id="chosenMode"></small><h2 id="selected"></h2><p id="scenario"></p><p>Start speaking after the high beep. Stop at the low beep.</p><button id="start">Start interview</button></dialog>
 <article hidden id="session"><div class="onlyExam"><div class="examBar"><b>Exam Training Lab</b><label>Volume<input id="volume" type="range" min="0" max="1" step=".01" value="1"></label></div><div class="examNav"><button id="exitExam">‹ Back to topics</button><div><b>Speaking</b><span id="step"></span></div><strong>Exam mode</strong></div><h2 id="instruction"></h2></div><header><h2 id="topicTitle"></h2><small id="count"></small></header><div class="grid"><div class="frame"><img id="portrait" alt=""><video id="film" playsinline preload="none"></video></div><div id="state"><h2 aria-live="polite" id="statusText"></h2><div id="wave" aria-hidden="true" hidden><i style="height:10px;animation-delay:-0ms"></i><i style="height:20px;animation-delay:-347ms"></i><i style="height:32px;animation-delay:-694ms"></i><i style="height:18px;animation-delay:-1041ms"></i><i style="height:40px;animation-delay:-288ms"></i><i style="height:28px;animation-delay:-635ms"></i><i style="height:48px;animation-delay:-982ms"></i><i style="height:25px;animation-delay:-229ms"></i><i style="height:38px;animation-delay:-576ms"></i><i style="height:19px;animation-delay:-923ms"></i><i style="height:29px;animation-delay:-170ms"></i><i style="height:16px;animation-delay:-517ms"></i><i style="height:9px;animation-delay:-864ms"></i></div><div id="clock"></div><progress id="remaining" max="45" hidden></progress></div></div><div id="controls" class=row><button class=alt id="leave">Back to topics</button><button hidden id="pauseBtn">Pause</button><button hidden id="retry" class="alt">Retry answer</button><button hidden id="repeat">Replay question</button><button hidden id="next">Next question</button></div></article>
 <footer>Exam Training Lab · Dasha English<br>Practice aloud. This session does not record your microphone.</footer>
 <script>
-const topics=[{id:'movies',title:'Entertainment Preferences',scenario:'You’ve agreed to take part in a university study about entertainment preferences and movie-watching habits. A researcher will interview you online.'},{id:'sports',title:'Sports Participation',scenario:'You have agreed to participate in a university research study about people’s participation in sports and physical activities. You will take part in a short online interview with a researcher. The researcher will ask you some questions.'},{id:'music',title:'Music Preferences',scenario:'You have agreed to participate in a university research study about people’s music preferences and listening habits. You will take part in a short online interview with a researcher. The researcher will ask you some questions.'},{id:'literature',title:'Literature Preferences',scenario:'You have agreed to participate in a university research study about people’s reading habits and preferences in literature. You will take part in a short online interview with a researcher. The researcher will ask you some questions.'}];
+const topics=[{id:'movies',title:'Entertainment Preferences',scenario:'You’ve agreed to take part in a university study about entertainment preferences and movie-watching habits. A researcher will interview you online.'},{id:'sports',title:'Sports Participation',scenario:'You have agreed to participate in a university research study about people’s participation in sports and physical activities. You will take part in a short online interview with a researcher. The researcher will ask you some questions.'},{id:'music',title:'Music Preferences',scenario:'You have agreed to participate in a university research study about people’s music preferences and listening habits. You will take part in a short online interview with a researcher. The researcher will ask you some questions.'},{id:'literature',title:'Literature Preferences',scenario:'You have agreed to participate in a university research study about people’s reading habits and preferences in literature. You will take part in a short online interview with a researcher. The researcher will ask you some questions.'},{id:'technology',title:'Technology in Daily Life',scenario:'You have agreed to participate in a university research study about the role of technology in people’s lives. You will take part in a short online interview with a researcher. The researcher will ask you some questions.'}];
 const $=id=>document.getElementById(id),film=$('film');
 $('exitExam').onclick=()=>$('leave').click();
 $('volume').oninput=()=>film.volume=Number($('volume').value);
 let topic,q,practice,ctx,timer,run=0;
-for(const t of topics){
-const card=document.createElement('article');
-card.innerHTML='<header><h2>'+t.title+'</h2><small>VIDEO INTERVIEW</small></header><div class="grid"><img loading="lazy" alt="" src="'+t.id+'/poster.webp"><div><p>'+t.scenario+'</p><div class=row><select aria-label="Mode"><option>Exam mode</option><option>Practice mode</option></select><button>Start interview</button></div><div class="modeGuide"><div><b>Exam mode</b> · One listen, 45 seconds per answer, automatic progression.</div><div><b>Practice mode</b> · Pause the video or timer, replay a question and retry your answer. Move on when ready.</div></div></div></div>';
-card.querySelector('button').onclick=()=>{topic=t;practice=card.querySelector('select').selectedIndex===1;document.body.classList.toggle('exam',!practice);film.volume=practice?1:Number($('volume').value);if(!practice)$('portrait').src=t.id+'/interviewer.jpg';window.scrollTo(0,0);ctx??=new AudioContext();ctx.resume();$('library').hidden=true;$('session').hidden=false;play(-1)};
-$('library').append(card)}
+const categories=['Education','Work & Careers','Technology','Lifestyle & Leisure','Society & Community','Environment','Health & Sports','Travel & Transportation'];
+const types=['Personal experience','Preferences','Hypothetical situations','Agree or disagree','Comparing alternatives','Future predictions','Problems and solutions'];
+const tags={movies:[3,[1,3,4,5]],sports:[6,[0,1,2,4]],music:[3,[0,1,2,3]],literature:[3,[0,1,2,3]],technology:[2,[0,3,4,5]]};
+for(const [id,labels] of [['category',categories],['typeFilter',types]])labels.forEach((v,i)=>$(id).add(new Option(v,i)));
+let page=0,mode=false,shown=[],data={};
+try{data=JSON.parse(localStorage.getItem('etl.video.v1'))||{}}catch{}
+function save(t,patch){data[t.id]={...data[t.id],...patch};try{localStorage.setItem('etl.video.v1',JSON.stringify(data))}catch{}}
+function status(t){return data[t.id]?.progress||'Not attempted'}
+function filterTopics(){
+const search=$('search').value.trim().toLowerCase(),category=$('category').value,type=$('typeFilter').value,filter=$('progressFilter').value;
+const list=topics.filter(t=>{
+ const [cat,kinds]=tags[t.id];
+ return (t.title+' '+t.id+' '+t.scenario).toLowerCase().includes(search)&&(category===''||cat===+category)&&(type===''||kinds.includes(+type))&&(!filter||(filter==='Bookmarked'?data[t.id]?.saved:status(t)===filter))
+});
+return $('sort').selectedIndex===0?list.reverse():$('sort').selectedIndex===2?list.sort((a,b)=>a.title.localeCompare(b.title)):list
+}
+function choose(t){if(!t)return;topic=t;$('selected').textContent=t.title;$('scenario').textContent=t.scenario;$('chosenMode').textContent=mode?'Practice mode':'Exam mode';$('details').showModal()}
+function render(){
+shown=filterTopics();let pages=Math.ceil(shown.length/8);page=Math.max(0,Math.min(page,pages-1));
+$('countTopics').textContent=shown.length?shown.length+(shown.length===1?' interview':' interviews'):'No matches. Try another topic or reset filters.';
+$('random').disabled=!shown.length;
+$('cards').replaceChildren();$('pages').replaceChildren();
+let n=['category','typeFilter','progressFilter','sort'].filter(id=>$(id).selectedIndex>0).length;
+$('showFilters').textContent=n?'Filters ('+n+')':'Filters';$('reset').hidden=!n&&!$('search').value;
+for(const t of shown.slice(page*8,page*8+8)){
+ const el=document.createElement('div');el.className='tile';
+ const saved=!!data[t.id]?.saved;
+ el.innerHTML='<button class="cover"><img loading="lazy" alt="" src="'+t.id+'/poster.webp"><span class="caption">'+t.title+'<b aria-hidden="true">→</b></span>'+(status(t)==='Not attempted'?'':'<span class="flag">'+(status(t)==='Completed'?'✓ Completed':'In progress')+'</span>')+'</button><button class="save" aria-label="Bookmark '+t.title+'" aria-pressed="'+saved+'"><svg width="19" height="19" viewBox="0 0 24 24" fill="'+(saved?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button>';
+ el.firstElementChild.onclick=()=>choose(t);
+ el.lastElementChild.onclick=()=>{save(t,{saved:!saved});render()};
+ $('cards').append(el)
+}
+if(pages>1)for(const [label,p] of [['Previous',page-1],['Next',page+1]]){
+ const b=document.createElement('button');b.textContent=label;b.disabled=p<0||p>=pages;b.onclick=()=>{page=p;render();$('tools').scrollIntoView()};$('pages').append(b);if(p===page-1)$('pages').append('Page '+(page+1)+' of '+pages)
+}}
+function refresh(){page=0;render()}
+for(const id of ['category','typeFilter','progressFilter','sort'])$(id).onchange=refresh;
+$('search').oninput=refresh;
+$('reset').onclick=()=>{for(const id of ['category','typeFilter','progressFilter','sort'])$(id).selectedIndex=0;$('search').value='';refresh()};
+$('showFilters').onclick=()=>{$('showFilters').setAttribute('aria-expanded',$('filters').classList.toggle('open'))};
+$('random').onclick=()=>choose(shown[Math.floor(Math.random()*shown.length)]);
+$('closeBox').onclick=()=>$('details').close();
+for(const id of ['examMode','practiceMode'])$(id).onclick=()=>{mode=id==='practiceMode';$('examMode').setAttribute('aria-pressed',!mode);$('practiceMode').setAttribute('aria-pressed',mode);$('hint').textContent=mode?'Pause, replay or retry. Move on when ready.':'Listen once. The next question starts automatically.'};
+render();
+$('start').onclick=()=>{$('details').close();practice=mode;const t=topic;if(status(t)!=='Completed')save(t,{progress:'In progress'});document.body.classList.toggle('exam',!practice);film.volume=practice?1:Number($('volume').value);if(!practice)$('portrait').src=t.id+'/interviewer.jpg';window.scrollTo(0,0);ctx??=new AudioContext();ctx.resume();$('library').hidden=true;$('session').hidden=false;play(-1)};
+
 function tone(hz){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=hz;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*film.volume,t+.01);g.gain.linearRampToValueAtTime(0,t+.16);o.start();o.stop(t+.16)}
 function hideWave(){$('wave').hidden=true}
 film.onpause=film.onwaiting=film.onseeking=film.onerror=hideWave;
@@ -126,9 +205,9 @@ $('statusText').textContent='Your turn to speak';$('remaining').hidden=false;
 deadline=performance.now()+duration;let end=deadline;
 function tick(){if(run!==token||paused)return;let s=Math.max(0,(end-performance.now())/1000);$('clock').textContent='00:'+String(Math.ceil(s)).padStart(2,'0');$('remaining').value=s;
 if(s>0){timer=setTimeout(tick,Math.min(80,s*1000));return}
-pauseBtn.hidden=true;if(!practice&&q===3)$('instruction').textContent='You’ve answered all four questions.';tone(550);$('statusText').textContent=q===3?'Interview complete':'Time’s up';
+if(q===3)save(topic,{progress:'Completed'});pauseBtn.hidden=true;if(!practice&&q===3)$('instruction').textContent='You’ve answered all four questions.';tone(550);$('statusText').textContent=q===3?'Interview complete':'Time’s up';
 if(practice||q===3){$('repeat').hidden=!practice;$('next').hidden=false;$('next').textContent=q===3?'Restart interview':'Next question'}else timer=setTimeout(()=>play(q+1),720)}
 tick()}
 $('repeat').onclick=()=>play(q);$('next').onclick=()=>play(q===3?-1:q+1);
-$('leave').onclick=()=>{document.body.classList.toggle('exam',false);hideWave();run++;clearTimeout(timer);film.pause();film.removeAttribute('src');film.load();$('session').hidden=true;$('library').hidden=false};
+$('leave').onclick=()=>{document.body.classList.toggle('exam',false);hideWave();run++;clearTimeout(timer);film.pause();film.removeAttribute('src');film.load();$('session').hidden=true;$('library').hidden=false;render()};
 </script></html>
