@@ -55,11 +55,11 @@ body.exam{max-width:none;padding:0;background:white;color:#141a20}
 .exam #controls{border:none;justify-content:center;margin:0;padding:12px}
 .exam #controls button{background:#39686b}
 @media(max-width:500px){.examNav strong{display:none}#step{border:none;padding:0;margin:0}}
-</style>
+.modeGuide{margin-top:16px;font-size:15px;color:#475366;display:grid;gap:6px}.modeGuide b{color:#14243e}#controls button{font-size:15px;padding:10px 13px}#controls button[hidden]{display:none}#pauseBtn{background:#35666a}</style>
 <nav><a href="https://examtraininglab.com/test-practice.html">← Test Practice</a><a href="https://examtraininglab.com/trainers/interview-prompt-bank.html">Written prompts →</a></nav>
-<h1>Take an Interview</h1><p>Listen to four questions. Start speaking after the high beep. Stop at the low beep. You have 45 seconds per answer and no preparation time.</p><p style="font-size:15px;color:#526078">Exam mode moves on automatically. Practice mode lets you repeat a question after your answer.</p>
+<h1>Take an Interview</h1><p>Listen to four questions. Start speaking after the high beep. Stop at the low beep. You have 45 seconds per answer and no preparation time.</p>
 <main id="library"></main>
-<article hidden id="session"><div class="onlyExam"><div class="examBar"><b>Exam Training Lab</b><label>Volume<input id="volume" type="range" min="0" max="1" step=".01" value="1"></label></div><div class="examNav"><button id="exitExam">‹ Back to topics</button><div><b>Speaking</b><span id="step"></span></div><strong>Exam mode</strong></div><h2 id="instruction"></h2></div><header><h2 id="topicTitle"></h2><small id="count"></small></header><div class="grid"><div class="frame"><img id="portrait" alt=""><video id="film" playsinline preload="none"></video></div><div id="state"><h2 aria-live="polite" id="statusText"></h2><div id="wave" aria-hidden="true" hidden><i style="height:10px;animation-delay:-0ms"></i><i style="height:20px;animation-delay:-347ms"></i><i style="height:32px;animation-delay:-694ms"></i><i style="height:18px;animation-delay:-1041ms"></i><i style="height:40px;animation-delay:-288ms"></i><i style="height:28px;animation-delay:-635ms"></i><i style="height:48px;animation-delay:-982ms"></i><i style="height:25px;animation-delay:-229ms"></i><i style="height:38px;animation-delay:-576ms"></i><i style="height:19px;animation-delay:-923ms"></i><i style="height:29px;animation-delay:-170ms"></i><i style="height:16px;animation-delay:-517ms"></i><i style="height:9px;animation-delay:-864ms"></i></div><div id="clock"></div><progress id="remaining" max="45" hidden></progress></div></div><div id="controls" class=row><button class=alt id="leave">Back to topics</button><button hidden id="repeat">Replay question</button><button hidden id="next">Next question</button></div></article>
+<article hidden id="session"><div class="onlyExam"><div class="examBar"><b>Exam Training Lab</b><label>Volume<input id="volume" type="range" min="0" max="1" step=".01" value="1"></label></div><div class="examNav"><button id="exitExam">‹ Back to topics</button><div><b>Speaking</b><span id="step"></span></div><strong>Exam mode</strong></div><h2 id="instruction"></h2></div><header><h2 id="topicTitle"></h2><small id="count"></small></header><div class="grid"><div class="frame"><img id="portrait" alt=""><video id="film" playsinline preload="none"></video></div><div id="state"><h2 aria-live="polite" id="statusText"></h2><div id="wave" aria-hidden="true" hidden><i style="height:10px;animation-delay:-0ms"></i><i style="height:20px;animation-delay:-347ms"></i><i style="height:32px;animation-delay:-694ms"></i><i style="height:18px;animation-delay:-1041ms"></i><i style="height:40px;animation-delay:-288ms"></i><i style="height:28px;animation-delay:-635ms"></i><i style="height:48px;animation-delay:-982ms"></i><i style="height:25px;animation-delay:-229ms"></i><i style="height:38px;animation-delay:-576ms"></i><i style="height:19px;animation-delay:-923ms"></i><i style="height:29px;animation-delay:-170ms"></i><i style="height:16px;animation-delay:-517ms"></i><i style="height:9px;animation-delay:-864ms"></i></div><div id="clock"></div><progress id="remaining" max="45" hidden></progress></div></div><div id="controls" class=row><button class=alt id="leave">Back to topics</button><button hidden id="pauseBtn">Pause</button><button hidden id="retry" class="alt">Retry answer</button><button hidden id="repeat">Replay question</button><button hidden id="next">Next question</button></div></article>
 <footer>Exam Training Lab · Dasha English<br>Practice aloud. This session does not record your microphone.</footer>
 <script>
 const topics=[{id:'movies',title:'Entertainment Preferences',scenario:'You’ve agreed to take part in a university study about entertainment preferences and movie-watching habits. A researcher will interview you online.'},{id:'sports',title:'Sports Participation',scenario:'You have agreed to participate in a university research study about people’s participation in sports and physical activities. You will take part in a short online interview with a researcher. The researcher will ask you some questions.'}];
@@ -69,18 +69,37 @@ $('volume').oninput=()=>film.volume=Number($('volume').value);
 let topic,q,practice,ctx,timer,run=0;
 for(const t of topics){
 const card=document.createElement('article');
-card.innerHTML='<header><h2>'+t.title+'</h2><small>VIDEO INTERVIEW</small></header><div class="grid"><img loading="lazy" alt="" src="'+t.id+'/poster.webp"><div><p>'+t.scenario+'</p><div class=row><select aria-label="Mode"><option>Exam mode</option><option>Practice mode</option></select><button>Start interview</button></div></div></div>';
+card.innerHTML='<header><h2>'+t.title+'</h2><small>VIDEO INTERVIEW</small></header><div class="grid"><img loading="lazy" alt="" src="'+t.id+'/poster.webp"><div><p>'+t.scenario+'</p><div class=row><select aria-label="Mode"><option>Exam mode</option><option>Practice mode</option></select><button>Start interview</button></div><div class="modeGuide"><div><b>Exam mode</b> · One listen, 45 seconds per answer, automatic progression.</div><div><b>Practice mode</b> · Pause the video or timer, replay a question and retry your answer. Move on when ready.</div></div></div></div>';
 card.querySelector('button').onclick=()=>{topic=t;practice=card.querySelector('select').selectedIndex===1;document.body.classList.toggle('exam',!practice);film.volume=practice?1:Number($('volume').value);if(!practice)$('portrait').src=t.id+'/interviewer.jpg';window.scrollTo(0,0);ctx??=new AudioContext();ctx.resume();$('library').hidden=true;$('session').hidden=false;play(-1)};
 $('library').append(card)}
 function tone(hz){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=hz;o.connect(g).connect(ctx.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*film.volume,t+.01);g.gain.linearRampToValueAtTime(0,t+.16);o.start();o.stop(t+.16)}
 function hideWave(){$('wave').hidden=true}
 film.onpause=film.onwaiting=film.onseeking=film.onerror=hideWave;
+let paused=false,phase,deadline,left;
+const pauseBtn=$('pauseBtn');
+pauseBtn.onclick=()=>{
+ if(!practice)return;
+ paused=!paused;
+ pauseBtn.textContent=paused?'Resume':'Pause';
+ if(phase==='answer'){
+  if(paused){clearTimeout(timer);left=Math.max(0,deadline-performance.now());$('statusText').textContent='Timer paused'}
+  else answer(run,left);
+ }else if(paused){
+  film.pause();hideWave();if(q>=0)$('statusText').textContent='Question paused';
+ }else film.play().catch(()=>{if(!film.paused||paused)return;paused=true;pauseBtn.textContent='Resume'});
+};
+function startAnswer(){
+ clearTimeout(timer);paused=false;phase='beep';pauseBtn.hidden=$('retry').hidden=true;
+ const token=++run;tone(880);timer=setTimeout(()=>answer(token),160)
+}
+$('retry').onclick=()=>{if(practice)startAnswer()};
 function play(i){
+paused=false;phase='media';pauseBtn.hidden=!practice;pauseBtn.textContent='Pause';$('retry').hidden=true;
 hideWave();$('topicTitle').textContent=topic.title;$('session').classList.toggle('intro',i===-1);
 clearTimeout(timer);const token=++run;q=i;
 $('next').hidden=$('repeat').hidden=$('remaining').hidden=true;$('clock').textContent='';$('count').textContent='Question '+(q+1)+' of 4';
 $('statusText').textContent='Loading question…';
-$('repeat').textContent='Replay question';
+$('repeat').textContent=i<0?'Replay intro':'Replay question';$('repeat').hidden=!practice;
 film.poster=topic.id+(practice?'/poster.webp':'/interviewer.jpg');
 $('step').textContent=i===-1?'Interview scenario':$('count').textContent;
 $('instruction').textContent=i===-1?topic.scenario:'Please answer the interviewer’s questions.';
@@ -95,17 +114,19 @@ $('next').hidden=!practice;$('next').textContent='Skip intro';
 }else{
 $('statusText').style.fontSize='';
 film.src=topic.id+'/question-'+(q+1)+'.mp4';
-film.onplaying=()=>{if(token!==run)return;$('wave').hidden=false;$('statusText').textContent='Interviewer speaking'};
-film.onended=()=>{hideWave();tone(880);timer=setTimeout(()=>answer(token),160)};
+film.onplaying=()=>{if(token!==run||paused)return;$('wave').hidden=false;$('statusText').textContent='Interviewer speaking'};
+film.onended=()=>{if(token!==run)return;hideWave();startAnswer()};
 }
-film.play().catch(()=>{if(token===run){$('statusText').textContent='Playback paused.';$('repeat').textContent='Try again';$('repeat').hidden=false}})}
-function answer(token){
+film.play().catch(err=>{if(err.name==='AbortError')return;if(token===run&&!paused){pauseBtn.hidden=true;$('statusText').textContent='Playback paused.';$('repeat').textContent='Try again';$('repeat').hidden=false}})}
+function answer(token,duration=45000){
 if(run!==token)return;
+phase='answer';pauseBtn.hidden=$('retry').hidden=!practice;pauseBtn.textContent='Pause';
+if(practice){$('next').hidden=false;$('next').textContent=q===3?'Restart interview':'Next question'}
 $('statusText').textContent='Your turn to speak';$('remaining').hidden=false;
-let end=performance.now()+45000;
-function tick(){if(run!==token)return;let s=Math.max(0,(end-performance.now())/1000);$('clock').textContent='00:'+String(Math.ceil(s)).padStart(2,'0');$('remaining').value=s;
+deadline=performance.now()+duration;let end=deadline;
+function tick(){if(run!==token||paused)return;let s=Math.max(0,(end-performance.now())/1000);$('clock').textContent='00:'+String(Math.ceil(s)).padStart(2,'0');$('remaining').value=s;
 if(s>0){timer=setTimeout(tick,Math.min(80,s*1000));return}
-if(!practice&&q===3)$('instruction').textContent='You’ve answered all four questions.';tone(550);$('statusText').textContent=q===3?'Interview complete':'Time’s up';
+pauseBtn.hidden=true;if(!practice&&q===3)$('instruction').textContent='You’ve answered all four questions.';tone(550);$('statusText').textContent=q===3?'Interview complete':'Time’s up';
 if(practice||q===3){$('repeat').hidden=!practice;$('next').hidden=false;$('next').textContent=q===3?'Restart interview':'Next question'}else timer=setTimeout(()=>play(q+1),720)}
 tick()}
 $('repeat').onclick=()=>play(q);$('next').onclick=()=>play(q===3?-1:q+1);
